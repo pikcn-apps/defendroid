@@ -53,6 +53,13 @@ android {
                           'debugAndroidTestRuntimeClasspath','releaseAndroidTestRuntimeClasspath',
                           'debugUnitTestRuntimeClasspath', 'releaseUnitTestRuntimeClasspath']
     }
+
+    sonar {
+        properties {
+            property "sonar.projectKey", "pikcn_defendroid_AYsFYxFopFMOn9AKrsX_"
+            property "sonar.qualitygate.wait", true
+        }
+    }
 }
 
 dependencies {
