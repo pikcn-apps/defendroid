@@ -1,0 +1,55 @@
+<PreferenceScreen xmlns:app="http://schemas.android.com/apk/res-auto"
+    app:iconSpaceReserved="false">
+
+    <PreferenceCategory
+        app:iconSpaceReserved="false"
+        app:title="Application Scan Preferences">
+
+        <SwitchPreferenceCompat
+            app:iconSpaceReserved="false"
+            app:key="scan_system_apps"
+            app:title="Scan System Apps" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        app:iconSpaceReserved="false"
+        app:title="System Settings Preferences">
+
+        <SwitchPreferenceCompat
+            app:iconSpaceReserved="false"
+            app:key="extra_setting_advisories"
+            app:title="Enable features that require additional permissions" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        app:iconSpaceReserved="false"
+        app:title="Others">
+
+        <CheckBoxPreference
+            app:enabled="false"
+            app:iconSpaceReserved="false"
+            app:key="eula_accepted"
+            app:title="Accept EULA" />
+
+        <Preference
+            app:iconSpaceReserved="false"
+            app:key="application_version"
+            app:summary="Click to view in Play Store"
+            app:title="Application Version" />
+
+        <Preference
+            app:iconSpaceReserved="false"
+            app:key="application_source_code"
+            app:summary="Click to view in GitLab"
+            app:title="Browse Source Code" />
+
+        <Preference
+            app:iconSpaceReserved="false"
+            app:key="open_source_licenses"
+            app:title="Open Source Licenses" />
+
+    </PreferenceCategory>
+
+</PreferenceScreen>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <group android:id="@+id/group_options_menu">
+        <item
+            android:id="@+id/nav_preferences"
+            android:icon="@android:drawable/ic_menu_preferences"
+            android:title="@string/menu_preferences" />
+        <item
+            android:id="@+id/nav_licences"
+            android:icon="@android:drawable/ic_menu_compass"
+            android:title="@string/menu_licences" />
+    </group>
+
+</menu>
