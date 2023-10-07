@@ -2,6 +2,7 @@ import com.github.jk1.license.render.SimpleHtmlReportRenderer
 
 plugins {
     id 'com.android.application'
+    id "org.sonarqube" version "3.5.0.2730"
 }
 
 android {
@@ -56,7 +57,7 @@ android {
 
     sonar {
         properties {
-            property "sonar.projectKey", "pikcn_defendroid_AYsFYxFopFMOn9AKrsX_"
+            property "sonar.projectKey", "Defendroid"
             property "sonar.qualitygate.wait", true
         }
     }
