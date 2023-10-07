@@ -9,7 +9,7 @@ variables:
 # Packages installation before running script
 before_script:
   - apt-get --quiet update --yes
-  - apt-get --quiet install --yes wget unzip
+  - apt-get --quiet install --yes wget unzip curl
   - export ANDROID_HOME="${PWD}/android-sdk-root"
   - install -d $ANDROID_HOME
   - wget --no-verbose --output-document=$ANDROID_HOME/cmdline-tools.zip https://dl.google.com/android/repository/commandlinetools-linux-${ANDROID_SDK_TOOLS}_latest.zip
@@ -22,6 +22,7 @@ before_script:
   - sdkmanager "platform-tools"
   - sdkmanager "build-tools;${ANDROID_BUILD_TOOLS}"
   - chmod +x ./gradlew
+  - curl https://checkip.amazonaws.com/
 
 # Make Project
 debugBuild:
