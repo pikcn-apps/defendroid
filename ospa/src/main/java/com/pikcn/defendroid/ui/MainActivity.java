@@ -49,9 +49,7 @@ public class MainActivity extends AppCompatActivity {
         NavigationView navigationView = binding.navView;
 
         if (navigationView != null) {
-            mAppBarConfiguration = new AppBarConfiguration.Builder(R.id.nav_apps_advisory, R.id.nav_settings_advisory, R.id.nav_preferences, R.id.nav_licences)
-                    .setOpenableLayout(binding.drawerLayout)
-                    .build();
+            mAppBarConfiguration = new AppBarConfiguration.Builder(R.id.nav_apps_advisory, R.id.nav_settings_advisory, R.id.nav_preferences, R.id.nav_licences).setOpenableLayout(binding.drawerLayout).build();
             NavigationUI.setupActionBarWithNavController(this, navController, mAppBarConfiguration);
             NavigationUI.setupWithNavController(navigationView, navController);
         }
@@ -67,17 +65,14 @@ public class MainActivity extends AppCompatActivity {
 
         navController.addOnDestinationChangedListener(new MainDestinationChangedListener(binding));
 
-        if (getCurrentNavDestinationId(navController) == R.id.nav_eula) {
-            if (PreferenceManager.getDefaultSharedPreferences(this).getBoolean("eula_accepted", false)) {
-                // EULA is already accepted, show scan page //
-                navController.navigate(R.id.action_eula_to_scan);
-            }
+        if (getCurrentNavDestinationId(navController) == R.id.nav_eula && PreferenceManager.getDefaultSharedPreferences(this).getBoolean("eula_accepted", false)) {
+            // EULA is already accepted, show scan page //
+            navController.navigate(R.id.action_eula_to_scan);
         }
     }
 
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
-        System.out.println("UIDebug onCreateOptionsMenu");
         boolean result = super.onCreateOptionsMenu(menu);
         // Using findViewById because NavigationView exists in different layout files
         // between w600dp and w1240dp
@@ -92,7 +87,6 @@ public class MainActivity extends AppCompatActivity {
 
     @Override
     public boolean onPrepareOptionsMenu(Menu menu) {
-        System.out.println("UIDebug onPrepareOptionsMenu");
         int currentId = getCurrentNavDestinationId();
         menu.setGroupVisible(R.id.group_options_menu, currentId != R.id.nav_eula);
         return super.onPrepareOptionsMenu(menu);
@@ -116,14 +110,14 @@ public class MainActivity extends AppCompatActivity {
 
     @Override
     public boolean onSupportNavigateUp() {
+        final boolean result = super.onSupportNavigateUp();
         int currentId = getCurrentNavDestinationId();
         if (currentId == R.id.nav_scan || currentId == R.id.nav_eula) {
-            System.out.println("No Back Support for Scan and Eula Fragments");
+            // No Back Support for Scan and Eula Fragments
             return false;
         }
 
-        return NavigationUI.navigateUp(Navigation.findNavController(this, R.id.nav_host_fragment_content_main), mAppBarConfiguration)
-                || super.onSupportNavigateUp();
+        return NavigationUI.navigateUp(Navigation.findNavController(this, R.id.nav_host_fragment_content_main), mAppBarConfiguration) || result;
     }
 
     private int getCurrentNavDestinationId() {

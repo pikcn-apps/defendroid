@@ -1,5 +1,6 @@
 package com.pikcn.defendroid.ui.settings;
 
+import android.util.Log;
 import android.view.View;
 import android.widget.TextView;
 
@@ -33,7 +34,7 @@ public class SettingsAdvisoryViewHolder extends RecyclerView.ViewHolder implemen
         try {
             mItem.onClick(v);
         } catch (Exception e) {
-            e.printStackTrace();
+            Log.d(SettingsAdvisoryViewHolder.class.getCanonicalName(), "Unexpected error in View.OnClickListener", e);
         }
     }
 }

@@ -9,6 +9,7 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Set;
 
 public class AppDetail {
     public String appName;
@@ -18,7 +19,7 @@ public class AppDetail {
     public int compileSdkVersion;
     public boolean internetPermission;
 
-    public HashSet<String> installer = new HashSet<>();
+    public Set<String> installer = new HashSet<>();
     public boolean usesClearTextTraffic;
     public boolean usesAccessibilityService;
     public boolean usesDeviceAdmin;
@@ -29,8 +30,7 @@ public class AppDetail {
 
 
     public void compute() {
-        isOld = (targetSdkVersion > 0 && Build.VERSION.SDK_INT - targetSdkVersion > 2) ||
-                (compileSdkVersion > 0 && Build.VERSION.SDK_INT - compileSdkVersion > 2);
+        isOld = (targetSdkVersion > 0 && Build.VERSION.SDK_INT - targetSdkVersion > 2) || (compileSdkVersion > 0 && Build.VERSION.SDK_INT - compileSdkVersion > 2);
         unverifiedSource = !isVerifiedSource();
     }
 
@@ -52,7 +52,7 @@ public class AppDetail {
     @Override
     public String toString() {
         List<String> messages = getMessages();
-        if (messages.size() < 1) {
+        if (messages.isEmpty()) {
             return "This app is safe";
         } else {
             return String.join(System.lineSeparator(), messages);

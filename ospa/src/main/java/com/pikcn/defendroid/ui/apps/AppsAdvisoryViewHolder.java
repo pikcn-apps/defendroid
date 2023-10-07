@@ -1,5 +1,6 @@
 package com.pikcn.defendroid.ui.apps;
 
+import android.util.Log;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
@@ -36,7 +37,7 @@ public class AppsAdvisoryViewHolder extends RecyclerView.ViewHolder implements V
         try {
             mItem.onClick(v);
         } catch (Exception e) {
-            e.printStackTrace();
+            Log.d(AppsAdvisoryViewHolder.class.getCanonicalName(), "Unexpected error in View.OnClickListener", e);
         }
     }
 }

@@ -3,29 +3,28 @@ package com.pikcn.defendroid.app;
 
 import android.app.KeyguardManager;
 import android.bluetooth.BluetoothAdapter;
+import android.bluetooth.BluetoothManager;
 import android.content.Context;
-import android.content.pm.InstallSourceInfo;
 import android.content.pm.PackageManager;
 import android.icu.text.SimpleDateFormat;
 import android.net.wifi.WifiInfo;
 import android.net.wifi.WifiManager;
 import android.os.Build;
 import android.provider.Settings;
+import android.util.Log;
 
-import java.io.BufferedInputStream;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
-import java.nio.charset.StandardCharsets;
 import java.text.ParseException;
 import java.util.Locale;
 
-public class DroidHelper {
+public final class DroidHelper {
 
     public static final int FLAGS = PackageManager.GET_ACTIVITIES |
             PackageManager.GET_CONFIGURATIONS |
             PackageManager.GET_GIDS |
             PackageManager.GET_INSTRUMENTATION |
-            PackageManager.GET_INTENT_FILTERS |
+            /*PackageManager.GET_INTENT_FILTERS |*/
             PackageManager.GET_META_DATA |
             PackageManager.GET_PERMISSIONS |
             PackageManager.GET_PROVIDERS |
@@ -35,29 +34,23 @@ public class DroidHelper {
             PackageManager.GET_SIGNING_CERTIFICATES |
             PackageManager.GET_URI_PERMISSION_PATTERNS;
 
+    private DroidHelper() { throw new UnsupportedOperationException(); }
     /**
      * CIS_Google_Android_Benchmark_v1.4.0
      * 1.1 (L1) Ensure device firmware is up to date
      * Ensure that the device is kept up to date with security patch levels
      * Firmware updates often include critical security fixes that reduce the probability of an attacker remotely exploiting the device. The device should be on the latest security patch level as applicable
      *
-     * @param context Application Context
      * @return true if the security patch date is not older than 2 months
      */
-    public static boolean isSecurityPatched(final Context context) {
+    public static boolean isSecurityPatched() {
         try {
             long twoMonths = 1000L * 60L * 60L * 24L * 60L;
             long patchDate = new SimpleDateFormat("yyyy-MM-dd", Locale.US).parse(android.os.Build.VERSION.SECURITY_PATCH).getTime();
-
             long now = System.currentTimeMillis();
-
-            System.out.println("Patch date: " + android.os.Build.VERSION.SECURITY_PATCH +
-                    " is " + (now - patchDate) / (1000L * 60L * 60L * 24L) + " days old");
             return now - patchDate < twoMonths;
-
-
         } catch (ParseException e) {
-            e.printStackTrace();
+            Log.d(DroidHelper.class.getCanonicalName(), "Cannot parse " + android.os.Build.VERSION.SECURITY_PATCH, e);
         }
         return false;
     }
@@ -86,10 +79,9 @@ public class DroidHelper {
     public static boolean isPatternVisible(final Context context) {
         try {
             int visible = Settings.Secure.getInt(context.getContentResolver(), "lock_pattern_visible_pattern", -1);
-            System.out.println("lock_pattern_visible_pattern = " + visible);
             return visible == 1;
         } catch (final SecurityException e) {
-            e.printStackTrace();
+            Log.d(DroidHelper.class.getCanonicalName(), "Cannot get Settings.Secure lock_pattern_visible_pattern", e);
             return false;
         }
     }
@@ -105,10 +97,9 @@ public class DroidHelper {
     public static boolean isLockScreenTimeoutZero(final Context context) {
         try {
             final int timeout = Settings.Secure.getInt(context.getContentResolver(), "lock_screen_lock_after_timeout", -1);
-            System.out.println("lock_screen_lock_after_timeout = " + timeout);
             return timeout == 0;
         } catch (final SecurityException e) {
-            e.printStackTrace();
+            Log.d(DroidHelper.class.getCanonicalName(), "Cannot get Settings.Secure lock_screen_lock_after_timeout", e);
             return true;
         }
     }
@@ -123,10 +114,9 @@ public class DroidHelper {
     public static boolean isInstantPowerLockSet(final Context context) {
         try {
             final int result = Settings.Secure.getInt(context.getContentResolver(), "power_button_instantly_locks", -1);
-            System.out.println("power_button_instantly_locks = " + result);
             return result == 1;
         } catch (final SecurityException e) {
-            e.printStackTrace();
+            Log.d(DroidHelper.class.getCanonicalName(), "Cannot get Settings.Secure power_button_instantly_locks", e);
             return true;
         }
     }
@@ -169,8 +159,7 @@ public class DroidHelper {
      * @return
      */
     public static boolean isPasswordHidden(Context context) {
-        int show = Settings.System.getInt(context.getContentResolver(),
-                Settings.System.TEXT_SHOW_PASSWORD, 0);
+        int show = Settings.System.getInt(context.getContentResolver(), Settings.System.TEXT_SHOW_PASSWORD, 0);
         return show == 0;
     }
 
@@ -182,8 +171,7 @@ public class DroidHelper {
      * @return true if Developer Options are enabled
      */
     public static boolean isDeveloperModeEnabled(Context context) {
-        int dev = Settings.Global.getInt(context.getContentResolver(),
-                Settings.Global.DEVELOPMENT_SETTINGS_ENABLED, 0);
+        int dev = Settings.Global.getInt(context.getContentResolver(), Settings.Global.DEVELOPMENT_SETTINGS_ENABLED, 0);
         return dev != 0;
     }
 
@@ -194,8 +182,7 @@ public class DroidHelper {
      * @return true if ADB is enabled
      */
     public static boolean isAdbEnabled(Context context) {
-        int adb = Settings.Global.getInt(context.getContentResolver(),
-                Settings.Global.ADB_ENABLED, 0);
+        int adb = Settings.Global.getInt(context.getContentResolver(), Settings.Global.ADB_ENABLED, 0);
         return adb != 0;
     }
 
@@ -216,7 +203,7 @@ public class DroidHelper {
      * @return true if device is rooted
      */
     public static boolean isDeviceRooted(Context context) {
-        return false;
+        return RootTool.isRooted(context.getPackageManager());
     }
 
     /**
@@ -380,7 +367,7 @@ public class DroidHelper {
     public static boolean isBluetoothEnabled(Context context) {
         int bt = Settings.Global.getInt(context.getContentResolver(),
                 Settings.Global.BLUETOOTH_ON, 0);
-        return bt != 0 || isBluetoothEnabled();
+        return bt != 0 || isBluetoothAdapterEnabled(context);
     }
 
     /**
@@ -395,16 +382,17 @@ public class DroidHelper {
 
     // 1.30 (L1) Review existing user profiles periodically
 
-    public static boolean isLockAutomaticallySet(Context applicationContext) {
+    public static boolean isLockAutomaticallySet(Context context) {
         return false;
     }
 
-    public static boolean isBluetoothEnabled() {
+    public static boolean isBluetoothAdapterEnabled(Context context) {
         try {
-            BluetoothAdapter btAdapter = BluetoothAdapter.getDefaultAdapter();
+            BluetoothManager blueMan = (BluetoothManager) context.getSystemService(Context.BLUETOOTH_SERVICE);
+            BluetoothAdapter btAdapter = blueMan.getAdapter();
             return btAdapter != null && btAdapter.isEnabled();
         } catch (Exception e) {
-            e.printStackTrace();
+            Log.d(DroidHelper.class.getCanonicalName(), "Cannot fetch Bluetooth status", e);
         }
         return false;
     }
@@ -419,9 +407,8 @@ public class DroidHelper {
             if (Boolean.TRUE.equals(booleanValue)) {
                 return true;
             }
-        } catch (IllegalAccessException | IllegalArgumentException | InvocationTargetException |
-                 NoSuchMethodException e) {
-            e.printStackTrace();
+        } catch (IllegalAccessException | IllegalArgumentException | InvocationTargetException | NoSuchMethodException e) {
+            Log.d(DroidHelper.class.getCanonicalName(), "Cannot fetch Hotspot status", e);
             return isHotspotEnabled2(wifiManager);
         }
         return false;
@@ -435,120 +422,74 @@ public class DroidHelper {
             if (Integer.valueOf(13).equals(actualState)) {
                 return true;
             }
-        } catch (IllegalAccessException | IllegalArgumentException | InvocationTargetException |
-                 NoSuchMethodException e) {
-            e.printStackTrace();
+        } catch (IllegalAccessException | IllegalArgumentException | InvocationTargetException | NoSuchMethodException e) {
+            Log.d(DroidHelper.class.getCanonicalName(), "Cannot fetch Hotspot status using reflection", e);
         }
         return false;
-    }
-
-
-    public static boolean isSeLinuxPolicyEnabled() {
-        Process process = null;
-        try {
-            process = Runtime.getRuntime().exec("getenforce");
-
-            try (final BufferedInputStream in = new BufferedInputStream(process.getInputStream());
-                 final BufferedInputStream err = new BufferedInputStream(process.getErrorStream())) {
-                int processResult = process.waitFor();
-                final String stdout = RootTool.readAllText(in, StandardCharsets.UTF_8);
-                final String stderr = RootTool.readAllText(err, StandardCharsets.UTF_8);
-                System.out.println("process result: " + processResult);
-                System.out.println("stdout: " + stdout);
-                System.out.println("stderr: " + stderr);
-                return "Enforcing".equals(stdout);
-            }
-        } catch (Exception t) {
-            return false;
-        } finally {
-            if (process != null) process.destroy();
-        }
-    }
-
-
-    public static boolean isVerifiedSource(final PackageManager pm, final String packageName) {
-        try {
-            final InstallSourceInfo installer = pm.getInstallSourceInfo(packageName);
-            /*&& installer.getUpdateOwnerPackageName().equals("com.android.vending")*/
-            /*&& installer.getUpdateOwnerPackageName().equals("com.android.vending")*/
-            return "com.android.vending".equals(installer.getInitiatingPackageName()) && "com.android.vending".equals(installer.getInstallingPackageName()) && "com.android.vending".equals(installer.getOriginatingPackageName());
-        } catch (PackageManager.NameNotFoundException e) {
-            throw new RuntimeException(e);
-        }
     }
 
     public static String getOsName(int sdk) {
         switch (sdk) {
             case 1:
-                return String.format(Locale.US, "Android 1.0 | Base (SDK %d)", sdk);
             case 2:
-                return String.format(Locale.US, "Android 1.1 | Petit Four (SDK %d)", sdk);
             case 3:
-                return String.format(Locale.US, "Android 1.5 | Cupcake (SDK %d)", sdk);
+                return "Android Cupcake";
             case 4:
-                return String.format(Locale.US, "Android 1.6 |  Donut (SDK %d)", sdk);
+                return "Android Donut";
             case 5:
-                return String.format(Locale.US, "Android 2.0 |  Eclair (SDK %d)", sdk);
             case 6:
-                return String.format(Locale.US, "Android 2.0.1 |  Eclair (SDK %d)", sdk);
             case 7:
-                return String.format(Locale.US, "Android 2.1 | Eclair (SDK %d)", sdk);
+                return "Android Eclair";
             case 8:
-                return String.format(Locale.US, "Android 2.2 | Froyo (SDK %d)", sdk);
+                return "AndroidFroyo";
             case 9:
-                return String.format(Locale.US, "Android 2.3.0 – 2.3.2 | Gingerbread (SDK %d)", sdk);
             case 10:
-                return String.format(Locale.US, "Android 2.3.3 – 2.3.7 | Gingerbread (SDK %d)", sdk);
+                return "Android Gingerbread";
             case 11:
-                return String.format(Locale.US, "Android 3.0 | Honeycomb (SDK %d)", sdk);
             case 12:
-                return String.format(Locale.US, "Android 3.1 | Honeycomb (SDK %d)", sdk);
             case 13:
-                return String.format(Locale.US, "Android 3.2 | Honeycomb (SDK %d)", sdk);
+                return "Android Honeycomb";
             case 14:
-                return String.format(Locale.US, "Android 4.0.1 – 4.0.2 | Ice Cream Sandwich (SDK %d)", sdk);
             case 15:
-                return String.format(Locale.US, "Android 4.0.3 – 4.0.4 | Ice Cream Sandwich (SDK %d)", sdk);
+                return "Android Ice Cream Sandwich";
             case 16:
-                return String.format(Locale.US, "Android 4.1 | Jelly Bean (SDK %d)", sdk);
             case 17:
-                return String.format(Locale.US, "Android 4.2 | Jelly Bean (SDK %d)", sdk);
             case 18:
-                return String.format(Locale.US, "Android 4.3 | Jelly Bean (SDK %d)", sdk);
             case 19:
-                return String.format(Locale.US, "Android 4.4 | KitKat (SDK %d)", sdk);
             case 20:
-                return String.format(Locale.US, "Android 4.4W | KitKat (SDK %d)", sdk);
+                return "Android KitKat";
             case 21:
-                return String.format(Locale.US, "Android 5.0 | Lollipop (SDK %d)", sdk);
             case 22:
-                return String.format(Locale.US, "Android 5.1 | Lollipop (SDK %d)", sdk);
+                return "Android Lollipop";
             case 23:
-                return String.format(Locale.US, "Android 6 | Marshmallow (SDK %d)", sdk);
+                return "Android Marshmallow";
             case 24:
-                return String.format(Locale.US, "Android 7.0 | Nougat (SDK %d)", sdk);
             case 25:
-                return String.format(Locale.US, "Android 7.1 | Nougat (SDK %d)", sdk);
+                return "Android Nougat";
             case 26:
-                return String.format(Locale.US, "Android 8.0 | Oreo (SDK %d)", sdk);
             case 27:
-                return String.format(Locale.US, "Android 8.1 | Oreo (SDK %d)", sdk);
+                return "Android Oreo";
             case 28:
-                return String.format(Locale.US, "Android 9 | Pie (SDK %d)", sdk);
+                return "Android Pie";
             case 29:
-                return String.format(Locale.US, "Android 10 | Android Q (SDK %d)", sdk);
+                return "Android 10";
             case 30:
-                return String.format(Locale.US, "Android 11 | Android R (SDK %d)", sdk);
+                return "Android 11";
             case 31:
-                return String.format(Locale.US, "Android 12 | Android S (SDK %d)", sdk);
             case 32:
-                return String.format(Locale.US, "Android 12L | Android S (SDK %d)", sdk);
+                return "Android 12";
             case 33:
-                return String.format(Locale.US, "Android 13 | Tiramisu (SDK %d)", sdk);
+                return "Android 13";
             case 34:
-                return String.format(Locale.US, "Android 14 | Upside Down Cake (SDK %d)", sdk);
+                return "Android 14";
+            case 35:
+                return "Android 15";
+            case 36:    // Assumed Future Name
+                return "Android 16";
+            case 37:    // Assumed Future Name
+                return "Android 17";
             default:
-                return String.format(Locale.US, "Android <Unknown> (SDK %d)", sdk);
+                return "Android <Unknown>";
         }
     }
 

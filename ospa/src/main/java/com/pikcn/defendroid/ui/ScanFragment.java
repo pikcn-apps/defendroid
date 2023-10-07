@@ -22,13 +22,10 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 public class ScanFragment extends Fragment {
-
     private FragmentScanBinding binding;
 
-
-
+    @Override
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
-
         binding = FragmentScanBinding.inflate(inflater, container, false);
         return binding.getRoot();
     }
@@ -62,6 +59,7 @@ public class ScanFragment extends Fragment {
                         controller.navigate(R.id.action_scan_to_apps);
                         break;
                     case 4: // FAILED
+                    default:
                         binding.textScan.setText(R.string.error_during_scan);
                         binding.progressScan.setIndeterminate(false);
                         break;

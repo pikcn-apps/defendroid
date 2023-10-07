@@ -12,13 +12,10 @@ import com.pikcn.defendroid.databinding.FragmentAppsAdvisoryBinding;
 import java.util.List;
 
 public class AppsAdvisoryRecyclerViewAdapter extends RecyclerView.Adapter<AppsAdvisoryViewHolder> {
-
     private final List<AppsScanResult> mValues;
-
     public AppsAdvisoryRecyclerViewAdapter(List<AppsScanResult> items) {
         mValues = items;
     }
-
 
     @NonNull
     @Override

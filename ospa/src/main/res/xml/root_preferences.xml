@@ -47,6 +47,12 @@
 
         <Preference
             app:iconSpaceReserved="false"
+            app:key="about_pikcn"
+            app:summary="Pikcn Technologies"
+            app:title="About us" />
+
+        <Preference
+            app:iconSpaceReserved="false"
             app:key="open_source_licenses"
             app:title="Open Source Licenses" />
 

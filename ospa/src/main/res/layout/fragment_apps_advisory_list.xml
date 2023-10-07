@@ -6,7 +6,7 @@
     android:name="com.pikcn.defendroid.ui.apps.AppsAdvisoryFragment"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    app:layoutManager="LinearLayoutManager"
     android:layout_margin="4dp"
+    app:layoutManager="LinearLayoutManager"
     tools:context=".ui.apps.AppsAdvisoryFragment"
     tools:listitem="@layout/fragment_apps_advisory" />

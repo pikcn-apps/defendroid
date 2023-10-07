@@ -4,6 +4,11 @@ import android.os.Parcelable;
 import android.view.View;
 
 public class SettingsScanResult implements View.OnClickListener {
+    public static final String SEVERITY_CRITICAL = "CRITICAL";
+    public static final String SEVERITY_HIGH = "HIGH";
+    public static final String SEVERITY_MEDIUM = "MEDIUM";
+    public static final String SEVERITY_LOW = "LOW";
+
     private final String title;
     private final String description;
     private final String severity;
@@ -30,6 +35,6 @@ public class SettingsScanResult implements View.OnClickListener {
 
     @Override
     public void onClick(View view) {
-        System.out.println("Clicked: " + title + " ~ " + description);
+
     }
 }

@@ -9,6 +9,7 @@ import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.content.pm.ServiceInfo;
 import android.os.Build;
+import android.util.Log;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -16,15 +17,14 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 
-public class AppsScanner {
-
+public final class AppsScanner {
+    private AppsScanner()  { throw new UnsupportedOperationException(); }
     public static List<AppsScanResult> appAnalysis(final Context context) {
         return getAppList(context.getPackageManager());
     }
 
     private static List<AppsScanResult> getAppList(PackageManager pm) {
         List<PackageInfo> packList = getInstalledPackages(pm);
-
         List<AppsScanResult> apps = new ArrayList<>();
 
         for (int i = 0; i < packList.size(); i++) {
@@ -33,19 +33,17 @@ public class AppsScanner {
                 AppDetail app = getAppDetail(pm, packInfo);
                 app.compute();
                 if (app.isUnsafe()) {
-                    System.out.println("Unsafe App: " + app.packageName + " ~ " + app.appName);
                     apps.add(app.toModel(packInfo.applicationInfo.loadIcon(pm)));
                 }
             }
         }
-        System.out.println("Total Unsafe Apps: " + apps.size());
         return apps;
     }
 
     private static List<PackageInfo> getInstalledPackages(final PackageManager pm) {
         if (Build.VERSION.SDK_INT >= 34) {
             return pm.getInstalledPackages(PackageManager.PackageInfoFlags.of(DroidHelper.FLAGS | PackageManager.GET_ATTRIBUTIONS_LONG));
-        } else  if (Build.VERSION.SDK_INT == Build.VERSION_CODES.TIRAMISU) {
+        } else if (Build.VERSION.SDK_INT == Build.VERSION_CODES.TIRAMISU) {
             return pm.getInstalledPackages(PackageManager.PackageInfoFlags.of(DroidHelper.FLAGS));
         } else {
             return pm.getInstalledPackages(DroidHelper.FLAGS);
@@ -56,7 +54,8 @@ public class AppsScanner {
         AppDetail app = new AppDetail();
         populateAppInfo(pm, app, packInfo);
         populateInstallSourceInfo(pm, app);
-        populateMetadataInfo(app, packInfo);
+        populateDeviceAdminInfo(app, packInfo);
+        populateAccessibilityInfo(app, packInfo);
         populatePermissionInfo(app, packInfo);
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
@@ -71,33 +70,27 @@ public class AppsScanner {
             app.internetPermission = permissions.contains(Manifest.permission.INTERNET);
             app.hasInstallPermission = permissions.contains(Manifest.permission.INSTALL_PACKAGES) ||
                     permissions.contains(Manifest.permission.REQUEST_INSTALL_PACKAGES);
-
-
         }
+        app.usesClearTextTraffic = (packInfo.applicationInfo.flags & ApplicationInfo.FLAG_USES_CLEARTEXT_TRAFFIC) > 0;
     }
 
-    private static void populateMetadataInfo(AppDetail app, PackageInfo packInfo) {
+    private static void populateDeviceAdminInfo(final AppDetail app, final PackageInfo packInfo) {
         if (packInfo.receivers != null) {
             for (ActivityInfo info : packInfo.receivers) {
-                if ("android.permission.BIND_DEVICE_ADMIN".equals(info.permission)
-                        || (info.metaData != null && info.metaData.getInt("android.app.device_admin", 0) != 0)) {
+                if ("android.permission.BIND_DEVICE_ADMIN".equals(info.permission) || (info.metaData != null && info.metaData.getInt("android.app.device_admin", 0) != 0)) {
                     app.usesDeviceAdmin = true;
-                    System.out.println("android.app.device_admin present in " + info.name);
                 }
             }
         }
-
+    }
+    private static void populateAccessibilityInfo(final AppDetail app, final PackageInfo packInfo) {
         if (packInfo.services != null) {
             for (ServiceInfo info : packInfo.services) {
-                if ("android.permission.BIND_ACCESSIBILITY_SERVICE".equals(info.permission)
-                        || (info.metaData != null && info.metaData.getInt("android.accessibilityservice", 0) != 0)) {
+                if ("android.permission.BIND_ACCESSIBILITY_SERVICE".equals(info.permission) || (info.metaData != null && info.metaData.getInt("android.accessibilityservice", 0) != 0)) {
                     app.usesAccessibilityService = true;
-                    System.out.println("accessibility service present in " + info.name);
                 }
             }
         }
-
-        app.usesClearTextTraffic = (packInfo.applicationInfo.flags & ApplicationInfo.FLAG_USES_CLEARTEXT_TRAFFIC) > 0;
     }
 
     private static void populateInstallSourceInfo(PackageManager pm, AppDetail app) {
@@ -116,7 +109,7 @@ public class AppsScanner {
             if (Build.VERSION.SDK_INT >= 34 && installer.getUpdateOwnerPackageName() != null) {
                 installers.add(installer.getUpdateOwnerPackageName());
             }
-            if (installers.size() == 0 && !app.isSystemApp) {
+            if (installers.isEmpty() && !app.isSystemApp) {
                 app.installer.add("adb");
             } else {
                 for (String pkg : installers) {
@@ -126,7 +119,7 @@ public class AppsScanner {
                 }
             }
         } catch (PackageManager.NameNotFoundException e) {
-            e.printStackTrace();
+            Log.d(AppsScanner.class.getCanonicalName(), "Cannot resolve " + app.packageName, e);
         }
     }
 
@@ -146,9 +139,8 @@ public class AppsScanner {
             if (appName.length() > 0) {
                 return appName;
             }
-
         } catch (PackageManager.NameNotFoundException e) {
-            e.printStackTrace();
+            Log.d(AppsScanner.class.getCanonicalName(), "Cannot resolve " + packageName, e);
         }
         return null;
     }

@@ -25,7 +25,7 @@ public class SettingsAdvisoryFragment extends Fragment {
 
         final RecyclerView recyclerView = binding.list;
         recyclerView.setLayoutManager(new LinearLayoutManager(inflater.getContext()));
-        recyclerView.setAdapter(new SettingsAdvisoryRecyclerViewAdapter(ScanWorker.SETTINGS_SCAN_RESULTS));
+        recyclerView.setAdapter(new SettingsAdvisoryRecyclerViewAdapter(ScanWorker.getSettingsScanResults()));
 
         return root;
     }

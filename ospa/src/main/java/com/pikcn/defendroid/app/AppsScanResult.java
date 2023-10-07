@@ -4,7 +4,6 @@ import android.graphics.drawable.Drawable;
 import android.view.View;
 
 public class AppsScanResult implements View.OnClickListener {
-
     private final Drawable icon;
     private final String displayName;
     private final String description;

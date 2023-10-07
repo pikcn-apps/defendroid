@@ -15,8 +15,8 @@
         <action
             android:id="@+id/action_eula_to_scan"
             app:destination="@id/nav_scan"
-            app:popUpTo="@id/mobile_navigation"
             app:launchSingleTop="true"
+            app:popUpTo="@id/mobile_navigation"
             app:popUpToInclusive="true"
             app:popUpToSaveState="true" />
     </fragment>

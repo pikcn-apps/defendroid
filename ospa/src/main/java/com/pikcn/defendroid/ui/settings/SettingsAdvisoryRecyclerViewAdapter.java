@@ -11,7 +11,7 @@ import com.pikcn.defendroid.databinding.FragmentSettingsAdvisoryBinding;
 
 import java.util.List;
 
-public class SettingsAdvisoryRecyclerViewAdapter extends RecyclerView.Adapter<SettingsAdvisoryViewHolder> /*implements View.OnClickListener*/ {
+public class SettingsAdvisoryRecyclerViewAdapter extends RecyclerView.Adapter<SettingsAdvisoryViewHolder> {
     private final List<SettingsScanResult> mValues;
 
     public SettingsAdvisoryRecyclerViewAdapter(List<SettingsScanResult> items) {
@@ -21,8 +21,7 @@ public class SettingsAdvisoryRecyclerViewAdapter extends RecyclerView.Adapter<Se
     @NonNull
     @Override
     public SettingsAdvisoryViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        @NonNull FragmentSettingsAdvisoryBinding view = FragmentSettingsAdvisoryBinding.inflate(LayoutInflater.from(parent.getContext()), parent, false);
-        /*view.getRoot().setOnClickListener(this);*/
+        @NonNull final FragmentSettingsAdvisoryBinding view = FragmentSettingsAdvisoryBinding.inflate(LayoutInflater.from(parent.getContext()), parent, false);
         return new SettingsAdvisoryViewHolder(view);
 
     }

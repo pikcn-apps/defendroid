@@ -15,9 +15,9 @@ import com.pikcn.defendroid.R;
 import com.pikcn.defendroid.databinding.ActivityMainBinding;
 
 public class MainDestinationChangedListener implements NavController.OnDestinationChangedListener {
-    ActivityMainBinding mainBinding;
+    private ActivityMainBinding mainBinding;
 
-    public MainDestinationChangedListener(ActivityMainBinding mainBinding) {
+    public MainDestinationChangedListener(final ActivityMainBinding mainBinding) {
         this.mainBinding = mainBinding;
     }
 

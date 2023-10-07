@@ -2,17 +2,17 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="?android:attr/selectableItemBackground"
     android:layout_marginTop="8dp"
     android:layout_marginBottom="8dp"
+    android:background="?android:attr/selectableItemBackground"
     android:orientation="horizontal">
 
     <ImageView
         android:id="@+id/app_adv_icon"
-        android:layout_marginEnd="8dp"
-        android:layout_gravity="center"
         android:layout_width="@android:dimen/app_icon_size"
         android:layout_height="@android:dimen/app_icon_size"
+        android:layout_gravity="center"
+        android:layout_marginEnd="8dp"
         android:contentDescription="@string/application_icon" />
 
     <LinearLayout
@@ -25,9 +25,9 @@
             android:id="@+id/app_adv_name"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textStyle="bold"
             android:lines="1"
-            android:textAppearance="?android:attr/textAppearanceListItemSecondary" />
+            android:textAppearance="?android:attr/textAppearanceListItemSecondary"
+            android:textStyle="bold" />
 
         <TextView
             android:id="@+id/app_adv_desc"
