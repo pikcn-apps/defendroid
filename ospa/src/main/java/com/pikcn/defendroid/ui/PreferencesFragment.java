@@ -16,6 +16,7 @@ import androidx.navigation.Navigation;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceFragmentCompat;
 
+import com.pikcn.defendroid.BuildConfig;
 import com.pikcn.defendroid.R;
 
 public class PreferencesFragment extends PreferenceFragmentCompat implements Preference.OnPreferenceClickListener {
@@ -39,12 +40,17 @@ public class PreferencesFragment extends PreferenceFragmentCompat implements Pre
                     versionPref.setOnPreferenceClickListener(this);
                 }
             } catch (PackageManager.NameNotFoundException e) {
-                Log.d(PreferencesFragment.class.getCanonicalName(), "Cannot resolve self package name", e);
+                if(BuildConfig.DEBUG) Log.d(PreferencesFragment.class.getCanonicalName(), "Cannot resolve self package name", e);
             }
 
             final Preference srcPref = findPreference("application_source_code");
             if (srcPref != null) {
                 srcPref.setOnPreferenceClickListener(this);
+            }
+
+            final Preference privacyPolicy = findPreference("privacy_policy");
+            if (privacyPolicy != null) {
+                privacyPolicy.setOnPreferenceClickListener(this);
             }
 
             final Preference aboutPref = findPreference("about_pikcn");
@@ -65,6 +71,8 @@ public class PreferencesFragment extends PreferenceFragmentCompat implements Pre
         final Intent intent;
         if("application_version".equals(preference.getKey())) {
             intent = new Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/apps/details?id=com.pikcn.defendroid"));
+        } else if("privacy_policy".equals(preference.getKey())) {
+            intent = new Intent(Intent.ACTION_VIEW, Uri.parse("https://pikcn.com/documents/defendroid-privacy-policy.html"));
         } else if("application_source_code".equals(preference.getKey())) {
             intent = new Intent(Intent.ACTION_VIEW, Uri.parse("https://gitlab.com/pikcn/defendroid"));
         } else if("about_pikcn".equals(preference.getKey())) {

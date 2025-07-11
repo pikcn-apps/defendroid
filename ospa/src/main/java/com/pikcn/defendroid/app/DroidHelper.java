@@ -13,11 +13,15 @@ import android.os.Build;
 import android.provider.Settings;
 import android.util.Log;
 
+import com.pikcn.defendroid.BuildConfig;
+
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.text.ParseException;
 import java.util.Locale;
 
+/** @noinspection unused*/
+@SuppressWarnings({"unused", "java:S1172"})
 public final class DroidHelper {
 
     public static final int FLAGS = PackageManager.GET_ACTIVITIES |
@@ -50,7 +54,7 @@ public final class DroidHelper {
             long now = System.currentTimeMillis();
             return now - patchDate < twoMonths;
         } catch (ParseException e) {
-            Log.d(DroidHelper.class.getCanonicalName(), "Cannot parse " + android.os.Build.VERSION.SECURITY_PATCH, e);
+            if(BuildConfig.DEBUG) Log.d(DroidHelper.class.getCanonicalName(), "Cannot parse " + android.os.Build.VERSION.SECURITY_PATCH, e);
         }
         return false;
     }
@@ -81,7 +85,7 @@ public final class DroidHelper {
             int visible = Settings.Secure.getInt(context.getContentResolver(), "lock_pattern_visible_pattern", -1);
             return visible == 1;
         } catch (final SecurityException e) {
-            Log.d(DroidHelper.class.getCanonicalName(), "Cannot get Settings.Secure lock_pattern_visible_pattern", e);
+            if(BuildConfig.DEBUG) Log.d(DroidHelper.class.getCanonicalName(), "Cannot get Settings.Secure lock_pattern_visible_pattern", e);
             return false;
         }
     }
@@ -99,7 +103,7 @@ public final class DroidHelper {
             final int timeout = Settings.Secure.getInt(context.getContentResolver(), "lock_screen_lock_after_timeout", -1);
             return timeout == 0;
         } catch (final SecurityException e) {
-            Log.d(DroidHelper.class.getCanonicalName(), "Cannot get Settings.Secure lock_screen_lock_after_timeout", e);
+            if(BuildConfig.DEBUG) Log.d(DroidHelper.class.getCanonicalName(), "Cannot get Settings.Secure lock_screen_lock_after_timeout", e);
             return true;
         }
     }
@@ -116,7 +120,7 @@ public final class DroidHelper {
             final int result = Settings.Secure.getInt(context.getContentResolver(), "power_button_instantly_locks", -1);
             return result == 1;
         } catch (final SecurityException e) {
-            Log.d(DroidHelper.class.getCanonicalName(), "Cannot get Settings.Secure power_button_instantly_locks", e);
+            if(BuildConfig.DEBUG) Log.d(DroidHelper.class.getCanonicalName(), "Cannot get Settings.Secure power_button_instantly_locks", e);
             return true;
         }
     }
@@ -392,7 +396,7 @@ public final class DroidHelper {
             BluetoothAdapter btAdapter = blueMan.getAdapter();
             return btAdapter != null && btAdapter.isEnabled();
         } catch (Exception e) {
-            Log.d(DroidHelper.class.getCanonicalName(), "Cannot fetch Bluetooth status", e);
+            if(BuildConfig.DEBUG) Log.d(DroidHelper.class.getCanonicalName(), "Cannot fetch Bluetooth status", e);
         }
         return false;
     }
@@ -408,7 +412,7 @@ public final class DroidHelper {
                 return true;
             }
         } catch (IllegalAccessException | IllegalArgumentException | InvocationTargetException | NoSuchMethodException e) {
-            Log.d(DroidHelper.class.getCanonicalName(), "Cannot fetch Hotspot status", e);
+            if(BuildConfig.DEBUG) Log.d(DroidHelper.class.getCanonicalName(), "Cannot fetch Hotspot status", e);
             return isHotspotEnabled2(wifiManager);
         }
         return false;
@@ -423,51 +427,36 @@ public final class DroidHelper {
                 return true;
             }
         } catch (IllegalAccessException | IllegalArgumentException | InvocationTargetException | NoSuchMethodException e) {
-            Log.d(DroidHelper.class.getCanonicalName(), "Cannot fetch Hotspot status using reflection", e);
+            if(BuildConfig.DEBUG) Log.d(DroidHelper.class.getCanonicalName(), "Cannot fetch Hotspot status using reflection", e);
         }
         return false;
     }
 
     public static String getOsName(int sdk) {
         switch (sdk) {
-            case 1:
-            case 2:
-            case 3:
+            case 1,2,3:
                 return "Android Cupcake";
             case 4:
                 return "Android Donut";
-            case 5:
-            case 6:
-            case 7:
+            case 5,6,7:
                 return "Android Eclair";
             case 8:
                 return "AndroidFroyo";
-            case 9:
-            case 10:
+            case 9,10:
                 return "Android Gingerbread";
-            case 11:
-            case 12:
-            case 13:
+            case 11,12,13:
                 return "Android Honeycomb";
-            case 14:
-            case 15:
+            case 14,15:
                 return "Android Ice Cream Sandwich";
-            case 16:
-            case 17:
-            case 18:
-            case 19:
-            case 20:
+            case 16,17,18,19,20:
                 return "Android KitKat";
-            case 21:
-            case 22:
+            case 21,22:
                 return "Android Lollipop";
             case 23:
                 return "Android Marshmallow";
-            case 24:
-            case 25:
+            case 24,25:
                 return "Android Nougat";
-            case 26:
-            case 27:
+            case 26,27:
                 return "Android Oreo";
             case 28:
                 return "Android Pie";
@@ -476,8 +465,9 @@ public final class DroidHelper {
             case 30:
                 return "Android 11";
             case 31:
-            case 32:
                 return "Android 12";
+            case 32:
+                return "Android 12L";
             case 33:
                 return "Android 13";
             case 34:

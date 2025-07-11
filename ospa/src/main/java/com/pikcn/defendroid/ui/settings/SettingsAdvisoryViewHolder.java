@@ -7,9 +7,10 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.pikcn.defendroid.BuildConfig;
 import com.pikcn.defendroid.app.SettingsScanResult;
 import com.pikcn.defendroid.databinding.FragmentSettingsAdvisoryBinding;
-
+@SuppressWarnings("java:S1104")
 public class SettingsAdvisoryViewHolder extends RecyclerView.ViewHolder implements View.OnClickListener {
     public final TextView mTitle;
     public final TextView mDescription;
@@ -34,7 +35,7 @@ public class SettingsAdvisoryViewHolder extends RecyclerView.ViewHolder implemen
         try {
             mItem.onClick(v);
         } catch (Exception e) {
-            Log.d(SettingsAdvisoryViewHolder.class.getCanonicalName(), "Unexpected error in View.OnClickListener", e);
+            if(BuildConfig.DEBUG) Log.d(SettingsAdvisoryViewHolder.class.getCanonicalName(), "Unexpected error in View.OnClickListener", e);
         }
     }
 }

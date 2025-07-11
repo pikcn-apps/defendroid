@@ -8,6 +8,8 @@ import android.util.Log;
 import androidx.annotation.NonNull;
 import androidx.lifecycle.Observer;
 
+import com.pikcn.defendroid.BuildConfig;
+
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -35,7 +37,7 @@ public class ScanWorker implements Runnable {
             HANDLER.post(() -> observer.onChanged(3));  // SUCCEEDED
         } catch (Exception e) {
             HANDLER.post(() -> observer.onChanged(4));  // FAILED
-            Log.d(ScanWorker.class.getCanonicalName(), "Unexpected error in ScanWorker thread", e);
+            if(BuildConfig.DEBUG) Log.d(ScanWorker.class.getCanonicalName(), "Unexpected error in ScanWorker thread", e);
         } finally {
             context = null;
         }

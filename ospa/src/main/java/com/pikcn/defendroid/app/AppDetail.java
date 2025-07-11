@@ -11,6 +11,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Set;
 
+@SuppressWarnings("java:S1104")
 public class AppDetail {
     public String appName;
     public String packageName;

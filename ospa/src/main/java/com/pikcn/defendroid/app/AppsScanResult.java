@@ -1,7 +1,10 @@
 package com.pikcn.defendroid.app;
 
 import android.graphics.drawable.Drawable;
+import android.util.Log;
 import android.view.View;
+
+import com.pikcn.defendroid.BuildConfig;
 
 public class AppsScanResult implements View.OnClickListener {
     private final Drawable icon;
@@ -17,7 +20,7 @@ public class AppsScanResult implements View.OnClickListener {
 
     @Override
     public void onClick(final View view) {
-
+        if(BuildConfig.DEBUG) Log.d(AppsScanResult.class.getCanonicalName(), "Clicked: " + view.getClass().getCanonicalName());
     }
 
     public Drawable getIcon() {

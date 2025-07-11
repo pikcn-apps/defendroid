@@ -8,6 +8,8 @@ import android.util.Log;
 
 import androidx.annotation.NonNull;
 
+import com.pikcn.defendroid.BuildConfig;
+
 import java.io.BufferedInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
@@ -113,20 +115,21 @@ public final class RootTool {
                 int processResult = process.waitFor();
                 final String stdout = readAllText(in, StandardCharsets.UTF_8);
                 final String stderr = readAllText(err, StandardCharsets.UTF_8);
-                Log.d(RootTool.class.getCanonicalName(), "process result: " + processResult);
-                Log.d(RootTool.class.getCanonicalName(), "stdout: " + stdout);
-                Log.d(RootTool.class.getCanonicalName(), "stderr: " + stderr);
-
+                if(BuildConfig.DEBUG) {
+                    Log.d(RootTool.class.getCanonicalName(), "process result: " + processResult);
+                    Log.d(RootTool.class.getCanonicalName(), "stdout: " + stdout);
+                    Log.d(RootTool.class.getCanonicalName(), "stderr: " + stderr);
+                }
                 return stdout != null || (stderr != null && stderr.contains("permission denied"));
             }
         }
         catch (InterruptedException ie) {
-            Log.d(RootTool.class.getCanonicalName(), "Runtime::exec was interrupted for 'which su'", ie);
+            if(BuildConfig.DEBUG) Log.d(RootTool.class.getCanonicalName(), "Runtime::exec was interrupted for 'which su'", ie);
             Thread.currentThread().interrupt();
             return false;
         }
         catch (Exception ex) {
-            Log.d(RootTool.class.getCanonicalName(), "Error in Runtime::exec of 'which su'", ex);
+            if(BuildConfig.DEBUG) Log.d(RootTool.class.getCanonicalName(), "Error in Runtime::exec of 'which su'", ex);
             return false;
         } finally {
             if (process != null) process.destroy();
@@ -152,7 +155,7 @@ public final class RootTool {
             }
             return byteArrayOutputStream.toByteArray();
         } catch (IOException e) {
-            Log.d(RootTool.class.getCanonicalName(), "Cannot read stream", e);
+            if(BuildConfig.DEBUG) Log.d(RootTool.class.getCanonicalName(), "Cannot read stream", e);
             return new byte[0];
         }
     }

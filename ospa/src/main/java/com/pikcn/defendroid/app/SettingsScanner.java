@@ -7,6 +7,8 @@ import java.util.List;
 
 public final class SettingsScanner {
     private SettingsScanner() { throw new UnsupportedOperationException(); }
+
+    @SuppressWarnings("java:S125")
     public static List<SettingsScanResult> systemAnalysis(final Context context) {
         final List<SettingsScanResult> result = new ArrayList<>();
 

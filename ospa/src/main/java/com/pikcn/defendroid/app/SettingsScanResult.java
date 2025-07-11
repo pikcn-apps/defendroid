@@ -1,7 +1,10 @@
 package com.pikcn.defendroid.app;
 
 import android.os.Parcelable;
+import android.util.Log;
 import android.view.View;
+
+import com.pikcn.defendroid.BuildConfig;
 
 public class SettingsScanResult implements View.OnClickListener {
     public static final String SEVERITY_CRITICAL = "CRITICAL";
@@ -12,6 +15,9 @@ public class SettingsScanResult implements View.OnClickListener {
     private final String title;
     private final String description;
     private final String severity;
+
+    /** @noinspection unused*/
+    @SuppressWarnings("unused")
     private Parcelable launchIntent;
 
     public SettingsScanResult(final String title, final String description, final String severity) {
@@ -34,7 +40,9 @@ public class SettingsScanResult implements View.OnClickListener {
     }
 
     @Override
-    public void onClick(View view) {
-
+    public void onClick(final View view) {
+        if(BuildConfig.DEBUG) {
+            Log.d(SettingsScanResult.class.getCanonicalName(), "Clicked: " + view.getClass().getCanonicalName());
+        }
     }
 }

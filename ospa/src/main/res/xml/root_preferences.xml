@@ -47,6 +47,12 @@
 
         <Preference
             app:iconSpaceReserved="false"
+            app:key="privacy_policy"
+            app:summary="Click to open privacy policy in Browser"
+            app:title="Privacy Policy" />
+
+        <Preference
+            app:iconSpaceReserved="false"
             app:key="about_pikcn"
             app:summary="Pikcn Technologies"
             app:title="About us" />

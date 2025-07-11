@@ -14,8 +14,6 @@ import com.pikcn.defendroid.app.ScanWorker;
 import com.pikcn.defendroid.databinding.FragmentSettingsAdvisoryListBinding;
 
 public class SettingsAdvisoryFragment extends Fragment {
-    public SettingsAdvisoryFragment() {
-    }
 
     @Override
     public View onCreateView(@NonNull final LayoutInflater inflater, final ViewGroup container, final Bundle savedInstanceState) {

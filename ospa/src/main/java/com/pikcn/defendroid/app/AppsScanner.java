@@ -11,6 +11,8 @@ import android.content.pm.ServiceInfo;
 import android.os.Build;
 import android.util.Log;
 
+import com.pikcn.defendroid.BuildConfig;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
@@ -119,7 +121,7 @@ public final class AppsScanner {
                 }
             }
         } catch (PackageManager.NameNotFoundException e) {
-            Log.d(AppsScanner.class.getCanonicalName(), "Cannot resolve " + app.packageName, e);
+            if(BuildConfig.DEBUG) Log.d(AppsScanner.class.getCanonicalName(), "Cannot resolve " + app.packageName, e);
         }
     }
 
@@ -140,7 +142,7 @@ public final class AppsScanner {
                 return appName;
             }
         } catch (PackageManager.NameNotFoundException e) {
-            Log.d(AppsScanner.class.getCanonicalName(), "Cannot resolve " + packageName, e);
+            if(BuildConfig.DEBUG) Log.d(AppsScanner.class.getCanonicalName(), "Cannot resolve " + packageName, e);
         }
         return null;
     }
