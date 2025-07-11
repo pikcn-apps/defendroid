@@ -113,7 +113,7 @@ public final class DroidHelper {
      * 1.5 (L1) Ensure 'Power button instantly locks' is set to 'Enabled'
      *
      * @param context Application Context
-     * @return
+     * @return boolean value of power_button_instantly_locks
      */
     public static boolean isInstantPowerLockSet(final Context context) {
         try {
@@ -127,21 +127,10 @@ public final class DroidHelper {
 
     /**
      * CIS_Google_Android_Benchmark_v1.4.0
-     * 1.6 (L1) Ensure 'Lock Screen Message' is configured
-     *
-     * @param context Application Context
-     * @return
-     */
-    public static boolean isLockScreenMessageSet(Context context) {
-        return false;
-    }
-
-    /**
-     * CIS_Google_Android_Benchmark_v1.4.0
      * 1.7 (L2) Do not connect to untrusted Wi-Fi networks
      *
      * @param context Application Context
-     * @return
+     * @return boolean value of SECURITY_TYPE_OPEN
      */
     public static boolean isWiFiSecure(Context context) {
         WifiManager wifi = (WifiManager) context.getApplicationContext().getSystemService(Context.WIFI_SERVICE);
@@ -160,7 +149,7 @@ public final class DroidHelper {
      * 1.8 (L2) Ensure 'Show passwords' is set to 'Disabled'
      *
      * @param context Application Context
-     * @return
+     * @return boolean of TEXT_SHOW_PASSWORD
      */
     public static boolean isPasswordHidden(Context context) {
         int show = Settings.System.getInt(context.getContentResolver(), Settings.System.TEXT_SHOW_PASSWORD, 0);
@@ -433,55 +422,30 @@ public final class DroidHelper {
     }
 
     public static String getOsName(int sdk) {
-        switch (sdk) {
-            case 1,2,3:
-                return "Android Cupcake";
-            case 4:
-                return "Android Donut";
-            case 5,6,7:
-                return "Android Eclair";
-            case 8:
-                return "AndroidFroyo";
-            case 9,10:
-                return "Android Gingerbread";
-            case 11,12,13:
-                return "Android Honeycomb";
-            case 14,15:
-                return "Android Ice Cream Sandwich";
-            case 16,17,18,19,20:
-                return "Android KitKat";
-            case 21,22:
-                return "Android Lollipop";
-            case 23:
-                return "Android Marshmallow";
-            case 24,25:
-                return "Android Nougat";
-            case 26,27:
-                return "Android Oreo";
-            case 28:
-                return "Android Pie";
-            case 29:
-                return "Android 10";
-            case 30:
-                return "Android 11";
-            case 31:
-                return "Android 12";
-            case 32:
-                return "Android 12L";
-            case 33:
-                return "Android 13";
-            case 34:
-                return "Android 14";
-            case 35:
-                return "Android 15";
-            case 36:    // Assumed Future Name
-                return "Android 16";
-            case 37:    // Assumed Future Name
-                return "Android 17";
-            default:
-                return "Android <Unknown>";
-        }
+        return switch (sdk) {
+            case 1, 2, 3 -> "Android Cupcake";
+            case 4 -> "Android Donut";
+            case 5, 6, 7 -> "Android Eclair";
+            case 8 -> "AndroidFroyo";
+            case 9, 10 -> "Android Gingerbread";
+            case 11, 12, 13 -> "Android Honeycomb";
+            case 14, 15 -> "Android Ice Cream Sandwich";
+            case 16, 17, 18, 19, 20 -> "Android KitKat";
+            case 21, 22 -> "Android 5 (Lollipop)";
+            case 23 -> "Android 6 (Marshmallow)";
+            case 24, 25 -> "Android 7 (Nougat)";
+            case 26, 27 -> "Android 8 (Oreo)";
+            case 28 -> "Android 9 (Pie)";
+            case 29 -> "Android 10 (Q)";
+            case 30 -> "Android 11 (R)";
+            case 31, 32 -> "Android 12 (S)";
+            case 33 -> "Android 13 (Tiramisu)";
+            case 34 -> "Android 14 (Upside Down Cake)";
+            case 35 -> "Android 15 (Vanilla Ice Cream)";
+            case 36 -> "Android 16 (Baklava)";
+            case 37 -> "Android 17"; // Assumed Future Name
+            case 38 -> "Android 18"; // Assumed Future Name
+            default -> "Android <Unknown>";
+        };
     }
-
-
 }

@@ -94,7 +94,7 @@ public final class RootTool {
         final HashSet<String> resultSet = new HashSet<>();
         final List<PackageInfo> packList = packageManager.getInstalledPackages(0);
         for (final PackageInfo packInfo: packList) {
-            if ((packInfo.applicationInfo.flags & ApplicationInfo.FLAG_SYSTEM) != 0) {
+            if (packInfo.applicationInfo!=null && ((packInfo.applicationInfo.flags & ApplicationInfo.FLAG_SYSTEM) != 0)) {
                 resultSet.add(packInfo.packageName);
             }
         }

@@ -71,6 +71,7 @@ public class ScanFragment extends Fragment {
                 binding.progressScan.setVisibility(View.VISIBLE);
                 binding.textScan.setVisibility(View.VISIBLE);
             });
+
         }
     }
 

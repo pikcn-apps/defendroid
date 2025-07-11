@@ -69,21 +69,23 @@ public class PreferencesFragment extends PreferenceFragmentCompat implements Pre
     public boolean onPreferenceClick(@NonNull Preference preference) {
         final Context context = preference.getContext();
         final Intent intent;
-        if("application_version".equals(preference.getKey())) {
-            intent = new Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/apps/details?id=com.pikcn.defendroid"));
-        } else if("privacy_policy".equals(preference.getKey())) {
-            intent = new Intent(Intent.ACTION_VIEW, Uri.parse("https://pikcn.com/documents/defendroid-privacy-policy.html"));
-        } else if("application_source_code".equals(preference.getKey())) {
-            intent = new Intent(Intent.ACTION_VIEW, Uri.parse("https://gitlab.com/pikcn/defendroid"));
-        } else if("about_pikcn".equals(preference.getKey())) {
-            intent = new Intent(Intent.ACTION_VIEW, Uri.parse("https://pikcn.com/about/"));
-        } else {
-            intent = null;
-            final Activity activity = getActivity();
-            if(activity!=null && "open_source_licenses".equals(preference.getKey())) {
-                final NavController navController = Navigation.findNavController(activity, R.id.nav_host_fragment_content_main);
-                navController.navigate(R.id.nav_licences);
-                return true;
+        switch (preference.getKey()) {
+            case "application_version" ->
+                    intent = new Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/apps/details?id=com.pikcn.defendroid"));
+            case "privacy_policy" ->
+                    intent = new Intent(Intent.ACTION_VIEW, Uri.parse("https://pikcn.com/documents/defendroid-privacy-policy.html"));
+            case "application_source_code" ->
+                    intent = new Intent(Intent.ACTION_VIEW, Uri.parse("https://gitlab.com/pikcn/defendroid"));
+            case "about_pikcn" ->
+                    intent = new Intent(Intent.ACTION_VIEW, Uri.parse("https://pikcn.com/about/"));
+            case null, default -> {
+                intent = null;
+                final Activity activity = getActivity();
+                if (activity != null && "open_source_licenses".equals(preference.getKey())) {
+                    final NavController navController = Navigation.findNavController(activity, R.id.nav_host_fragment_content_main);
+                    navController.navigate(R.id.nav_licences);
+                    return true;
+                }
             }
         }
 

@@ -1,20 +1,20 @@
 import com.github.jk1.license.render.SimpleHtmlReportRenderer
 
 plugins {
-    id 'com.android.application' version '8.7.3'
-    id "org.sonarqube" version "5.1.0.4882"
+    id 'com.android.application' version '8.11.1'
+    id "org.sonarqube" version "6.2.0.5505"
 }
 
 android {
     namespace 'com.pikcn.defendroid'
-    compileSdk 35
+    compileSdk 36
 
     defaultConfig {
         applicationId "com.pikcn.defendroid"
         minSdk 30
-        targetSdk 35
-        versionCode 3
-        versionName "0.0.3"
+        targetSdk 36
+        versionCode 4
+        versionName "0.0.4"
         versionNameSuffix "-Beta"
     }
 
@@ -41,7 +41,7 @@ android {
         skipTestGroups = false
         format = 'ALL'
         nvd {
-            apiKey = '94589f90-6629-42ad-a7b0-b8351ad7c0b0'
+            apiKey = ''
         }
     }
 
@@ -68,8 +68,8 @@ android {
 
 dependencies {
     implementation 'androidx.preference:preference:1.2.1'
-    implementation 'androidx.navigation:navigation-fragment:2.8.2'
-    implementation 'androidx.navigation:navigation-ui:2.8.2'
+    implementation 'androidx.navigation:navigation-fragment:2.9.1'
+    implementation 'androidx.navigation:navigation-ui:2.9.1'
 
     androidTestImplementation 'androidx.test.espresso:espresso-core:3.6.1'
 }

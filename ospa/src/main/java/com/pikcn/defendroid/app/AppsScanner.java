@@ -11,6 +11,8 @@ import android.content.pm.ServiceInfo;
 import android.os.Build;
 import android.util.Log;
 
+import androidx.annotation.NonNull;
+
 import com.pikcn.defendroid.BuildConfig;
 
 import java.util.ArrayList;
@@ -31,7 +33,7 @@ public final class AppsScanner {
 
         for (int i = 0; i < packList.size(); i++) {
             PackageInfo packInfo = packList.get(i);
-            if (!isSystemPackage(packInfo.applicationInfo)) {
+            if (packInfo.applicationInfo!=null && !isSystemPackage(packInfo.applicationInfo)) {
                 AppDetail app = getAppDetail(pm, packInfo);
                 app.compute();
                 if (app.isUnsafe()) {
@@ -60,7 +62,7 @@ public final class AppsScanner {
         populateAccessibilityInfo(app, packInfo);
         populatePermissionInfo(app, packInfo);
 
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        if (packInfo.applicationInfo!=null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             packInfo.applicationInfo.getRequestRawExternalStorageAccess();
         }
         return app;
@@ -73,7 +75,7 @@ public final class AppsScanner {
             app.hasInstallPermission = permissions.contains(Manifest.permission.INSTALL_PACKAGES) ||
                     permissions.contains(Manifest.permission.REQUEST_INSTALL_PACKAGES);
         }
-        app.usesClearTextTraffic = (packInfo.applicationInfo.flags & ApplicationInfo.FLAG_USES_CLEARTEXT_TRAFFIC) > 0;
+        app.usesClearTextTraffic = packInfo.applicationInfo != null && ((packInfo.applicationInfo.flags & ApplicationInfo.FLAG_USES_CLEARTEXT_TRAFFIC) > 0);
     }
 
     private static void populateDeviceAdminInfo(final AppDetail app, final PackageInfo packInfo) {
@@ -98,19 +100,7 @@ public final class AppsScanner {
     private static void populateInstallSourceInfo(PackageManager pm, AppDetail app) {
         try {
             final InstallSourceInfo installer = pm.getInstallSourceInfo(app.packageName);
-            final HashSet<String> installers = new HashSet<>();
-            if (installer.getInitiatingPackageName() != null) {
-                installers.add(installer.getInitiatingPackageName());
-            }
-            if (installer.getInstallingPackageName() != null) {
-                installers.add(installer.getInstallingPackageName());
-            }
-            if (installer.getOriginatingPackageName() != null) {
-                installers.add(installer.getOriginatingPackageName());
-            }
-            if (Build.VERSION.SDK_INT >= 34 && installer.getUpdateOwnerPackageName() != null) {
-                installers.add(installer.getUpdateOwnerPackageName());
-            }
+            final HashSet<String> installers = getInstallers(installer);
             if (installers.isEmpty() && !app.isSystemApp) {
                 app.installer.add("adb");
             } else {
@@ -125,20 +115,41 @@ public final class AppsScanner {
         }
     }
 
+    @NonNull
+    private static HashSet<String> getInstallers(InstallSourceInfo installer) {
+        final HashSet<String> installers = new HashSet<>();
+        if (installer.getInitiatingPackageName() != null) {
+            installers.add(installer.getInitiatingPackageName());
+        }
+        if (installer.getInstallingPackageName() != null) {
+            installers.add(installer.getInstallingPackageName());
+        }
+        if (installer.getOriginatingPackageName() != null) {
+            installers.add(installer.getOriginatingPackageName());
+        }
+        if (Build.VERSION.SDK_INT >= 34 && installer.getUpdateOwnerPackageName() != null) {
+            installers.add(installer.getUpdateOwnerPackageName());
+        }
+        return installers;
+    }
+
     private static void populateAppInfo(PackageManager pm, AppDetail app, PackageInfo packInfo) {
-        app.packageName = packInfo.applicationInfo.packageName;
-        app.appName = String.valueOf(packInfo.applicationInfo.loadLabel(pm));
-        app.targetSdkVersion = packInfo.applicationInfo.targetSdkVersion;
-        app.compileSdkVersion = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S ? packInfo.applicationInfo.compileSdkVersion : 0;
-        app.isSystemApp = isSystemPackage(packInfo.applicationInfo);
-        app.isUnlaunchable = pm.getLaunchIntentForPackage(app.packageName) == null;
+        if(packInfo.applicationInfo!=null)
+        {
+            app.packageName = packInfo.applicationInfo.packageName;
+            app.appName = String.valueOf(packInfo.applicationInfo.loadLabel(pm));
+            app.targetSdkVersion = packInfo.applicationInfo.targetSdkVersion;
+            app.compileSdkVersion = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S ? packInfo.applicationInfo.compileSdkVersion : 0;
+            app.isSystemApp = isSystemPackage(packInfo.applicationInfo);
+            app.isUnlaunchable = pm.getLaunchIntentForPackage(app.packageName) == null;
+        }
     }
 
     public static String getAppNameFromPkgName(PackageManager packageManager, String packageName) {
         try {
             ApplicationInfo info = packageManager.getApplicationInfo(packageName, PackageManager.GET_META_DATA);
             String appName = (String) packageManager.getApplicationLabel(info);
-            if (appName.length() > 0) {
+            if (!appName.isEmpty()) {
                 return appName;
             }
         } catch (PackageManager.NameNotFoundException e) {
