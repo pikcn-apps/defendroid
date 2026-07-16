@@ -22,6 +22,10 @@ release/
 debug/
 lint/
 
+# Keep the debug-only StrictMode diagnostics in source control.
+!ospa/src/debug/
+!ospa/src/debug/**
+
 # Local configuration file (sdk path, etc)
 local.properties
 /local.properties

@@ -1,44 +1,35 @@
 package com.pikcn.defendroid.ui.apps;
 
-import android.util.Log;
-import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.pikcn.defendroid.BuildConfig;
 import com.pikcn.defendroid.app.AppsScanResult;
 import com.pikcn.defendroid.databinding.FragmentAppsAdvisoryBinding;
-@SuppressWarnings("java:S1104")
-public class AppsAdvisoryViewHolder extends RecyclerView.ViewHolder implements View.OnClickListener {
-    public final ImageView mIcon;
-    public final TextView mTitle;
-    public final TextView mDescription;
-    public AppsScanResult mItem;
 
-    public AppsAdvisoryViewHolder(FragmentAppsAdvisoryBinding binding) {
+final class AppsAdvisoryViewHolder extends RecyclerView.ViewHolder {
+    private final ImageView icon;
+    private final TextView title;
+    private final TextView description;
+
+    AppsAdvisoryViewHolder(@NonNull FragmentAppsAdvisoryBinding binding) {
         super(binding.getRoot());
-        binding.getRoot().setOnClickListener(this);
-        mTitle = binding.appAdvName;
-        mIcon = binding.appAdvIcon;
-        mDescription = binding.appAdvDesc;
+        title = binding.appAdvName;
+        icon = binding.appAdvIcon;
+        description = binding.appAdvDesc;
     }
 
+    void bind(@NonNull AppsScanResult item) {
+        title.setText(item.getDisplayName());
+        icon.setImageDrawable(item.getIcon());
+        description.setText(item.getDescription());
+    }
 
     @NonNull
     @Override
     public String toString() {
-        return super.toString() + " '" + mTitle.getText() + " ~ " + "'";
-    }
-
-    @Override
-    public void onClick(View v) {
-        try {
-            mItem.onClick(v);
-        } catch (Exception e) {
-            if(BuildConfig.DEBUG) Log.d(AppsAdvisoryViewHolder.class.getCanonicalName(), "Unexpected error in View.OnClickListener", e);
-        }
+        return super.toString() + " '" + title.getText() + "'";
     }
 }

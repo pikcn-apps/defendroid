@@ -4,8 +4,12 @@
 
     <uses-permission
         android:name="android.permission.QUERY_ALL_PACKAGES"
-        tools:ignore="QueryAllPackagesPermission" />
+        tools:ignore="PackageVisibilityPolicy,QueryAllPackagesPermission" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+
+    <uses-feature
+        android:name="android.hardware.wifi"
+        android:required="false" />
 
     <uses-permission
         android:name="com.pikcn.defendroid.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
@@ -13,11 +17,13 @@
 
     <permission
         android:name="com.pikcn.defendroid.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+        tools:ignore="PermissionNamingConvention"
         tools:node="remove" />
 
     <application
         android:allowBackup="false"
         android:dataExtractionRules="@xml/data_extraction_rules"
+        android:enableOnBackInvokedCallback="true"
         android:fullBackupContent="@xml/backup"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
@@ -25,7 +31,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.OpenSecurityPrivacyAdvisory.NoActionBar"
         android:usesCleartextTraffic="false"
-        tools:targetApi="s">
+        tools:targetApi="tiramisu">
         <activity
             android:name=".ui.MainActivity"
             android:exported="true"

@@ -8,30 +8,32 @@ import androidx.annotation.NonNull;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
-import java.util.Locale;
 import java.util.Set;
+import java.util.TreeSet;
 
-@SuppressWarnings("java:S1104")
-public class AppDetail {
-    public String appName;
-    public String packageName;
-    public boolean isSystemApp;
-    public int targetSdkVersion;
-    public int compileSdkVersion;
-    public boolean internetPermission;
+final class AppDetail {
+    String appName = "";
+    String packageName = "";
+    boolean isSystemApp;
+    int targetSdkVersion;
+    int compileSdkVersion;
 
-    public Set<String> installer = new HashSet<>();
-    public boolean usesClearTextTraffic;
-    public boolean usesAccessibilityService;
-    public boolean usesDeviceAdmin;
+    final Set<String> installer = new HashSet<>();
+    boolean usesClearTextTraffic;
+    boolean usesAccessibilityService;
+    boolean usesDeviceAdmin;
     private boolean isOld;
     private boolean unverifiedSource;
-    public boolean isUnlaunchable;
-    public boolean hasInstallPermission;
+    boolean isUnlaunchable;
+    boolean requestsInstallPackages;
+    boolean isThirdPartyKeyboard;
+    final Set<String> grantedDangerousPermissionLabels =
+            new TreeSet<>(String.CASE_INSENSITIVE_ORDER);
 
 
-    public void compute() {
-        isOld = (targetSdkVersion > 0 && Build.VERSION.SDK_INT - targetSdkVersion > 2) || (compileSdkVersion > 0 && Build.VERSION.SDK_INT - compileSdkVersion > 2);
+    void compute() {
+        isOld = (targetSdkVersion > 0 && Build.VERSION.SDK_INT - targetSdkVersion > 2)
+                || (compileSdkVersion > 0 && Build.VERSION.SDK_INT - compileSdkVersion > 2);
         unverifiedSource = !isVerifiedSource();
     }
 
@@ -45,8 +47,10 @@ public class AppDetail {
     }
 
 
-    public boolean isUnsafe() {
-        return isOld || unverifiedSource || usesClearTextTraffic || usesAccessibilityService || usesDeviceAdmin || isUnlaunchable || hasInstallPermission;
+    boolean isUnsafe() {
+        return isOld || unverifiedSource || usesClearTextTraffic || usesAccessibilityService
+                || usesDeviceAdmin || (isUnlaunchable && !isSystemApp) || requestsInstallPackages
+                || isThirdPartyKeyboard || !grantedDangerousPermissionLabels.isEmpty();
     }
 
     @NonNull
@@ -64,20 +68,22 @@ public class AppDetail {
         List<String> messages = new ArrayList<>();
         if (isOld) {
             if (compileSdkVersion == targetSdkVersion || compileSdkVersion == 0) {
-                messages.add(String.format(Locale.US, "App made for %s, your system is Android %s.",
-                        DroidHelper.getOsName(targetSdkVersion), DroidHelper.getOsName(Build.VERSION.SDK_INT)));
+                messages.add("App made for " + DroidHelper.getOsName(targetSdkVersion)
+                        + ", your system is Android " + DroidHelper.getOsName(Build.VERSION.SDK_INT) + ".");
             } else if (compileSdkVersion < targetSdkVersion) {
-                messages.add(String.format(Locale.US, "App compiled for %s, your system is Android %s.",
-                        DroidHelper.getOsName(compileSdkVersion), DroidHelper.getOsName(Build.VERSION.SDK_INT)));
+                messages.add("App compiled for " + DroidHelper.getOsName(compileSdkVersion)
+                        + ", your system is Android " + DroidHelper.getOsName(Build.VERSION.SDK_INT) + ".");
             } else {
-                messages.add(String.format(Locale.US, "App compiled for %s, your system is Android %s.",
-                        DroidHelper.getOsName(targetSdkVersion), DroidHelper.getOsName(Build.VERSION.SDK_INT)));
+                messages.add("App compiled for " + DroidHelper.getOsName(targetSdkVersion)
+                        + ", your system is Android " + DroidHelper.getOsName(Build.VERSION.SDK_INT) + ".");
             }
         }
         if (unverifiedSource) {
             // App not from Play Store, but installed via adb.
-            final String installerName = installer.size() == 1 ? installer.toArray(new String[1])[0] : installer.toString();
-            messages.add(String.format(Locale.US, "App not from Play Store, installed via %s.", installerName));
+            final String installerName = installer.size() == 1
+                    ? installer.iterator().next()
+                    : installer.toString();
+            messages.add("App not from Play Store, installed via " + installerName + ".");
         }
 
         if (usesClearTextTraffic) {
@@ -96,14 +102,22 @@ public class AppDetail {
             messages.add("Hidden App.");
         }
 
-        if (hasInstallPermission) {
-            messages.add("App can install other apps.");
+        if (requestsInstallPackages) {
+            messages.add("App requests permission to install unknown apps.");
+        }
+
+        if (!grantedDangerousPermissionLabels.isEmpty()) {
+            messages.add("Review granted sensitive permissions.");
+        }
+
+        if (isThirdPartyKeyboard) {
+            messages.add("App provides a third-party keyboard. Review whether it is approved.");
         }
 
         return messages;
     }
 
-    public AppsScanResult toModel(Drawable icon) {
+    AppsScanResult toModel(Drawable icon) {
         return new AppsScanResult(appName, packageName, this.toString(), icon);
     }
 }

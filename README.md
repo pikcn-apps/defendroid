@@ -12,7 +12,7 @@ Enhance your privacy settings with Defendroid's easy-to-follow suggestions. Take
 
 ## 📋 CIS Google Android Benchmark Usage
 
-Defendroid leverages the CIS Google Android Benchmark v1.4.0 to provide you with industry-standard recommendations, ensuring your device meets the highest security benchmarks.
+Defendroid leverages the CIS Google Android Benchmark v1.6.0 to provide you with industry-standard recommendations, ensuring your device meets the highest security benchmarks.
 
 ## 🌐 Offline & No Data Sharing
 

@@ -17,12 +17,14 @@ import com.pikcn.defendroid.databinding.ActivityMainBinding;
 public class MainDestinationChangedListener implements NavController.OnDestinationChangedListener {
     private final ActivityMainBinding mainBinding;
 
-    public MainDestinationChangedListener(final ActivityMainBinding mainBinding) {
+    public MainDestinationChangedListener(@NonNull final ActivityMainBinding mainBinding) {
         this.mainBinding = mainBinding;
     }
 
     @Override
-    public void onDestinationChanged(@NonNull NavController navController, @NonNull NavDestination navDestination, @Nullable Bundle bundle) {
+    public void onDestinationChanged(@NonNull NavController navController,
+                                     @NonNull NavDestination navDestination,
+                                     @Nullable Bundle bundle) {
         final int currentId = navDestination.getId();
         final BottomNavigationView bottomNavigationView = mainBinding.appBarMain.contentMain.bottomNavView;
         final FloatingActionButton floatingActionButton = mainBinding.appBarMain.fab;
@@ -34,6 +36,7 @@ public class MainDestinationChangedListener implements NavController.OnDestinati
             } else {
                 bottomNavigationView.setVisibility(View.GONE);
             }
+            mainBinding.appBarMain.contentMain.getRoot().requestApplyInsets();
         }
 
         if (floatingActionButton != null) {

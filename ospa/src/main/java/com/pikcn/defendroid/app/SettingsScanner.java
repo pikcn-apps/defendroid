@@ -5,62 +5,109 @@ import android.content.Context;
 import java.util.ArrayList;
 import java.util.List;
 
-public final class SettingsScanner {
+final class SettingsScanner {
     private SettingsScanner() { throw new UnsupportedOperationException(); }
 
-    @SuppressWarnings("java:S125")
-    public static List<SettingsScanResult> systemAnalysis(final Context context) {
+    static List<SettingsScanResult> systemAnalysis(final Context context) {
         final List<SettingsScanResult> result = new ArrayList<>();
+        final Context applicationContext = context.getApplicationContext();
 
         if (!DroidHelper.isSecurityPatched()) {
-            // CIS_Google_Android_Benchmark_v1.4.0 - 1.1 //
-            result.add(new SettingsScanResult("Device does not have latest security patch", "Last security patch is older than 2 months", SettingsScanResult.SEVERITY_CRITICAL));
+            // CIS_Google_Android_Benchmark_v1.6.0 - 1.1 //
+            result.add(new SettingsScanResult(
+                    "Outdated Security patch",
+                    "Review system updates to determine whether a newer security patch is available"));
         }
 
-        if (!DroidHelper.isDeviceSecured(context.getApplicationContext())) {
-            // CIS_Google_Android_Benchmark_v1.4.0 - 1.2 //
-            result.add(new SettingsScanResult("No Password set", "Password must be set to protect your device", SettingsScanResult.SEVERITY_CRITICAL));
+        if (!DroidHelper.isDeviceSecured(applicationContext)) {
+            // CIS_Google_Android_Benchmark_v1.6.0 - 1.2 //
+            result.add(new SettingsScanResult(
+                    "No Password set",
+                    "Password must be set to protect your device"));
         }
 
-        if (DroidHelper.isPatternVisible(context.getApplicationContext())) {
-            // CIS_Google_Android_Benchmark_v1.4.0 - 1.3 //
-            result.add(new SettingsScanResult("Lock pattern is visible", "Lock Pattern must be hidden", SettingsScanResult.SEVERITY_HIGH));
+        if (DroidHelper.isPatternVisible(applicationContext)) {
+            // CIS_Google_Android_Benchmark_v1.6.0 - 1.3 //
+            result.add(new SettingsScanResult(
+                    "Lock pattern is visible",
+                    "Lock Pattern must be hidden"));
         }
 
-        if (!DroidHelper.isLockScreenTimeoutZero(context.getApplicationContext())) {
-            // CIS_Google_Android_Benchmark_v1.4.0 - 1.4 //
-            result.add(new SettingsScanResult("Lock Immediately is not set", "Screen should lock immediately", SettingsScanResult.SEVERITY_HIGH));
+        if (!DroidHelper.isLockScreenTimeoutZero(applicationContext)) {
+            // CIS_Google_Android_Benchmark_v1.6.0 - 1.4 //
+            result.add(new SettingsScanResult(
+                    "Lock Immediately is not set",
+                    "Screen should lock immediately"));
         }
 
-        if (!DroidHelper.isInstantPowerLockSet(context.getApplicationContext())) {
-            // CIS_Google_Android_Benchmark_v1.4.0 - 1.5 //
-            result.add(new SettingsScanResult("Instant power lock is not set", "Power button should instantly lock the device", SettingsScanResult.SEVERITY_HIGH));
+        if (!DroidHelper.isInstantPowerLockSet(applicationContext)) {
+            // CIS_Google_Android_Benchmark_v1.6.0 - 1.5 //
+            result.add(new SettingsScanResult(
+                    "Instant power lock is not set",
+                    "Power button should instantly lock the device"));
         }
 
-        /*if (!DroidHelper.isLockScreenMessageSet(context.getApplicationContext())) {
-            // CIS_Google_Android_Benchmark_v1.4.0 - 1.6 //
-            result.add(new SettingsScanResult("title", "Description", "High"));
+        if (!DroidHelper.isPasswordHidden(applicationContext)) {
+            // CIS_Google_Android_Benchmark_v1.6.0 - 1.8 //
+            result.add(new SettingsScanResult(
+                    "Password characters are visible by default",
+                    "Password characters should be hidden by default"));
         }
 
-        if (!DroidHelper.isLockAutomaticallySet(context.getApplicationContext())) {
-            result.add(new SettingsScanResult("Automatic Lock is not set", "Automatically Lock should be set to Immediately", "CRITICAL"));
-        }*/
+        if (DroidHelper.isDeveloperModeEnabled(applicationContext)) {
+            // CIS_Google_Android_Benchmark_v1.6.0 - 1.9 //
+            result.add(new SettingsScanResult(
+                    "Developer Options are Enabled",
+                    "Developer options must be disabled unless you use this device "
+                            + "for Android app development or testing"));
+        }
 
+        if (DroidHelper.isAdbEnabled(applicationContext)) {
+            result.add(new SettingsScanResult(
+                    "ADB is Enabled",
+                    "ADB must be disabled unless you use this device for Android app development or testing"));
+        }
 
         if (RootTool.isRooted(context.getPackageManager())) {
-            result.add(new SettingsScanResult("This device is rooted", "Rooted devices are more vulnerable to malware attacks and do not receive security updates", SettingsScanResult.SEVERITY_CRITICAL));
+            // CIS_Google_Android_Benchmark_v1.6.0 - 1.11 //
+            result.add(new SettingsScanResult(
+                    "Possible root indicators detected",
+                    "Review the device for rooting; an ordinary app cannot prove root status"));
         }
 
-        if (DroidHelper.isDeveloperModeEnabled(context.getApplicationContext())) {
-            result.add(new SettingsScanResult("Developer Options are Enabled", "Developer options must be disabled unless you use this device for Android app development or testing", SettingsScanResult.SEVERITY_CRITICAL));
+        if (DroidHelper.isAutomaticTimeOrTimeZoneDisabled(applicationContext)) {
+            // CIS_Google_Android_Benchmark_v1.6.0 - 1.14 //
+            result.add(new SettingsScanResult(
+                    "Automatic time or time zone is disabled",
+                    "Enable both network-provided time and network-provided time zone"));
         }
 
-        if (DroidHelper.isAdbEnabled(context.getApplicationContext())) {
-            result.add(new SettingsScanResult("ADB is Enabled", "ADB must be disabled unless you use this device for Android app development or testing", SettingsScanResult.SEVERITY_CRITICAL));
+        if (DroidHelper.isScreenTimeoutLongerThanTwoMinutes(applicationContext)) {
+            // CIS_Google_Android_Benchmark_v1.6.0 - 1.20 //
+            result.add(new SettingsScanResult(
+                    "Screen timeout is long",
+                    "Use a screen timeout of 2 minutes or less"));
         }
 
-        if (!DroidHelper.isPasswordHidden(context.getApplicationContext())) {
-            result.add(new SettingsScanResult("Password is visible by default", "Password must be hidden by default", SettingsScanResult.SEVERITY_MEDIUM));
+        if (DroidHelper.isBluetoothEnabled(applicationContext)) {
+            // CIS_Google_Android_Benchmark_v1.6.0 - 1.26 //
+            result.add(new SettingsScanResult(
+                    "Bluetooth is enabled",
+                    "Turn Bluetooth off when it is not needed or review all paired devices"));
+        }
+
+        if (DroidHelper.hasAssociatedProfilesToReview(applicationContext)) {
+            // CIS_Google_Android_Benchmark_v1.6.0 - 1.28 //
+            result.add(new SettingsScanResult(
+                    "Associated user profiles require review",
+                    "Review associated profiles and remove any that are no longer required"));
+        }
+
+        if (DroidHelper.isWifiScanningAlwaysAvailable(applicationContext)) {
+            // CIS_Google_Android_Benchmark_v1.6.0 - 2.10 //
+            result.add(new SettingsScanResult(
+                    "Wi-Fi scanning is enabled",
+                    "Disable Wi-Fi scanning when Wi-Fi is off to reduce location exposure"));
         }
 
         return result;

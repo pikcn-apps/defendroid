@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="?android:attr/selectableItemBackground"
     android:orientation="vertical"
     android:padding="16dp">
 
@@ -10,14 +10,18 @@
         android:id="@+id/result_title"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:lines="1"
+        android:maxLines="3"
+        android:textIsSelectable="true"
         android:textAppearance="?android:attr/textAppearanceListItemSecondary"
-        android:textStyle="bold" />
+        android:textStyle="bold"
+        tools:ignore="UnusedIds" />
 
     <TextView
         android:id="@+id/result_desc"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:maxLines="3"
-        android:textAppearance="?android:attr/textAppearanceListItem" />
+        android:maxLines="6"
+        android:textIsSelectable="true"
+        android:textAppearance="?android:attr/textAppearanceListItem"
+        tools:ignore="UnusedIds" />
 </LinearLayout>

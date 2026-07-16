@@ -19,7 +19,8 @@
             android:layout_marginBottom="32dp"
             android:text="@string/scan"
             android:textColor="#ffffff"
-            android:textSize="20sp" />
+            android:textSize="20sp"
+            tools:ignore="UnusedIds" />
 
         <com.google.android.material.progressindicator.LinearProgressIndicator
             android:id="@+id/progress_scan"
@@ -30,7 +31,8 @@
             android:indeterminate="true"
             android:visibility="invisible"
             app:indicatorDirectionLinear="endToStart"
-            app:trackThickness="8dp" />
+            app:trackThickness="8dp"
+            tools:ignore="UnusedIds" />
 
         <TextView
             android:id="@+id/text_scan"
@@ -38,7 +40,8 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="32dp"
             android:text="@string/start_scan"
-            android:visibility="invisible" />
+            android:visibility="invisible"
+            tools:ignore="UnusedIds" />
 
     </LinearLayout>
 

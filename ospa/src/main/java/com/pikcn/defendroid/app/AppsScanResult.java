@@ -1,36 +1,33 @@
 package com.pikcn.defendroid.app;
 
 import android.graphics.drawable.Drawable;
-import android.util.Log;
-import android.view.View;
 
-import com.pikcn.defendroid.BuildConfig;
+import androidx.annotation.NonNull;
 
-public class AppsScanResult implements View.OnClickListener {
+public final class AppsScanResult {
     private final Drawable icon;
     private final String displayName;
     private final String description;
 
 
-    public AppsScanResult(String appName, String packageName, String description, Drawable icon) {
+    AppsScanResult(@NonNull String appName, @NonNull String packageName,
+                   @NonNull String description, @NonNull Drawable icon) {
         this.displayName = appName + " (" + packageName + ")";
         this.description = description;
         this.icon = icon;
     }
 
-    @Override
-    public void onClick(final View view) {
-        if(BuildConfig.DEBUG) Log.d(AppsScanResult.class.getCanonicalName(), "Clicked: " + view.getClass().getCanonicalName());
-    }
-
+    @NonNull
     public Drawable getIcon() {
         return icon;
     }
 
+    @NonNull
     public String getDisplayName() {
         return displayName;
     }
 
+    @NonNull
     public String getDescription() {
         return description;
     }

@@ -1,432 +1,198 @@
 package com.pikcn.defendroid.app;
 
-
 import android.app.KeyguardManager;
-import android.bluetooth.BluetoothAdapter;
-import android.bluetooth.BluetoothManager;
 import android.content.Context;
 import android.content.pm.PackageManager;
 import android.icu.text.SimpleDateFormat;
-import android.net.wifi.WifiInfo;
 import android.net.wifi.WifiManager;
-import android.os.Build;
+import android.os.UserManager;
 import android.provider.Settings;
 import android.util.Log;
 
 import com.pikcn.defendroid.BuildConfig;
 
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
 import java.text.ParseException;
+import java.util.Date;
 import java.util.Locale;
 
-/** @noinspection unused*/
-@SuppressWarnings({"unused", "java:S1172"})
-public final class DroidHelper {
+final class DroidHelper {
+    private static final long MAXIMUM_SCREEN_TIMEOUT_MILLIS = 120_000L;
 
-    public static final int FLAGS = PackageManager.GET_ACTIVITIES |
-            PackageManager.GET_CONFIGURATIONS |
-            PackageManager.GET_GIDS |
-            PackageManager.GET_INSTRUMENTATION |
-            /*PackageManager.GET_INTENT_FILTERS |*/
-            PackageManager.GET_META_DATA |
+    static final int FLAGS = PackageManager.GET_META_DATA |
             PackageManager.GET_PERMISSIONS |
-            PackageManager.GET_PROVIDERS |
             PackageManager.GET_RECEIVERS |
-            PackageManager.GET_SERVICES |
-            PackageManager.GET_SHARED_LIBRARY_FILES |
-            PackageManager.GET_SIGNING_CERTIFICATES |
-            PackageManager.GET_URI_PERMISSION_PATTERNS;
+            PackageManager.GET_SERVICES;
 
-    private DroidHelper() { throw new UnsupportedOperationException(); }
+    private DroidHelper() {
+        throw new UnsupportedOperationException();
+    }
+
     /**
-     * CIS_Google_Android_Benchmark_v1.4.0
-     * 1.1 (L1) Ensure device firmware is up to date
-     * Ensure that the device is kept up to date with security patch levels
-     * Firmware updates often include critical security fixes that reduce the probability of an attacker remotely exploiting the device. The device should be on the latest security patch level as applicable
+     * CIS Google Android Benchmark v1.6.0, 1.1: keep device firmware up to date.
      *
-     * @return true if the security patch date is not older than 2 months
+     * @return true when the security patch date is less than 60 days old
      */
-    public static boolean isSecurityPatched() {
+    static boolean isSecurityPatched() {
         try {
-            long twoMonths = 1000L * 60L * 60L * 24L * 60L;
-            long patchDate = new SimpleDateFormat("yyyy-MM-dd", Locale.US).parse(android.os.Build.VERSION.SECURITY_PATCH).getTime();
-            long now = System.currentTimeMillis();
-            return now - patchDate < twoMonths;
+            final long sixtyDays = 1000L * 60L * 60L * 24L * 60L;
+            final Date parsedPatchDate = new SimpleDateFormat("yyyy-MM-dd", Locale.US)
+                    .parse(android.os.Build.VERSION.SECURITY_PATCH);
+            if (parsedPatchDate == null) {
+                return false;
+            }
+            final long patchDate = parsedPatchDate.getTime();
+            return System.currentTimeMillis() - patchDate < sixtyDays;
         } catch (ParseException e) {
-            if(BuildConfig.DEBUG) Log.d(DroidHelper.class.getCanonicalName(), "Cannot parse " + android.os.Build.VERSION.SECURITY_PATCH, e);
-        }
-        return false;
-    }
-
-    /**
-     * CIS_Google_Android_Benchmark_v1.4.0
-     * 1.2 (L1) Ensure 'Screen Lock' is set to 'Enabled'
-     * Enabling Screen Lock requires user authentication before interacting with the device. As a result, Screen Lock strengthens application and data protection and improves device security
-     *
-     * @param context Application Context
-     * @return true if PIN, pattern or password is set on the device
-     */
-    public static boolean isDeviceSecured(final Context context) {
-        final KeyguardManager keyguardManager = (KeyguardManager) context.getSystemService(Context.KEYGUARD_SERVICE);
-        return keyguardManager.isDeviceSecure();
-    }
-
-    /**
-     * CIS_Google_Android_Benchmark_v1.4.0
-     * 1.3 (L1) Ensure 'Make pattern visible' is set to 'Disabled' (if using a pattern as device lock mechanism)
-     * Keeping device unlock patterns visible during device unlock can reveal the pattern and is vulnerable to shoulder surfing attacks. Therefore, is it not a best practice to make the device pattern visible.
-     *
-     * @param context Application Context
-     * @return true if using a pattern as device lock mechanism and pattern is visible
-     */
-    public static boolean isPatternVisible(final Context context) {
-        try {
-            int visible = Settings.Secure.getInt(context.getContentResolver(), "lock_pattern_visible_pattern", -1);
-            return visible == 1;
-        } catch (final SecurityException e) {
-            if(BuildConfig.DEBUG) Log.d(DroidHelper.class.getCanonicalName(), "Cannot get Settings.Secure lock_pattern_visible_pattern", e);
+            if (BuildConfig.DEBUG) {
+                Log.d(DroidHelper.class.getCanonicalName(),
+                        "Cannot parse " + android.os.Build.VERSION.SECURITY_PATCH, e);
+            }
             return false;
         }
     }
 
     /**
-     * CIS_Google_Android_Benchmark_v1.4.0
-     * 1.4 (L1) Ensure 'Make pattern visible' is set to 'Disabled' (if using a pattern as device lock mechanism)
-     * Keeping device unlock patterns visible during device unlock can reveal the pattern and is vulnerable to shoulder surfing attacks. Therefore, is it not a best practice to make the device pattern visible.
-     *
-     * @param context Application Context
-     * @return true if using a pattern as device lock mechanism and pattern is visible
+     * CIS Google Android Benchmark v1.6.0, 1.2: enable a secure screen lock.
      */
-    public static boolean isLockScreenTimeoutZero(final Context context) {
+    static boolean isDeviceSecured(final Context context) {
+        final KeyguardManager keyguardManager =
+                (KeyguardManager) context.getSystemService(Context.KEYGUARD_SERVICE);
+        return keyguardManager != null && keyguardManager.isDeviceSecure();
+    }
+
+    /**
+     * CIS Google Android Benchmark v1.6.0, 1.3: hide the unlock pattern.
+     */
+    static boolean isPatternVisible(final Context context) {
         try {
-            final int timeout = Settings.Secure.getInt(context.getContentResolver(), "lock_screen_lock_after_timeout", -1);
+            final int visible = Settings.Secure.getInt(
+                    context.getContentResolver(), "lock_pattern_visible_pattern", -1);
+            return visible == 1;
+        } catch (SecurityException e) {
+            if (BuildConfig.DEBUG) {
+                Log.d(DroidHelper.class.getCanonicalName(),
+                        "Cannot get Settings.Secure lock_pattern_visible_pattern", e);
+            }
+            return false;
+        }
+    }
+
+    /**
+     * CIS Google Android Benchmark v1.6.0, 1.4: lock immediately after timeout.
+     */
+    static boolean isLockScreenTimeoutZero(final Context context) {
+        try {
+            final int timeout = Settings.Secure.getInt(
+                    context.getContentResolver(), "lock_screen_lock_after_timeout");
             return timeout == 0;
-        } catch (final SecurityException e) {
-            if(BuildConfig.DEBUG) Log.d(DroidHelper.class.getCanonicalName(), "Cannot get Settings.Secure lock_screen_lock_after_timeout", e);
+        } catch (Settings.SettingNotFoundException | SecurityException e) {
+            if (BuildConfig.DEBUG) {
+                Log.d(DroidHelper.class.getCanonicalName(),
+                        "Cannot get Settings.Secure lock_screen_lock_after_timeout", e);
+            }
             return true;
         }
     }
 
     /**
-     * CIS_Google_Android_Benchmark_v1.4.0
-     * 1.5 (L1) Ensure 'Power button instantly locks' is set to 'Enabled'
-     *
-     * @param context Application Context
-     * @return boolean value of power_button_instantly_locks
+     * CIS Google Android Benchmark v1.6.0, 1.5: power button instantly locks.
      */
-    public static boolean isInstantPowerLockSet(final Context context) {
+    static boolean isInstantPowerLockSet(final Context context) {
         try {
-            final int result = Settings.Secure.getInt(context.getContentResolver(), "power_button_instantly_locks", -1);
+            final int result = Settings.Secure.getInt(
+                    context.getContentResolver(), "power_button_instantly_locks");
             return result == 1;
-        } catch (final SecurityException e) {
-            if(BuildConfig.DEBUG) Log.d(DroidHelper.class.getCanonicalName(), "Cannot get Settings.Secure power_button_instantly_locks", e);
+        } catch (Settings.SettingNotFoundException | SecurityException e) {
+            if (BuildConfig.DEBUG) {
+                Log.d(DroidHelper.class.getCanonicalName(),
+                        "Cannot get Settings.Secure power_button_instantly_locks", e);
+            }
             return true;
         }
     }
 
     /**
-     * CIS_Google_Android_Benchmark_v1.4.0
-     * 1.7 (L2) Do not connect to untrusted Wi-Fi networks
-     *
-     * @param context Application Context
-     * @return boolean value of SECURITY_TYPE_OPEN
+     * CIS Google Android Benchmark v1.6.0, 1.8: hide passwords while typing.
      */
-    public static boolean isWiFiSecure(Context context) {
-        WifiManager wifi = (WifiManager) context.getApplicationContext().getSystemService(Context.WIFI_SERVICE);
-        WifiInfo wi = wifi.getConnectionInfo();
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            int type = wi.getCurrentSecurityType();
-            return type != WifiInfo.SECURITY_TYPE_OPEN;
-        } else {
-            // TODO: for SDK 30 how to check WiFi status?
-            return true;
-        }
-    }
-
-    /**
-     * CIS_Google_Android_Benchmark_v1.4.0
-     * 1.8 (L2) Ensure 'Show passwords' is set to 'Disabled'
-     *
-     * @param context Application Context
-     * @return boolean of TEXT_SHOW_PASSWORD
-     */
-    public static boolean isPasswordHidden(Context context) {
-        int show = Settings.System.getInt(context.getContentResolver(), Settings.System.TEXT_SHOW_PASSWORD, 0);
+    static boolean isPasswordHidden(final Context context) {
+        final int show = Settings.System.getInt(
+                context.getContentResolver(), Settings.System.TEXT_SHOW_PASSWORD, 0);
         return show == 0;
     }
 
     /**
-     * CIS_Google_Android_Benchmark_v1.4.0
-     * 1.9 (L1) Ensure 'Developer Options' is set to 'Disabled'
-     *
-     * @param context Application Context
-     * @return true if Developer Options are enabled
+     * CIS Google Android Benchmark v1.6.0, 1.9: disable developer options.
      */
-    public static boolean isDeveloperModeEnabled(Context context) {
-        int dev = Settings.Global.getInt(context.getContentResolver(), Settings.Global.DEVELOPMENT_SETTINGS_ENABLED, 0);
-        return dev != 0;
+    static boolean isDeveloperModeEnabled(final Context context) {
+        final int enabled = Settings.Global.getInt(
+                context.getContentResolver(), Settings.Global.DEVELOPMENT_SETTINGS_ENABLED, 0);
+        return enabled != 0;
+    }
+
+    static boolean isAdbEnabled(final Context context) {
+        final int enabled = Settings.Global.getInt(
+                context.getContentResolver(), Settings.Global.ADB_ENABLED, 0);
+        return enabled != 0;
     }
 
     /**
-     * Continuation of CIS Android Benchmark 1.9
+     * CIS Google Android Benchmark v1.6.0, 1.14: use automatic time and time zone.
      *
-     * @param context Application Context
-     * @return true if ADB is enabled
+     * <p>The public settings can be absent or ignored on some devices, so this reports only an
+     * explicit disabled value and treats an unavailable value as unknown.</p>
      */
-    public static boolean isAdbEnabled(Context context) {
-        int adb = Settings.Global.getInt(context.getContentResolver(), Settings.Global.ADB_ENABLED, 0);
-        return adb != 0;
+    static boolean isAutomaticTimeOrTimeZoneDisabled(final Context context) {
+        final int automaticTime = Settings.Global.getInt(
+                context.getContentResolver(), Settings.Global.AUTO_TIME, -1);
+        final int automaticTimeZone = Settings.Global.getInt(
+                context.getContentResolver(), Settings.Global.AUTO_TIME_ZONE, -1);
+        return automaticTime == 0 || automaticTimeZone == 0;
     }
 
     /**
-     * 1.10 (L1) Ensure 'Install unknown apps' is set to 'Disabled'
-     *
-     * @param context Application Context
-     * @return true if any app is allowed to install unknown apps
+     * CIS Google Android Benchmark v1.6.0, 1.20: use a screen timeout of two minutes or less.
      */
-    public static boolean isUnknownSourcesDisabled(Context context) {
-        return false;
+    static boolean isScreenTimeoutLongerThanTwoMinutes(final Context context) {
+        final long timeout = Settings.System.getLong(
+                context.getContentResolver(), Settings.System.SCREEN_OFF_TIMEOUT, -1L);
+        return timeout > MAXIMUM_SCREEN_TIMEOUT_MILLIS;
     }
 
     /**
-     * 1.11 (L1) Do not root a user device
-     *
-     * @param context Application Context
-     * @return true if device is rooted
+     * CIS Google Android Benchmark v1.6.0, 1.26: disable Bluetooth when it is not required.
      */
-    public static boolean isDeviceRooted(Context context) {
-        return RootTool.isRooted(context.getPackageManager());
+    static boolean isBluetoothEnabled(final Context context) {
+        final int enabled = Settings.Global.getInt(
+                context.getContentResolver(), Settings.Global.BLUETOOTH_ON, 0);
+        return enabled == 1;
     }
 
     /**
-     * 1.12 (L2) Ensure 'Smart Lock' is set to 'Disabled'
+     * CIS Google Android Benchmark v1.6.0, 1.28: periodically review existing user profiles.
      *
-     * @param context Application Context
-     * @return true if device is rooted
+     * <p>This public API sees only profiles associated with the current user. It intentionally
+     * does not request privileged user-management access.</p>
      */
-    public static boolean isSmartLockEnabled(Context context) {
-        return false;
+    static boolean hasAssociatedProfilesToReview(final Context context) {
+        final UserManager userManager = context.getSystemService(UserManager.class);
+        return userManager != null && userManager.getUserProfiles().size() > 1;
     }
 
     /**
-     * 1.13 (L2) Ensure 'Lock SIM card' is set to 'Enabled'
-     *
-     * @param context Application Context
-     * @return true if device is rooted
+     * CIS Google Android Benchmark v1.6.0, 2.10: disable Wi-Fi scanning when Wi-Fi is off.
      */
-    public static boolean isSimLockEnabled(Context context) {
-        return false;
+    @SuppressWarnings("deprecation")
+    static boolean isWifiScanningAlwaysAvailable(final Context context) {
+        final WifiManager wifiManager = context.getSystemService(WifiManager.class);
+        return wifiManager != null && wifiManager.isScanAlwaysAvailable();
     }
 
-    /**
-     * 1.14 (L2) Ensure 'Find My Device' is set to 'Enabled'
-     *
-     * @param context Application Context
-     * @return true if device is rooted
-     */
-    public static boolean isFindMyDeviceEnabled(Context context) {
-        return false;
-    }
-
-    /**
-     * 1.15 (L1) Ensure 'Use network-provided time' and 'Use networkprovided time zone' are set to 'Enabled'
-     *
-     * @param context Application Context
-     * @return true if device is rooted
-     */
-    public static boolean isNetWorkProvidedTimeEnabled(Context context) {
-        return false;
-    }
-
-    /**
-     * 1.16 (L1) Ensure 'Remotely locate this device' is set to 'Enabled'
-     *
-     * @param context Application Context
-     * @return true if device is rooted
-     */
-    public static boolean isLocationTrackingEnabled(Context context) {
-        return false;
-    }
-
-    /**
-     * 1.17 (L1) Ensure 'Allow remote lock and erase' is set to 'Enabled'
-     *
-     * @param context Application Context
-     * @return true if device is rooted
-     */
-    public static boolean isRemoteWipeEnabled(Context context) {
-        return false;
-    }
-
-    /**
-     * 1.18 (L1) Ensure 'Scan device for security threats' is set to 'Enabled'
-     *
-     * @param context Application Context
-     * @return true if device is rooted
-     */
-    public static boolean isAppScanningEnabled(Context context) {
-        return false;
-    }
-
-    /**
-     * 1.19 (L1) Ensure 'Improve harmful app detection' is set to 'Enabled'
-     *
-     * @param context Application Context
-     * @return true if device is rooted
-     */
-    public static boolean isNewAppSubmissionEnabled(Context context) {
-        return false;
-    }
-
-    /**
-     * 1.20 (L1) Ensure 'Ask for unlock pattern/PIN/password before unpinning' is set to 'Enabled'
-     *
-     * @param context Application Context
-     * @return true if device is rooted
-     */
-    public static boolean isUnpinningSecure(Context context) {
-        return false;
-    }
-
-    /**
-     * 1.21 (L1) Ensure 'Screen timeout' is set to '1 minute or less'
-     *
-     * @param context Application Context
-     * @return true if device is rooted
-     */
-    public static boolean isScreenTimeoutShort(Context context) {
-        return false;
-    }
-
-    /**
-     * 1.22 (L1) Ensure 'Wi-Fi assistant' is set to 'Disabled'
-     *
-     * @param context Application Context
-     * @return true if device is rooted
-     */
-    public static boolean isWifiAssistantDisabled(Context context) {
-        return false;
-    }
-
-    /**
-     * 1.23 (L1) Keep device Apps up to date
-     *
-     * @param context Application Context
-     * @return true if device is rooted
-     */
-    public static boolean isAutoAppUpdateEnabled(Context context) {
-        return false;
-    }
-
-    /**
-     * 1.24 (L1) Ensure 'Add users from lock screen' is set to 'Disabled'
-     *
-     * @param context Application Context
-     * @return true if device is rooted
-     */
-    public static boolean isAddUsersDisabled(Context context) {
-        return false;
-    }
-
-    /**
-     * 1.25 (L1) Ensure 'Guest profiles' do not exist
-     *
-     * @param context Application Context
-     * @return true if device is rooted
-     */
-    public static boolean isGuestProfilesDisabled(Context context) {
-        return false;
-    }
-
-    // 1.26 (L1) Review app permissions periodically
-
-    /**
-     * 1.27 (L1) Ensure 'Instant apps' is set to 'Disabled'
-     *
-     * @param context Application Context
-     * @return true if device is rooted
-     */
-    public static boolean isInstantAppsDisabled(Context context) {
-        return false;
-    }
-
-    /**
-     * 1.28 (L1) Ensure 'Bluetooth' Pairing is Configured
-     *
-     * @param context Application Context
-     * @return true if device is rooted
-     */
-    public static boolean isBluetoothEnabled(Context context) {
-        int bt = Settings.Global.getInt(context.getContentResolver(),
-                Settings.Global.BLUETOOTH_ON, 0);
-        return bt != 0 || isBluetoothAdapterEnabled(context);
-    }
-
-    /**
-     * 1.29 (L1) Ensure that no 3rd party keyboards are installed
-     *
-     * @param context Application Context
-     * @return true if device is rooted
-     */
-    public static boolean isKeyboardAppInstalled(Context context) {
-        return false;
-    }
-
-    // 1.30 (L1) Review existing user profiles periodically
-
-    public static boolean isLockAutomaticallySet(Context context) {
-        return false;
-    }
-
-    public static boolean isBluetoothAdapterEnabled(Context context) {
-        try {
-            BluetoothManager blueMan = (BluetoothManager) context.getSystemService(Context.BLUETOOTH_SERVICE);
-            BluetoothAdapter btAdapter = blueMan.getAdapter();
-            return btAdapter != null && btAdapter.isEnabled();
-        } catch (Exception e) {
-            if(BuildConfig.DEBUG) Log.d(DroidHelper.class.getCanonicalName(), "Cannot fetch Bluetooth status", e);
-        }
-        return false;
-    }
-
-    public static boolean isHotspotEnabled(Context context) {
-        WifiManager wifiManager = (WifiManager) context.getApplicationContext().getSystemService(Context.WIFI_SERVICE);
-        try {
-
-            Method method = wifiManager.getClass().getDeclaredMethod("isWifiApEnabled");
-            method.setAccessible(true);
-            Boolean booleanValue = (Boolean) method.invoke(wifiManager, (Object[]) null);
-            if (Boolean.TRUE.equals(booleanValue)) {
-                return true;
-            }
-        } catch (IllegalAccessException | IllegalArgumentException | InvocationTargetException | NoSuchMethodException e) {
-            if(BuildConfig.DEBUG) Log.d(DroidHelper.class.getCanonicalName(), "Cannot fetch Hotspot status", e);
-            return isHotspotEnabled2(wifiManager);
-        }
-        return false;
-    }
-
-    public static boolean isHotspotEnabled2(WifiManager wifiManager) {
-        try {
-            Method method = wifiManager.getClass().getDeclaredMethod("getWifiApState");
-            method.setAccessible(true);
-            Integer actualState = (Integer) method.invoke(wifiManager, (Object[]) null);
-            if (Integer.valueOf(13).equals(actualState)) {
-                return true;
-            }
-        } catch (IllegalAccessException | IllegalArgumentException | InvocationTargetException | NoSuchMethodException e) {
-            if(BuildConfig.DEBUG) Log.d(DroidHelper.class.getCanonicalName(), "Cannot fetch Hotspot status using reflection", e);
-        }
-        return false;
-    }
-
-    public static String getOsName(int sdk) {
+    static String getOsName(final int sdk) {
         return switch (sdk) {
             case 1, 2, 3 -> "Android Cupcake";
             case 4 -> "Android Donut";
             case 5, 6, 7 -> "Android Eclair";
-            case 8 -> "AndroidFroyo";
+            case 8 -> "Android Froyo";
             case 9, 10 -> "Android Gingerbread";
             case 11, 12, 13 -> "Android Honeycomb";
             case 14, 15 -> "Android Ice Cream Sandwich";
@@ -443,8 +209,8 @@ public final class DroidHelper {
             case 34 -> "Android 14 (Upside Down Cake)";
             case 35 -> "Android 15 (Vanilla Ice Cream)";
             case 36 -> "Android 16 (Baklava)";
-            case 37 -> "Android 17"; // Assumed Future Name
-            case 38 -> "Android 18"; // Assumed Future Name
+            case 37 -> "Android 17";
+            case 38 -> "Android 18";
             default -> "Android <Unknown>";
         };
     }

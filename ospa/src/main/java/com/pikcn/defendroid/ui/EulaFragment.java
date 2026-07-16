@@ -1,56 +1,85 @@
 package com.pikcn.defendroid.ui;
 
 import android.content.Context;
-import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
-import androidx.fragment.app.FragmentActivity;
-import androidx.navigation.NavController;
-import androidx.navigation.fragment.NavHostFragment;
-import androidx.preference.PreferenceManager;
+import androidx.lifecycle.LiveData;
+import androidx.lifecycle.MutableLiveData;
+import androidx.lifecycle.ViewModel;
+import androidx.lifecycle.ViewModelProvider;
 
-import com.pikcn.defendroid.R;
 import com.pikcn.defendroid.databinding.FragmentEulaBinding;
 
 public class EulaFragment extends Fragment {
-
     private FragmentEulaBinding binding;
+    private EulaAcceptanceViewModel acceptanceViewModel;
 
+    @NonNull
     @Override
-    public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
+    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
+                             @Nullable Bundle savedInstanceState) {
         binding = FragmentEulaBinding.inflate(inflater, container, false);
         return binding.getRoot();
     }
 
     @Override
-    public void onViewCreated(@NonNull View view, Bundle savedInstanceState) {
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
+        acceptanceViewModel = new ViewModelProvider(requireActivity())
+                .get(EulaAcceptanceViewModel.class);
+        acceptanceViewModel.getAcceptanceResult().observe(
+                getViewLifecycleOwner(), this::finishAcceptance);
 
         binding.buttonAcceptEula.setOnClickListener(buttonView -> {
-            final SharedPreferences pref = PreferenceManager.getDefaultSharedPreferences(buttonView.getContext());
-            pref.edit().putBoolean("eula_accepted", true).apply();
-            final NavController controller = NavHostFragment.findNavController(EulaFragment.this);
-            controller.navigate(R.id.action_eula_to_scan);
-            final FragmentActivity activity = getActivity();
-            if (activity != null) {
-                activity.invalidateOptionsMenu();
-            }
+            buttonView.setEnabled(false);
+            acceptanceViewModel.beginAcceptance();
+            final Context applicationContext =
+                    buttonView.getContext().getApplicationContext();
+            final Thread preferenceThread = new Thread(() -> {
+                final boolean saved = MainActivity.EulaAcceptanceStore.accept(
+                        applicationContext);
+                acceptanceViewModel.finishAcceptance(saved);
+            }, "Defendroid EULA write");
+            preferenceThread.start();
         });
     }
 
-    @Override
-    public void onAttach(@NonNull Context context) {
-        super.onAttach(context);
+    private void finishAcceptance(@Nullable final Boolean saved) {
+        if (Boolean.TRUE.equals(saved)) {
+            if (getActivity() instanceof MainActivity activity) {
+                activity.onEulaAccepted();
+            }
+            return;
+        }
 
-        final NavController controller = NavHostFragment.findNavController(EulaFragment.this);
-        if (PreferenceManager.getDefaultSharedPreferences(context).getBoolean("eula_accepted", false)) {
-            controller.navigate(R.id.action_eula_to_scan);
+        final FragmentEulaBinding currentBinding = binding;
+        if (currentBinding == null) {
+            return;
+        }
+        currentBinding.buttonAcceptEula.setEnabled(saved != null);
+    }
+
+    public static final class EulaAcceptanceViewModel extends ViewModel {
+        private final MutableLiveData<Boolean> acceptanceResult = new MutableLiveData<>();
+
+        @NonNull
+        LiveData<Boolean> getAcceptanceResult() {
+            return acceptanceResult;
+        }
+
+        void beginAcceptance() {
+            acceptanceResult.setValue(null);
+        }
+
+        void finishAcceptance(final boolean saved) {
+            acceptanceResult.postValue(saved);
         }
     }
 

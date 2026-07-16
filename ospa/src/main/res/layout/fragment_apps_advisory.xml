@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginTop="8dp"
     android:layout_marginBottom="8dp"
-    android:background="?android:attr/selectableItemBackground"
     android:orientation="horizontal">
 
     <ImageView
@@ -13,7 +13,8 @@
         android:layout_height="@android:dimen/app_icon_size"
         android:layout_gravity="center"
         android:layout_marginEnd="8dp"
-        android:contentDescription="@string/application_icon" />
+        android:contentDescription="@string/application_icon"
+        tools:ignore="UnusedIds" />
 
     <LinearLayout
         android:layout_width="wrap_content"
@@ -25,16 +26,20 @@
             android:id="@+id/app_adv_name"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:lines="1"
+            android:maxLines="3"
+            android:textIsSelectable="true"
             android:textAppearance="?android:attr/textAppearanceListItemSecondary"
-            android:textStyle="bold" />
+            android:textStyle="bold"
+            tools:ignore="UnusedIds" />
 
         <TextView
             android:id="@+id/app_adv_desc"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:maxLines="3"
-            android:textAppearance="?android:attr/textAppearanceListItemSecondary" />
+            android:maxLines="6"
+            android:textIsSelectable="true"
+            android:textAppearance="?android:attr/textAppearanceListItemSecondary"
+            tools:ignore="UnusedIds" />
     </LinearLayout>
 
 
