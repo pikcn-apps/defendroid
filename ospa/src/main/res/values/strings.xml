@@ -1,7 +1,22 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
+<!--
+     Copyright (C) 2026 Pikcn Technologies (OPC) Private Limited
+
+     Licensed under the Apache License, Version 2.0 (the "License");
+     you may not use this file except in compliance with the License.
+     You may obtain a copy of the License at
+
+          http://www.apache.org/licenses/LICENSE-2.0
+
+     Unless required by applicable law or agreed to in writing, software
+     distributed under the License is distributed on an "AS IS" BASIS,
+     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+     See the License for the specific language governing permissions and
+     limitations under the License.
+-->
+<resources>
     <string name="app_name">Defendroid</string>
 
-    <string name="eula_label">Defendroid | EULA</string>
+    <string name="eula_label">End User License Agreement</string>
     <string name="menu_apps_advisory">App advisories</string>
     <string name="menu_settings_advisory">Settings advisories</string>
     <string name="menu_apps_short">Apps</string>
@@ -9,68 +24,67 @@
     <string name="menu_preferences">Preferences</string>
     <string name="menu_licences">Open-source licenses</string>
 
-    <string name="next">I accept and continue</string>
-    <string name="welcome_title">Private by design</string>
-    <string name="welcome_subtitle">Clear security guidance that stays on your device.</string>
-    <string name="trust_on_device">Analysis stays on-device</string>
+    <string name="next">Accept and continue</string>
+    <string name="welcome_title">On-device security advisory</string>
+    <string name="welcome_subtitle">Security and privacy guidance that remains on this device.</string>
+    <string name="trust_on_device">Analysis remains on the device</string>
     <string name="trust_no_internet">No internet access</string>
-    <string name="trust_no_ads">Always free and ad-free</string>
-    <string name="agreement_title">Before you continue</string>
-    <string name="agreement_intro">Please review the agreement below. Defendroid reports items for your attention; it never changes your apps or device settings.</string>
-    <string name="agreement_acceptance_note">By continuing, you confirm that you have read and accepted the agreement.</string>
-    <!-- Preserve the reviewed legal copy's straight quotation marks. -->
-    <string name="eula" tools:ignore="TypographyQuotes">End User License Agreement (EULA) for Defendroid\n\nEffective Date: 16th July, 2026\n\nThis End User License Agreement ("EULA") is a legal agreement between you ("User" or "You") and Pikcn Technologies Private Limited ("Licensor" or "We") for the use of the Defendroid application ("Application"). By installing, accessing, or using the Application, you agree to be bound by the terms of this Agreement. If you do not agree to these terms, please do not install or use the Application.\n\n\n1. License Grant\n\nSubject to your compliance with the terms of this EULA, Licensor grants you a limited, non-exclusive, non-transferable, revocable license to use the Application solely for your personal, non-commercial purposes, in accordance with the GNU Affero General Public License version 3.0 (AGPLv3) under which Defendroid is distributed as open source.\n\n\n2. Use Restrictions\n\nYou may not:\n\nModify, adapt, translate, reverse engineer, decompile, disassemble, or create derivative works based on the Application.\n\nDistribute, sublicense, lease, rent, loan, or otherwise make the Application available to third parties, except as permitted under AGPLv3.\n\nRemove, alter, or obscure any copyright, trademark, or other proprietary rights notices contained in the Application.\n\n\n3. Data Handling and Privacy\n\nDefendroid does not collect any personally identifiable information (PII) from users. It operates entirely offline and has no internet access. It uses read-only Wi-Fi state access solely to check whether Wi-Fi scanning remains available while Wi-Fi is off. All data, including collated information, is processed solely on your device. Any data generated during the app&#8217;s operation is stored securely on your device and is not transmitted elsewhere. This data is automatically deleted when the app is uninstalled. We do not collect or share any personal or other information. Please refer to our Privacy Policy (https://pikcn.com/documents/defendroid-privacy-policy.html) for more details.\n\n\n4. Non-Commercial Use\n\nDefendroid is an open-source security and privacy advisory tool designed solely for non-commercial purposes. "Non-commercial use" means that you may not use the Application for any activities that generate revenue or are otherwise intended for commercial purposes. This includes, but is not limited to, using the Application in connection with any business, commercial enterprise or for-profit activity.\n\n\n5. Purpose Limitation\n\nDefendroid is an open-source security and privacy advisory tool. It is not an antivirus application.\n\n\n6. Limitation of Liability\n\nWhile Defendroid aims to enhance your device&#8217;s security and privacy, Licensor is not responsible for any damage or loss that may occur, including those not highlighted by the app. The Application is provided "as is" without warranties.\n\n\n7. Distribution\n\nDefendroid is distributed exclusively via the Google Play Store and under the terms of AGPLv3.\n\n\n8. Governing Law\n\nThis EULA shall be subject only to the jurisdiction of Courts at Bengaluru (India), without regard to its conflict of law principles.\n\n\n9. Contact Information\n\nIf you have any questions or concerns about this EULA or the Application, please contact us at info@pikcn.com.\n\n\n10. Entire Agreement\n\nThis EULA, together with our Privacy Policy (https://pikcn.com/documents/defendroid-privacy-policy.html), constitutes the entire agreement between you and Licensor regarding the Application and supersedes all prior and contemporaneous understandings, agreements, representations, and warranties.\n\n\n11. Severability\n\nIf any provision of this EULA is held to be invalid or unenforceable, that provision will be struck down and the remaining provisions will remain in full force and effect.\n\n\nBy installing or using the Application, you acknowledge that you have read, understood, and agree to be bound by this EULA and the terms of AGPLv3.\n\n__________________________________\n\nPikcn Technologies Private Limited\nContact: info@pikcn.com\n\n\n</string>
+    <string name="trust_no_ads">Free of charge, with no advertising</string>
+    <string name="agreement_title">License agreement</string>
+    <string name="agreement_intro">Review the agreement below before continuing. Defendroid reports items for attention and does not modify apps or device settings.</string>
+    <string name="agreement_acceptance_note">By continuing, you confirm that you have read and accept the agreement.</string>
+    <string name="eula">End User License Agreement (EULA) for Defendroid\n\nEffective Date: 16 September 2026\n\nThis End User License Agreement (“EULA”) is an agreement between you (“User” or “You”) and Pikcn Technologies (OPC) Private Limited (“Licensor” or “We”) governing the use of the Defendroid application (“Application”). By installing, accessing, or using the Application, you agree to be bound by the terms of this EULA. If you do not agree to these terms, do not install or use the Application.\n\n\n1. License Grant\n\nThe Application is open-source software licensed under the Apache License, Version 2.0 (the “License”). Subject to the terms of the License, you may use, reproduce, modify, and distribute the Application, in source or binary form, for any purpose, including commercial purposes. The full text of the License is available at https://www.apache.org/licenses/LICENSE-2.0 and in the source code repository at https://gitlab.com/pikcn-apps/defendroid.\n\n\n2. Notices and Trademarks\n\nRedistributions of the Application must retain the copyright, license, and attribution notices required by the License. The License does not grant permission to use the Pikcn or Defendroid names, logos, or trademarks, except as required for reasonable and customary use in describing the origin of the Application.\n\n\n3. Data Handling and Privacy\n\nDefendroid does not collect personally identifiable information. It operates entirely offline and has no internet access. Read-only Wi-Fi state access is used solely to check whether Wi-Fi scanning remains available while Wi-Fi is off. All scan data is processed on the device and is not transmitted elsewhere. Scan results are held in memory only, and the Application’s preferences are stored in its private storage and removed when the Application is uninstalled. Further details are provided in the Privacy Policy at https://www.pikcn.com/documents/defendroid-privacy-policy.html.\n\n\n4. Purpose Limitation\n\nDefendroid is a security and privacy advisory tool. It reports items for review and does not modify apps or device settings. It is not an antivirus application and does not detect or remove malicious software.\n\n\n5. Disclaimer of Warranty and Limitation of Liability\n\nThe Application is provided “as is”, without warranties or conditions of any kind, as set out in Sections 7 and 8 of the License. To the extent permitted by applicable law, the Licensor is not liable for any damage or loss arising from the use of, or the inability to use, the Application, including any security or privacy issue that the Application does not identify.\n\n\n6. Governing Law\n\nThis EULA is subject only to the jurisdiction of the courts at Bengaluru, India, without regard to conflict of law principles.\n\n\n7. Contact Information\n\nQuestions about this EULA or the Application may be directed to info@pikcn.com.\n\n\n8. Entire Agreement\n\nThis EULA, together with the License and the Privacy Policy, constitutes the entire agreement between you and the Licensor regarding the Application and supersedes all prior understandings, agreements, representations, and warranties. If this EULA conflicts with the License regarding the use, reproduction, modification, or distribution of the Application, the License prevails.\n\n\n9. Severability\n\nIf any provision of this EULA is held to be invalid or unenforceable, that provision will be severed and the remaining provisions will remain in full force and effect.\n\n\nBy installing or using the Application, you acknowledge that you have read, understood, and agree to be bound by this EULA and the License.\n\n__________________________________\n\nPikcn Technologies (OPC) Private Limited\nContact: info@pikcn.com\n\n\n</string>
     <string name="scan">Security check</string>
-    <string name="scan_title">Review your device with confidence</string>
-    <string name="scan_subtitle">Defendroid checks installed apps and selected device settings, then explains anything worth reviewing.</string>
-    <string name="scan_privacy_note">On-device \u2022 No internet access \u2022 Advisory only</string>
+    <string name="scan_title">Device security review</string>
+    <string name="scan_subtitle">Defendroid reviews installed apps and selected device settings and reports items that require attention.</string>
+    <string name="scan_privacy_note">On-device • No internet access • Advisory only</string>
     <string name="scan_button">Scan device</string>
     <string name="new_scan">New scan</string>
     <string name="new_scan_description">Start a new security and privacy scan</string>
-    <string name="scanning">Reviewing apps and device settings&#8230;</string>
+    <string name="scanning">Scanning apps and device settings&#8230;</string>
     <string name="scan_complete">Scan complete</string>
-    <string name="error_during_scan">The scan could not be completed. Nothing was changed; please try again.</string>
+    <string name="error_during_scan">The scan could not be completed. No changes were made to the device.</string>
     <string name="start_scan">Ready to scan</string>
-    <string name="scan_try_again">Try again</string>
+    <string name="scan_try_again">Retry</string>
 
-    <string name="apps_summary_description">Review app configurations that may affect your privacy or security. Defendroid will not change them.</string>
-    <string name="settings_summary_description">Review device settings that may deserve your attention. Defendroid will not change them.</string>
-    <string name="app_category_accessibility">Accessibility access</string>
-    <string name="app_category_device_admin">Device admin</string>
+    <string name="apps_summary_description">App configurations that may affect security or privacy. Defendroid does not modify them.</string>
+    <string name="settings_summary_description">Device settings that require attention. Defendroid does not modify them.</string>
+    <string name="app_category_accessibility">Accessibility service</string>
+    <string name="app_category_device_admin">Device administrator</string>
     <string name="app_category_installation">Install unknown apps</string>
     <string name="app_category_keyboard">Third-party keyboard</string>
     <string name="app_category_permissions">Sensitive permissions</string>
-    <string name="app_category_network">Insecure networking</string>
-    <string name="app_category_source">Install source</string>
-    <string name="app_category_compatibility">Android compatibility</string>
+    <string name="app_category_network">Cleartext traffic</string>
+    <string name="app_category_source">Installation source</string>
+    <string name="app_category_compatibility">Outdated Android target</string>
     <string name="app_category_hidden_app">Hidden app</string>
     <string name="app_open_settings">Open app settings</string>
-    <string name="app_settings_unavailable">App settings aren’t available on this device.</string>
+    <string name="app_settings_unavailable">App settings are not available on this device.</string>
     <string name="settings_category_system_update">System update</string>
-    <string name="settings_category_lock_credentials">Lock &amp; credentials</string>
-    <string name="settings_category_developer_access">Developer access</string>
+    <string name="settings_category_lock_credentials">Lock screen and credentials</string>
+    <string name="settings_category_developer_access">Developer options</string>
     <string name="settings_category_device_integrity">Device integrity</string>
-    <string name="settings_category_date_time">Date &amp; time</string>
+    <string name="settings_category_date_time">Date and time</string>
     <string name="settings_category_screen_timeout">Screen timeout</string>
     <string name="settings_category_bluetooth">Bluetooth</string>
     <string name="settings_category_user_profiles">User profiles</string>
     <string name="settings_category_location_scanning">Location scanning</string>
-    <string name="apps_empty_title">No app advisories found</string>
-    <string name="apps_empty_description">This scan did not find an app configuration covered by Defendroid that needs your review.</string>
-    <string name="settings_empty_title">No settings advisories found</string>
-    <string name="settings_empty_description">This scan did not find a covered device setting that needs your review.</string>
-    <string name="no_scan_title">No scan results yet</string>
-    <string name="no_scan_description">Run a device scan to view advisories. The scan stays entirely on this device.</string>
+    <string name="apps_empty_title">No app advisories</string>
+    <string name="apps_empty_description">The scan found no installed app configuration that requires attention.</string>
+    <string name="settings_empty_title">No settings advisories</string>
+    <string name="settings_empty_description">The scan found no device setting that requires attention.</string>
+    <string name="no_scan_title">No scan results</string>
+    <string name="no_scan_description">Run a device scan to view advisories. Scan data does not leave this device.</string>
     <plurals name="app_advisory_count">
-        <item quantity="one">%d app needs review</item>
-        <item quantity="other">%d apps need review</item>
+        <item quantity="one">%d app requires attention</item>
+        <item quantity="other">%d apps require attention</item>
     </plurals>
     <plurals name="settings_advisory_count">
-        <item quantity="one">%d setting needs review</item>
-        <item quantity="other">%d settings need review</item>
+        <item quantity="one">%d setting requires attention</item>
+        <item quantity="other">%d settings require attention</item>
     </plurals>
 
-    <string name="licenses_intro">Defendroid is built with the open-source components listed below. Their third-party notices are bundled with the app and available offline.</string>
+    <string name="licenses_intro">Defendroid incorporates the open-source components listed below. Their license notices are bundled with the app and available offline.</string>
 
     <string name="preferences_appearance_category">Appearance</string>
     <string name="preferences_theme_title">Theme</string>
@@ -90,20 +104,20 @@
 
     <string name="preferences_scan_category">Scan behavior</string>
     <string name="preferences_system_apps_title">Scan system apps</string>
-    <string name="preferences_system_apps_summary">Include system and updated system apps in app advisory scans</string>
-    <string name="preferences_about_category">About &amp; privacy</string>
-    <string name="preferences_eula_title">Terms accepted</string>
+    <string name="preferences_system_apps_summary">Include system apps and updated system apps in the app advisory scan</string>
+    <string name="preferences_about_category">About and privacy</string>
+    <string name="preferences_eula_title">Agreement accepted</string>
     <string name="preferences_eula_summary">The End User License Agreement has been accepted</string>
     <string name="preferences_version_title">App version</string>
     <string name="preferences_version_summary">View Defendroid in Google Play</string>
-    <string name="preferences_version_value">Version %1$s (%2$d) \u2022 View in Google Play</string>
+    <string name="preferences_version_value">Version %1$s (%2$d) • View in Google Play</string>
     <string name="preferences_source_title">Source code</string>
-    <string name="preferences_source_summary">View Defendroid on GitLab</string>
+    <string name="preferences_source_summary">View the Defendroid repository on GitLab</string>
     <string name="preferences_privacy_title">Privacy policy</string>
-    <string name="preferences_privacy_summary">Open the privacy policy in your browser</string>
+    <string name="preferences_privacy_summary">Open the privacy policy in a browser</string>
     <string name="preferences_about_title">About Pikcn</string>
-    <string name="preferences_about_summary">Learn about Pikcn Technologies</string>
-    <string name="preferences_licenses_summary">Review licenses included with Defendroid</string>
-    <string name="external_link_unavailable">No compatible app can open this link.</string>
-    <string name="offline_open_source">Offline \u2022 Open source</string>
+    <string name="preferences_about_summary">Visit the Pikcn Technologies website</string>
+    <string name="preferences_licenses_summary">Review the licenses of the components included in Defendroid</string>
+    <string name="external_link_unavailable">No application is available to open this link.</string>
+    <string name="offline_open_source">Offline • Open source</string>
 </resources>

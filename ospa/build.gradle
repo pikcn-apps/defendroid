@@ -56,17 +56,10 @@ dependencies {
     implementation 'androidx.lifecycle:lifecycle-livedata:2.11.0'
     implementation 'androidx.lifecycle:lifecycle-runtime:2.11.0'
     implementation 'androidx.lifecycle:lifecycle-viewmodel:2.11.0'
-    implementation 'androidx.navigation:navigation-fragment:2.10.0'
-    implementation 'androidx.navigation:navigation-ui:2.10.0'
+    implementation 'androidx.navigation:navigation-fragment:2.10.1'
+    implementation 'androidx.navigation:navigation-ui:2.10.1'
     implementation 'androidx.preference:preference:1.2.1'
     implementation 'androidx.recyclerview:recyclerview:1.4.0'
     implementation 'com.google.android.material:material:1.14.0'
-
-    constraints {
-        implementation('androidx.viewpager2:viewpager2:1.1.0') {
-            because 'Use the stable ViewPager2 release compatible with RecyclerView 1.4.0'
-        }
-    }
-
     androidTestImplementation 'androidx.test.espresso:espresso-core:3.7.0'
 }

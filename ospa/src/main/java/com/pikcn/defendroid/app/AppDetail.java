@@ -1,3 +1,19 @@
+/*
+ * Copyright (C) 2026 Pikcn Technologies (OPC) Private Limited
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
 package com.pikcn.defendroid.app;
 
 import android.graphics.drawable.Drawable;
@@ -58,7 +74,7 @@ final class AppDetail {
     public String toString() {
         List<String> messages = getMessages();
         if (messages.isEmpty()) {
-            return "This app is safe";
+            return "No advisories.";
         } else {
             return String.join(System.lineSeparator(), messages);
         }
@@ -67,51 +83,46 @@ final class AppDetail {
     private List<String> getMessages() {
         List<String> messages = new ArrayList<>();
         if (isOld) {
-            if (compileSdkVersion == targetSdkVersion || compileSdkVersion == 0) {
-                messages.add("App made for " + DroidHelper.getOsName(targetSdkVersion)
-                        + ", your system is " + DroidHelper.getOsName(Build.VERSION.SDK_INT) + ".");
-            } else if (compileSdkVersion < targetSdkVersion) {
-                messages.add("App compiled for " + DroidHelper.getOsName(compileSdkVersion)
-                        + ", your system is " + DroidHelper.getOsName(Build.VERSION.SDK_INT) + ".");
+            final String deviceVersion = DroidHelper.getOsName(Build.VERSION.SDK_INT);
+            if (compileSdkVersion > 0 && compileSdkVersion < targetSdkVersion) {
+                messages.add("Compiled for " + DroidHelper.getOsName(compileSdkVersion)
+                        + "; this device runs " + deviceVersion + ".");
             } else {
-                messages.add("App made for " + DroidHelper.getOsName(targetSdkVersion)
-                        + ", your system is " + DroidHelper.getOsName(Build.VERSION.SDK_INT) + ".");
+                messages.add("Targets " + DroidHelper.getOsName(targetSdkVersion)
+                        + "; this device runs " + deviceVersion + ".");
             }
         }
         if (unverifiedSource) {
-            // App not from Play Store, but installed via adb.
-            final String installerName = installer.size() == 1
-                    ? installer.iterator().next()
-                    : installer.toString();
-            messages.add("App not from Play Store, installed via " + installerName + ".");
+            messages.add("Installed from a source other than Google Play: "
+                    + String.join(", ", installer) + ".");
         }
 
         if (usesClearTextTraffic) {
-            messages.add("App may use insecure networking.");
+            messages.add("Permitted to send unencrypted network traffic.");
         }
 
         if (usesAccessibilityService) {
-            messages.add("App may misuse Accessibility Services.");
+            messages.add("Declares an accessibility service, which can observe and act on screen content.");
         }
 
         if (usesDeviceAdmin) {
-            messages.add("App uses deprecated, insecure device admin features.");
+            messages.add("Declares a legacy device administrator component; this mechanism is deprecated.");
         }
 
         if (isUnlaunchable && !isSystemApp) {
-            messages.add("Hidden app.");
+            messages.add("Not visible in the app launcher.");
         }
 
         if (requestsInstallPackages) {
-            messages.add("App requests permission to install unknown apps.");
+            messages.add("Requests permission to install apps from unknown sources.");
         }
 
         if (!grantedDangerousPermissionLabels.isEmpty()) {
-            messages.add("Review granted sensitive permissions.");
+            messages.add("Has been granted sensitive permissions that should be reviewed.");
         }
 
         if (isThirdPartyKeyboard) {
-            messages.add("App provides a third-party keyboard. Review whether it is approved.");
+            messages.add("Provides a third-party keyboard; confirm that it is approved for use.");
         }
 
         return messages;
