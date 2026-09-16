@@ -33,7 +33,8 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:padding="@dimen/compact_card_padding">
+        android:padding="@dimen/compact_card_padding"
+        app:layout_optimizationLevel="none">
 
         <ImageView
             android:id="@+id/app_adv_icon"

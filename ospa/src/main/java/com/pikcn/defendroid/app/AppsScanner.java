@@ -42,6 +42,9 @@ import java.util.List;
 import java.util.Set;
 
 final class AppsScanner {
+    private static final String GOOGLE_PLAY_PACKAGE = "com.android.vending";
+    private static final String DATA_APP_DIR = "/data/app/";
+
     private AppsScanner()  { throw new UnsupportedOperationException(); }
     static List<AppsScanResult> appAnalysis(final Context context,
                                              final boolean includeSystemApps) {
@@ -200,16 +203,22 @@ final class AppsScanner {
 
     private static void populateInstallSourceInfo(PackageManager pm, AppDetail app) {
         try {
-            final InstallSourceInfo installer = pm.getInstallSourceInfo(app.packageName);
-            final Set<String> installers = getInstallers(installer);
-            if (installers.isEmpty() && !app.isSystemApp) {
-                app.installer.add("adb");
-            } else {
-                for (String pkg : installers) {
-                    final String name = getAppNameFromPkgName(pm, pkg);
-                    // Changing this format will affect AppDetail::isVerifiedSource.
-                    app.installer.add(name == null ? pkg : name + " (" + pkg + ")");
-                }
+            final Set<String> installers =
+                    getInstallers(pm.getInstallSourceInfo(app.packageName));
+            if (installers.isEmpty()) {
+                // Empty records also cover preloads and older adb installs, so none is inferred.
+                app.installSource = app.isSystemApp || app.isPreloaded
+                        ? AppDetail.InstallSource.BUNDLED
+                        : AppDetail.InstallSource.UNRECORDED;
+                return;
+            }
+            app.installSource = installers.size() == 1
+                    && installers.contains(GOOGLE_PLAY_PACKAGE)
+                    ? AppDetail.InstallSource.GOOGLE_PLAY
+                    : AppDetail.InstallSource.OTHER_INSTALLER;
+            for (String pkg : installers) {
+                final String name = getAppNameFromPkgName(pm, pkg);
+                app.installer.add(name == null ? pkg : name + " (" + pkg + ")");
             }
         } catch (PackageManager.NameNotFoundException e) {
             if (BuildConfig.DEBUG) {
@@ -246,6 +255,7 @@ final class AppsScanner {
                     ? packInfo.applicationInfo.compileSdkVersion
                     : 0;
             app.isSystemApp = isSystemPackage(packInfo.applicationInfo);
+            app.isPreloaded = isPreloadedPackage(packInfo.applicationInfo);
             app.isUnlaunchable = pm.getLaunchIntentForPackage(app.packageName) == null;
         }
     }
@@ -253,7 +263,8 @@ final class AppsScanner {
     @Nullable
     private static String getAppNameFromPkgName(PackageManager packageManager, String packageName) {
         try {
-            ApplicationInfo info = packageManager.getApplicationInfo(packageName, PackageManager.GET_META_DATA);
+            ApplicationInfo info = packageManager.getApplicationInfo(packageName,
+                    PackageManager.GET_META_DATA);
             String appName = packageManager.getApplicationLabel(info).toString();
             if (!appName.isEmpty()) {
                 return appName;
@@ -269,5 +280,17 @@ final class AppsScanner {
     private static boolean isSystemPackage(ApplicationInfo pkgInfo) {
         return (pkgInfo.flags
                 & (ApplicationInfo.FLAG_SYSTEM | ApplicationInfo.FLAG_UPDATED_SYSTEM_APP)) != 0;
+    }
+
+    // Install sessions unpack under /data/app/~~<hash>/<pkg>-<hash>/ since Android 11 and under
+    // /data/app/<pkg>-<hash>/ before it; any other directory name was placed by the factory image.
+    private static boolean isPreloadedPackage(ApplicationInfo pkgInfo) {
+        final String sourceDir = pkgInfo.sourceDir;
+        if (sourceDir == null || !sourceDir.startsWith(DATA_APP_DIR)) {
+            return false;
+        }
+        final String relativePath = sourceDir.substring(DATA_APP_DIR.length());
+        return !relativePath.isEmpty() && !relativePath.startsWith("~~")
+                && !relativePath.startsWith(pkgInfo.packageName + "-");
     }
 }

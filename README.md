@@ -16,7 +16,7 @@
 
 ## Features
 
-- App advisories for installed apps: apps built for older Android versions, installation source, hidden or unlaunchable apps, cleartext traffic capability, declared accessibility services and legacy device-administrator components, permission to install apps from unknown sources, granted sensitive permissions, and third-party keyboards.
+- App advisories for installed apps: apps built for older Android versions, installation source, hidden apps from sources other than Google Play or the device manufacturer, cleartext traffic capability, declared accessibility services and legacy device-administrator components, permission to install apps from unknown sources, granted sensitive permissions, and third-party keyboards.
 - Settings advisories for the device: security patch age, secure screen lock and password visibility, possible root indicators, automatic date, time and time zone, screen timeout, Bluetooth status, additional user profiles, and Wi-Fi scanning while Wi-Fi is off.
 - Selected recommendations from the CIS Google Android Benchmark v1.6.0, applied wherever Android exposes a public, read-only way to inspect the related state.
 - Advisory only: every finding is reported for review, and the app never changes an app or a device setting.

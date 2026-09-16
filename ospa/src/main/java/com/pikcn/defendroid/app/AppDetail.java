@@ -28,18 +28,21 @@ import java.util.Set;
 import java.util.TreeSet;
 
 final class AppDetail {
+    enum InstallSource { GOOGLE_PLAY, OTHER_INSTALLER, UNRECORDED, BUNDLED, UNKNOWN }
+
     String appName = "";
     String packageName = "";
     boolean isSystemApp;
+    boolean isPreloaded;
     int targetSdkVersion;
     int compileSdkVersion;
 
     final Set<String> installer = new TreeSet<>(String.CASE_INSENSITIVE_ORDER);
+    InstallSource installSource = InstallSource.UNKNOWN;
     boolean usesClearTextTraffic;
     boolean usesAccessibilityService;
     boolean usesDeviceAdmin;
     private boolean isOld;
-    private boolean unverifiedSource;
     boolean isUnlaunchable;
     boolean requestsInstallPackages;
     boolean isThirdPartyKeyboard;
@@ -50,23 +53,21 @@ final class AppDetail {
     void compute() {
         isOld = (targetSdkVersion > 0 && Build.VERSION.SDK_INT - targetSdkVersion > 2)
                 || (compileSdkVersion > 0 && Build.VERSION.SDK_INT - compileSdkVersion > 2);
-        unverifiedSource = !isVerifiedSource();
     }
 
-    private boolean isVerifiedSource() {
-        for (String source : installer) {
-            if (!source.equals("com.android.vending") && !source.endsWith("(com.android.vending)")) {
-                return false;
-            }
-        }
-        return true;
+    private boolean hasInstallSourceFinding() {
+        return installSource == InstallSource.OTHER_INSTALLER
+                || installSource == InstallSource.UNRECORDED;
+    }
+
+    // Hidden only when neither Google Play nor the factory image accounts for a launcher-less app.
+    private boolean isHiddenApp() {
+        return isUnlaunchable && !isSystemApp && !isPreloaded && hasInstallSourceFinding();
     }
 
 
     boolean isUnsafe() {
-        return isOld || unverifiedSource || usesClearTextTraffic || usesAccessibilityService
-                || usesDeviceAdmin || (isUnlaunchable && !isSystemApp) || requestsInstallPackages
-                || isThirdPartyKeyboard || !grantedDangerousPermissionLabels.isEmpty();
+        return !getAdvisoryCategories().isEmpty();
     }
 
     @NonNull
@@ -92,7 +93,10 @@ final class AppDetail {
                         + "; this device runs " + deviceVersion + ".");
             }
         }
-        if (unverifiedSource) {
+        if (installSource == InstallSource.UNRECORDED) {
+            messages.add("Installed from a source other than Google Play;"
+                    + " no installer is recorded.");
+        } else if (installSource == InstallSource.OTHER_INSTALLER) {
             messages.add("Installed from a source other than Google Play: "
                     + String.join(", ", installer) + ".");
         }
@@ -102,14 +106,16 @@ final class AppDetail {
         }
 
         if (usesAccessibilityService) {
-            messages.add("Declares an accessibility service, which can observe and act on screen content.");
+            messages.add("Declares an accessibility service, which can observe and act on screen"
+                    + " content.");
         }
 
         if (usesDeviceAdmin) {
-            messages.add("Declares a legacy device administrator component; this mechanism is deprecated.");
+            messages.add("Declares a legacy device administrator component; this mechanism is"
+                    + " deprecated.");
         }
 
-        if (isUnlaunchable && !isSystemApp) {
+        if (isHiddenApp()) {
             messages.add("Not visible in the app launcher.");
         }
 
@@ -156,13 +162,13 @@ final class AppDetail {
         if (usesClearTextTraffic) {
             categories.add(AppsScanResult.AdvisoryCategory.NETWORK);
         }
-        if (unverifiedSource) {
+        if (hasInstallSourceFinding()) {
             categories.add(AppsScanResult.AdvisoryCategory.INSTALL_SOURCE);
         }
         if (isOld) {
             categories.add(AppsScanResult.AdvisoryCategory.COMPATIBILITY);
         }
-        if (isUnlaunchable && !isSystemApp) {
+        if (isHiddenApp()) {
             categories.add(AppsScanResult.AdvisoryCategory.HIDDEN_APP);
         }
         return categories;
