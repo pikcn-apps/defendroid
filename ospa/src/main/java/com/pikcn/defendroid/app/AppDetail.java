@@ -60,9 +60,8 @@ final class AppDetail {
                 || installSource == InstallSource.UNRECORDED;
     }
 
-    // Hidden only when neither Google Play nor the factory image accounts for a launcher-less app.
     private boolean isHiddenApp() {
-        return isUnlaunchable && !isSystemApp && !isPreloaded && hasInstallSourceFinding();
+        return isUnlaunchable && !isSystemApp;
     }
 
 
