@@ -14,7 +14,8 @@ dependencyCheck {
     skipTestGroups = false
     format = 'ALL'
     nvd {
-        if (nvdApiKey.isPresent()) {
+        // A CI variable that exists but is blank must not be passed on as an empty key.
+        if (nvdApiKey.isPresent() && !nvdApiKey.get().isBlank()) {
             apiKey = nvdApiKey.get()
         }
     }

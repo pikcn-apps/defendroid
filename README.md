@@ -154,7 +154,8 @@ and executes the dependency-check update, `lintDebug`, `assembleDebug`, the
 dependency-check aggregate, and the license report, publishing the debug APK
 and the reports as artifacts. `releaseBuild` is a manual job that runs the same
 sequence for the release variant and additionally produces the unsigned release
-APK, the release bundle, and the R8 mapping file.
+APK, the release bundle, and the R8 mapping file. Both jobs read the
+`NVD_API_KEY` CI/CD variable described under Verify.
 
 ### Release build and signing
 
