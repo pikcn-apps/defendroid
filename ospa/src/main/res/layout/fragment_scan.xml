@@ -6,43 +6,96 @@
     android:layout_height="match_parent"
     tools:context=".ui.ScanFragment">
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:gravity="center"
-        android:orientation="vertical">
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        android:overScrollMode="ifContentScrolls"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintWidth_max="@dimen/content_max_width">
 
-        <Button
-            android:id="@+id/btn_scan"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="32dp"
-            android:text="@string/scan"
-            android:textColor="#ffffff"
-            android:textSize="20sp"
-            tools:ignore="UnusedIds" />
-
-        <com.google.android.material.progressindicator.LinearProgressIndicator
-            android:id="@+id/progress_scan"
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="20dp"
-            android:layout_marginTop="32dp"
-            android:layout_marginBottom="32dp"
-            android:indeterminate="true"
-            android:visibility="invisible"
-            app:indicatorDirectionLinear="endToStart"
-            app:trackThickness="8dp"
-            tools:ignore="UnusedIds" />
-
-        <TextView
-            android:id="@+id/text_scan"
-            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="32dp"
-            android:text="@string/start_scan"
-            android:visibility="invisible"
-            tools:ignore="UnusedIds" />
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/screen_horizontal_padding"
+            android:paddingTop="@dimen/scan_content_top_padding"
+            android:paddingEnd="@dimen/screen_horizontal_padding"
+            android:paddingBottom="40dp">
 
-    </LinearLayout>
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:accessibilityHeading="true"
+                android:gravity="center"
+                android:text="@string/scan_title"
+                android:textAppearance="?attr/textAppearanceHeadlineMedium"
+                android:textColor="?attr/colorOnSurface" />
 
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:gravity="center"
+                android:lineSpacingExtra="3dp"
+                android:text="@string/scan_subtitle"
+                android:textAppearance="?attr/textAppearanceBodyLarge"
+                android:textColor="?attr/colorOnSurfaceVariant" />
+
+            <com.pikcn.defendroid.ui.PrivacyOrbitView
+                android:id="@+id/privacy_orbit"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/scan_orbit_size"
+                android:layout_marginTop="24dp"
+                android:importantForAccessibility="no"
+                tools:ignore="UnusedIds" />
+
+            <TextView
+                android:id="@+id/text_scan"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:accessibilityLiveRegion="polite"
+                android:gravity="center"
+                android:lineSpacingExtra="2dp"
+                android:minHeight="40dp"
+                android:text="@string/start_scan"
+                android:textAppearance="?attr/textAppearanceTitleMedium"
+                android:textColor="?attr/colorOnSurface"
+                tools:ignore="UnusedIds" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_success_badge"
+                android:gravity="center"
+                android:paddingStart="16dp"
+                android:paddingTop="8dp"
+                android:paddingEnd="16dp"
+                android:paddingBottom="8dp"
+                android:text="@string/scan_privacy_note"
+                android:textAppearance="?attr/textAppearanceLabelMedium"
+                android:textColor="@color/on_success_container" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_scan"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:minHeight="56dp"
+                android:text="@string/scan_button"
+                android:textAppearance="?attr/textAppearanceLabelLarge"
+                app:cornerRadius="20dp"
+                app:icon="@drawable/ic_scan_shield"
+                app:iconGravity="textStart"
+                app:iconPadding="12dp"
+                tools:ignore="UnusedIds" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
 </androidx.constraintlayout.widget.ConstraintLayout>

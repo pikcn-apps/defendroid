@@ -1,57 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
 <PreferenceScreen xmlns:app="http://schemas.android.com/apk/res-auto"
     app:iconSpaceReserved="false">
 
     <PreferenceCategory
         app:iconSpaceReserved="false"
-        app:title="Application Scan Preferences">
+        app:title="@string/preferences_appearance_category">
 
-        <SwitchPreferenceCompat
-            app:defaultValue="false"
-            app:iconSpaceReserved="false"
-            app:key="scan_system_apps"
-            app:summary="Include system and updated system apps in App Advisory scans"
-            app:title="Scan System Apps" />
+        <ListPreference
+            app:defaultValue="system"
+            app:entries="@array/theme_entries"
+            app:entryValues="@array/theme_values"
+            app:icon="@drawable/ic_theme"
+            app:iconSpaceReserved="true"
+            app:key="app_theme"
+            app:title="@string/preferences_theme_title"
+            app:useSimpleSummaryProvider="true" />
 
     </PreferenceCategory>
 
     <PreferenceCategory
         app:iconSpaceReserved="false"
-        app:title="Others">
+        app:title="@string/preferences_scan_category">
 
-        <CheckBoxPreference
-            app:enabled="false"
-            app:iconSpaceReserved="false"
+        <SwitchPreferenceCompat
+            app:defaultValue="false"
+            app:icon="@drawable/ic_scan_shield"
+            app:iconSpaceReserved="true"
+            app:key="scan_system_apps"
+            app:summary="@string/preferences_system_apps_summary"
+            app:title="@string/preferences_system_apps_title" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        app:iconSpaceReserved="false"
+        app:title="@string/preferences_about_category">
+
+        <Preference
+            app:icon="@drawable/ic_shield_check"
+            app:iconSpaceReserved="true"
             app:key="eula_accepted"
-            app:title="Accept EULA" />
+            app:selectable="false"
+            app:summary="@string/preferences_eula_summary"
+            app:title="@string/preferences_eula_title" />
 
         <Preference
-            app:iconSpaceReserved="false"
+            app:icon="@drawable/ic_info"
+            app:iconSpaceReserved="true"
             app:key="application_version"
-            app:summary="Click to view in Play Store"
-            app:title="Application Version" />
+            app:summary="@string/preferences_version_summary"
+            app:title="@string/preferences_version_title" />
 
         <Preference
-            app:iconSpaceReserved="false"
+            app:icon="@drawable/ic_code"
+            app:iconSpaceReserved="true"
             app:key="application_source_code"
-            app:summary="Click to view in GitLab"
-            app:title="Browse Source Code" />
+            app:summary="@string/preferences_source_summary"
+            app:title="@string/preferences_source_title" />
 
         <Preference
-            app:iconSpaceReserved="false"
+            app:icon="@drawable/ic_privacy"
+            app:iconSpaceReserved="true"
             app:key="privacy_policy"
-            app:summary="Click to open privacy policy in Browser"
-            app:title="Privacy Policy" />
+            app:summary="@string/preferences_privacy_summary"
+            app:title="@string/preferences_privacy_title" />
 
         <Preference
-            app:iconSpaceReserved="false"
+            app:icon="@drawable/ic_external"
+            app:iconSpaceReserved="true"
             app:key="about_pikcn"
-            app:summary="Pikcn Technologies"
-            app:title="About us" />
+            app:summary="@string/preferences_about_summary"
+            app:title="@string/preferences_about_title" />
 
         <Preference
-            app:iconSpaceReserved="false"
+            app:icon="@drawable/ic_licenses"
+            app:iconSpaceReserved="true"
             app:key="open_source_licenses"
-            app:title="Open Source Licenses" />
+            app:summary="@string/preferences_licenses_summary"
+            app:title="@string/menu_licences" />
 
     </PreferenceCategory>
 

@@ -1,6 +1,5 @@
 package com.pikcn.defendroid;
 
-import android.app.Application;
 import android.os.Build;
 import android.os.StrictMode;
 
@@ -10,11 +9,9 @@ import androidx.annotation.RequiresApi;
 import com.pikcn.defendroid.ui.MainActivity;
 
 /** Installs comprehensive, local-only diagnostics for development builds. */
-public final class DefendroidDebugApplication extends Application {
+public final class DefendroidDebugApplication extends DefendroidApplication {
     @Override
     public void onCreate() {
-        super.onCreate();
-
         final StrictMode.ThreadPolicy.Builder threadPolicy =
                 new StrictMode.ThreadPolicy.Builder(StrictMode.getThreadPolicy())
                 .detectAll()
@@ -57,6 +54,9 @@ public final class DefendroidDebugApplication extends Application {
             Api37.enableImplicitUriPermissionGrantDetection(vmPolicy);
         }
         StrictMode.setVmPolicy(vmPolicy.build());
+
+        // Install diagnostics before application initialization so startup work is covered too.
+        super.onCreate();
     }
 
     @RequiresApi(31)

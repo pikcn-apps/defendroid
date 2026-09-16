@@ -3,12 +3,14 @@ package com.pikcn.defendroid.ui;
 import android.app.Activity;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.util.Log;
 import android.view.View;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -20,6 +22,7 @@ import androidx.preference.PreferenceManager;
 
 import com.pikcn.defendroid.BuildConfig;
 import com.pikcn.defendroid.R;
+import com.pikcn.defendroid.ThemePreference;
 
 public class PreferencesFragment extends PreferenceFragmentCompat implements Preference.OnPreferenceClickListener {
     private static final Handler MAIN_HANDLER = new Handler(Looper.getMainLooper());
@@ -33,7 +36,10 @@ public class PreferencesFragment extends PreferenceFragmentCompat implements Pre
         final PreferenceManager preferenceManager = getPreferenceManager();
         final Thread preferenceThread = new Thread(() -> {
             // Initialize and load the Activity-scoped store before preference inflation uses it.
-            preferenceManager.getSharedPreferences().getAll();
+            final SharedPreferences sharedPreferences = preferenceManager.getSharedPreferences();
+            if (sharedPreferences != null) {
+                sharedPreferences.getAll();
+            }
             MAIN_HANDLER.post(() -> {
                 preferenceStoreLoaded = true;
                 showPreferences();
@@ -45,6 +51,12 @@ public class PreferencesFragment extends PreferenceFragmentCompat implements Pre
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+        getListView().setClipToPadding(false);
+        getListView().setPadding(
+                getListView().getPaddingLeft(),
+                getResources().getDimensionPixelSize(R.dimen.screen_vertical_padding),
+                getListView().getPaddingRight(),
+                getResources().getDimensionPixelSize(R.dimen.screen_vertical_padding));
         if (preferenceStoreLoaded) {
             showPreferences();
         }
@@ -58,10 +70,24 @@ public class PreferencesFragment extends PreferenceFragmentCompat implements Pre
 
         setPreferencesFromResource(R.xml.root_preferences, preferenceRootKey);
 
+        final Preference themePref = findPreference(ThemePreference.KEY);
+        if (themePref != null) {
+            themePref.setOnPreferenceChangeListener((preference, newValue) -> {
+                if (!(newValue instanceof String selectedTheme)
+                        || !ThemePreference.isSupported(selectedTheme)) {
+                    return false;
+                }
+                // Let ListPreference persist the value before AppCompat recreates the activity.
+                MAIN_HANDLER.post(() -> ThemePreference.apply(selectedTheme));
+                return true;
+            });
+        }
+
         final Preference versionPref = findPreference("application_version");
         if (versionPref != null) {
-            versionPref.setTitle("Application Version: " + BuildConfig.VERSION_NAME
-                    + " (" + BuildConfig.VERSION_CODE + ")");
+            versionPref.setTitle(R.string.preferences_version_title);
+            versionPref.setSummary(getString(R.string.preferences_version_value,
+                    BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE));
             versionPref.setOnPreferenceClickListener(this);
         }
 
@@ -117,11 +143,13 @@ public class PreferencesFragment extends PreferenceFragmentCompat implements Pre
         try {
             startActivity(intent);
             return true;
-        } catch (ActivityNotFoundException e) {
+        } catch (ActivityNotFoundException | SecurityException e) {
             if (BuildConfig.DEBUG) {
                 Log.d(PreferencesFragment.class.getCanonicalName(),
                         "No application can open the selected link", e);
             }
+            Toast.makeText(requireContext(), R.string.external_link_unavailable,
+                    Toast.LENGTH_SHORT).show();
             return false;
         }
     }

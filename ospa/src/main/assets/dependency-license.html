@@ -5,6 +5,125 @@
         Dependency License Report for Defendroid
     </title>
     <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="color-scheme" content="light dark">
+    <style>
+        :root {
+            color-scheme: light dark;
+            --page: #ffffff;
+            --text: #181d1a;
+            --muted: #3f4944;
+            --primary: #006c4c;
+            --primary-container: #d9f6e8;
+            --outline: #bfc9c3;
+            --code: #eef3ef;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --page: #08100d;
+                --text: #dfe4e0;
+                --muted: #bfc9c3;
+                --primary: #6ddbaa;
+                --primary-container: #153d31;
+                --outline: #3f4944;
+                --code: #19211d;
+            }
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            background: var(--page);
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 24px;
+            background: var(--page);
+            color: var(--text);
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            font-size: 16px;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        h1 {
+            margin: 0 0 24px;
+            color: var(--text);
+            font-size: clamp(1.65rem, 5vw, 2.15rem);
+            font-weight: 650;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+        }
+
+        p {
+            margin: 10px 0;
+            color: var(--muted);
+        }
+
+        strong {
+            color: var(--text);
+            font-weight: 650;
+        }
+
+        hr {
+            height: 1px;
+            margin: 28px 0 20px;
+            border: 0;
+            background: var(--outline);
+        }
+
+        code {
+            padding: 2px 5px;
+            border-radius: 6px;
+            background: var(--code);
+            color: var(--text);
+            font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+            font-size: 0.88em;
+            white-space: normal;
+            overflow-wrap: anywhere;
+        }
+
+        a {
+            color: var(--primary);
+            font-weight: 550;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 3px;
+        }
+
+        a:focus-visible {
+            border-radius: 4px;
+            outline: 3px solid var(--primary);
+            outline-offset: 3px;
+        }
+
+        body > h1 + hr {
+            display: none;
+        }
+
+        body > h1 + hr + p {
+            margin-top: 0;
+            padding: 16px;
+            border-radius: 16px;
+            background: var(--primary-container);
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 20px 18px 28px;
+                font-size: 15px;
+            }
+
+            hr {
+                margin-top: 24px;
+            }
+        }
+    </style>
 </head>
 <body>
 <h1>
@@ -130,13 +249,13 @@
     <strong>6.</strong>
     <strong>Group:</strong> androidx.appcompat
     <strong>Name:</strong> appcompat
-    <strong>Version:</strong> 1.7.1
+    <strong>Version:</strong> 1.8.0
 </p>
 <p>
     <strong>POM Project URL:</strong>
     <code>
-        <a href="https://developer.android.com/jetpack/androidx/releases/appcompat#1.7.1">
-            https://developer.android.com/jetpack/androidx/releases/appcompat#1.7.1
+        <a href="https://developer.android.com/jetpack/androidx/releases/appcompat#1.8.0">
+            https://developer.android.com/jetpack/androidx/releases/appcompat#1.8.0
         </a>
     </code>
 </p>
@@ -153,13 +272,13 @@
     <strong>7.</strong>
     <strong>Group:</strong> androidx.appcompat
     <strong>Name:</strong> appcompat-resources
-    <strong>Version:</strong> 1.7.1
+    <strong>Version:</strong> 1.8.0
 </p>
 <p>
     <strong>POM Project URL:</strong>
     <code>
-        <a href="https://developer.android.com/jetpack/androidx/releases/appcompat#1.7.1">
-            https://developer.android.com/jetpack/androidx/releases/appcompat#1.7.1
+        <a href="https://developer.android.com/jetpack/androidx/releases/appcompat#1.8.0">
+            https://developer.android.com/jetpack/androidx/releases/appcompat#1.8.0
         </a>
     </code>
 </p>
@@ -245,13 +364,13 @@
     <strong>11.</strong>
     <strong>Group:</strong> androidx.collection
     <strong>Name:</strong> collection
-    <strong>Version:</strong> 1.5.0
+    <strong>Version:</strong> 1.4.2
 </p>
 <p>
     <strong>POM Project URL:</strong>
     <code>
-        <a href="https://developer.android.com/jetpack/androidx/releases/collection#1.5.0">
-            https://developer.android.com/jetpack/androidx/releases/collection#1.5.0
+        <a href="https://developer.android.com/jetpack/androidx/releases/collection#1.4.2">
+            https://developer.android.com/jetpack/androidx/releases/collection#1.4.2
         </a>
     </code>
 </p>
@@ -267,14 +386,14 @@
 <p>
     <strong>12.</strong>
     <strong>Group:</strong> androidx.collection
-    <strong>Name:</strong> collection-jvm
-    <strong>Version:</strong> 1.5.0
+    <strong>Name:</strong> collection
+    <strong>Version:</strong> 1.6.0
 </p>
 <p>
     <strong>POM Project URL:</strong>
     <code>
-        <a href="https://developer.android.com/jetpack/androidx/releases/collection#1.5.0">
-            https://developer.android.com/jetpack/androidx/releases/collection#1.5.0
+        <a href="https://developer.android.com/jetpack/androidx/releases/collection#1.6.0">
+            https://developer.android.com/jetpack/androidx/releases/collection#1.6.0
         </a>
     </code>
 </p>
@@ -290,14 +409,14 @@
 <p>
     <strong>13.</strong>
     <strong>Group:</strong> androidx.collection
-    <strong>Name:</strong> collection-ktx
-    <strong>Version:</strong> 1.5.0
+    <strong>Name:</strong> collection-jvm
+    <strong>Version:</strong> 1.4.2
 </p>
 <p>
     <strong>POM Project URL:</strong>
     <code>
-        <a href="https://developer.android.com/jetpack/androidx/releases/collection#1.5.0">
-            https://developer.android.com/jetpack/androidx/releases/collection#1.5.0
+        <a href="https://developer.android.com/jetpack/androidx/releases/collection#1.4.2">
+            https://developer.android.com/jetpack/androidx/releases/collection#1.4.2
         </a>
     </code>
 </p>
@@ -312,6 +431,29 @@
 <hr/>
 <p>
     <strong>14.</strong>
+    <strong>Group:</strong> androidx.collection
+    <strong>Name:</strong> collection-jvm
+    <strong>Version:</strong> 1.6.0
+</p>
+<p>
+    <strong>POM Project URL:</strong>
+    <code>
+        <a href="https://developer.android.com/jetpack/androidx/releases/collection#1.6.0">
+            https://developer.android.com/jetpack/androidx/releases/collection#1.6.0
+        </a>
+    </code>
+</p>
+<p>
+    <strong>POM License: The Apache Software License, Version 2.0</strong>
+    -
+    <a href="http://www.apache.org/licenses/LICENSE-2.0.txt">
+        http://www.apache.org/licenses/LICENSE-2.0.txt
+    </a>
+</p>
+
+<hr/>
+<p>
+    <strong>15.</strong>
     <strong>Group:</strong> androidx.compose.runtime
     <strong>Name:</strong> runtime-annotation
     <strong>Version:</strong> 1.9.0
@@ -334,7 +476,7 @@
 
 <hr/>
 <p>
-    <strong>15.</strong>
+    <strong>16.</strong>
     <strong>Group:</strong> androidx.compose.runtime
     <strong>Name:</strong> runtime-annotation-android
     <strong>Version:</strong> 1.9.0
@@ -357,7 +499,7 @@
 
 <hr/>
 <p>
-    <strong>16.</strong>
+    <strong>17.</strong>
     <strong>Group:</strong> androidx.concurrent
     <strong>Name:</strong> concurrent-futures
     <strong>Version:</strong> 1.1.0
@@ -380,7 +522,7 @@
 
 <hr/>
 <p>
-    <strong>17.</strong>
+    <strong>18.</strong>
     <strong>Group:</strong> androidx.concurrent
     <strong>Name:</strong> concurrent-futures-ktx
     <strong>Version:</strong> 1.2.0
@@ -402,16 +544,16 @@
 </p>
 <hr/>
 <p>
-    <strong>18.</strong>
+    <strong>19.</strong>
     <strong>Group:</strong> androidx.constraintlayout
     <strong>Name:</strong> constraintlayout
-    <strong>Version:</strong> 2.2.1
+    <strong>Version:</strong> 2.2.2
 </p>
 <p>
     <strong>POM Project URL:</strong>
     <code>
-        <a href="https://developer.android.com/jetpack/androidx/releases/constraintlayout#2.2.1">
-            https://developer.android.com/jetpack/androidx/releases/constraintlayout#2.2.1
+        <a href="https://developer.android.com/jetpack/androidx/releases/constraintlayout#2.2.2">
+            https://developer.android.com/jetpack/androidx/releases/constraintlayout#2.2.2
         </a>
     </code>
 </p>
@@ -425,16 +567,16 @@
 
 <hr/>
 <p>
-    <strong>19.</strong>
+    <strong>20.</strong>
     <strong>Group:</strong> androidx.constraintlayout
     <strong>Name:</strong> constraintlayout-core
-    <strong>Version:</strong> 1.1.1
+    <strong>Version:</strong> 1.1.2
 </p>
 <p>
     <strong>POM Project URL:</strong>
     <code>
-        <a href="https://developer.android.com/jetpack/androidx/releases/constraintlayout#1.1.1">
-            https://developer.android.com/jetpack/androidx/releases/constraintlayout#1.1.1
+        <a href="https://developer.android.com/jetpack/androidx/releases/constraintlayout#1.1.2">
+            https://developer.android.com/jetpack/androidx/releases/constraintlayout#1.1.2
         </a>
     </code>
 </p>
@@ -447,7 +589,7 @@
 </p>
 <hr/>
 <p>
-    <strong>20.</strong>
+    <strong>21.</strong>
     <strong>Group:</strong> androidx.coordinatorlayout
     <strong>Name:</strong> coordinatorlayout
     <strong>Version:</strong> 1.3.0
@@ -470,32 +612,9 @@
 
 <hr/>
 <p>
-    <strong>21.</strong>
-    <strong>Group:</strong> androidx.core
-    <strong>Name:</strong> core
-    <strong>Version:</strong> 1.19.0
-</p>
-<p>
-    <strong>POM Project URL:</strong>
-    <code>
-        <a href="https://developer.android.com/jetpack/androidx/releases/core#1.19.0">
-            https://developer.android.com/jetpack/androidx/releases/core#1.19.0
-        </a>
-    </code>
-</p>
-<p>
-    <strong>POM License: The Apache Software License, Version 2.0</strong>
-    -
-    <a href="http://www.apache.org/licenses/LICENSE-2.0.txt">
-        http://www.apache.org/licenses/LICENSE-2.0.txt
-    </a>
-</p>
-
-<hr/>
-<p>
     <strong>22.</strong>
     <strong>Group:</strong> androidx.core
-    <strong>Name:</strong> core-ktx
+    <strong>Name:</strong> core
     <strong>Version:</strong> 1.19.0
 </p>
 <p>
@@ -518,6 +637,52 @@
 <p>
     <strong>23.</strong>
     <strong>Group:</strong> androidx.core
+    <strong>Name:</strong> core-ktx
+    <strong>Version:</strong> 1.18.0
+</p>
+<p>
+    <strong>POM Project URL:</strong>
+    <code>
+        <a href="https://developer.android.com/jetpack/androidx/releases/core#1.18.0">
+            https://developer.android.com/jetpack/androidx/releases/core#1.18.0
+        </a>
+    </code>
+</p>
+<p>
+    <strong>POM License: The Apache Software License, Version 2.0</strong>
+    -
+    <a href="http://www.apache.org/licenses/LICENSE-2.0.txt">
+        http://www.apache.org/licenses/LICENSE-2.0.txt
+    </a>
+</p>
+
+<hr/>
+<p>
+    <strong>24.</strong>
+    <strong>Group:</strong> androidx.core
+    <strong>Name:</strong> core-ktx
+    <strong>Version:</strong> 1.19.0
+</p>
+<p>
+    <strong>POM Project URL:</strong>
+    <code>
+        <a href="https://developer.android.com/jetpack/androidx/releases/core#1.19.0">
+            https://developer.android.com/jetpack/androidx/releases/core#1.19.0
+        </a>
+    </code>
+</p>
+<p>
+    <strong>POM License: The Apache Software License, Version 2.0</strong>
+    -
+    <a href="http://www.apache.org/licenses/LICENSE-2.0.txt">
+        http://www.apache.org/licenses/LICENSE-2.0.txt
+    </a>
+</p>
+
+<hr/>
+<p>
+    <strong>25.</strong>
+    <strong>Group:</strong> androidx.core
     <strong>Name:</strong> core-viewtree
     <strong>Version:</strong> 1.0.0
 </p>
@@ -539,7 +704,7 @@
 
 <hr/>
 <p>
-    <strong>24.</strong>
+    <strong>26.</strong>
     <strong>Group:</strong> androidx.cursoradapter
     <strong>Name:</strong> cursoradapter
     <strong>Version:</strong> 1.0.0
@@ -562,7 +727,7 @@
 
 <hr/>
 <p>
-    <strong>25.</strong>
+    <strong>27.</strong>
     <strong>Group:</strong> androidx.customview
     <strong>Name:</strong> customview
     <strong>Version:</strong> 1.2.0
@@ -585,7 +750,7 @@
 
 <hr/>
 <p>
-    <strong>26.</strong>
+    <strong>28.</strong>
     <strong>Group:</strong> androidx.customview
     <strong>Name:</strong> customview-poolingcontainer
     <strong>Version:</strong> 1.0.0
@@ -607,10 +772,10 @@
 </p>
 <hr/>
 <p>
-    <strong>27.</strong>
+    <strong>29.</strong>
     <strong>Group:</strong> androidx.databinding
     <strong>Name:</strong> viewbinding
-    <strong>Version:</strong> 9.3.0
+    <strong>Version:</strong> 9.3.2
 </p>
 <p>
     <strong>POM License: The Apache Software License, Version 2.0</strong>
@@ -622,7 +787,7 @@
 
 <hr/>
 <p>
-    <strong>28.</strong>
+    <strong>30.</strong>
     <strong>Group:</strong> androidx.drawerlayout
     <strong>Name:</strong> drawerlayout
     <strong>Version:</strong> 1.2.0
@@ -645,7 +810,7 @@
 
 <hr/>
 <p>
-    <strong>29.</strong>
+    <strong>31.</strong>
     <strong>Group:</strong> androidx.dynamicanimation
     <strong>Name:</strong> dynamicanimation
     <strong>Version:</strong> 1.1.0
@@ -668,7 +833,7 @@
 
 <hr/>
 <p>
-    <strong>30.</strong>
+    <strong>32.</strong>
     <strong>Group:</strong> androidx.emoji2
     <strong>Name:</strong> emoji2
     <strong>Version:</strong> 1.3.0
@@ -691,7 +856,7 @@
 
 <hr/>
 <p>
-    <strong>31.</strong>
+    <strong>33.</strong>
     <strong>Group:</strong> androidx.emoji2
     <strong>Name:</strong> emoji2-views-helper
     <strong>Version:</strong> 1.3.0
@@ -714,16 +879,16 @@
 
 <hr/>
 <p>
-    <strong>32.</strong>
+    <strong>34.</strong>
     <strong>Group:</strong> androidx.fragment
     <strong>Name:</strong> fragment
-    <strong>Version:</strong> 1.8.9
+    <strong>Version:</strong> 1.9.0
 </p>
 <p>
     <strong>POM Project URL:</strong>
     <code>
-        <a href="https://developer.android.com/jetpack/androidx/releases/fragment#1.8.9">
-            https://developer.android.com/jetpack/androidx/releases/fragment#1.8.9
+        <a href="https://developer.android.com/jetpack/androidx/releases/fragment#1.9.0">
+            https://developer.android.com/jetpack/androidx/releases/fragment#1.9.0
         </a>
     </code>
 </p>
@@ -737,16 +902,16 @@
 
 <hr/>
 <p>
-    <strong>33.</strong>
+    <strong>35.</strong>
     <strong>Group:</strong> androidx.fragment
     <strong>Name:</strong> fragment-ktx
-    <strong>Version:</strong> 1.8.9
+    <strong>Version:</strong> 1.9.0
 </p>
 <p>
     <strong>POM Project URL:</strong>
     <code>
-        <a href="https://developer.android.com/jetpack/androidx/releases/fragment#1.8.9">
-            https://developer.android.com/jetpack/androidx/releases/fragment#1.8.9
+        <a href="https://developer.android.com/jetpack/androidx/releases/fragment#1.9.0">
+            https://developer.android.com/jetpack/androidx/releases/fragment#1.9.0
         </a>
     </code>
 </p>
@@ -760,7 +925,7 @@
 
 <hr/>
 <p>
-    <strong>34.</strong>
+    <strong>36.</strong>
     <strong>Group:</strong> androidx.graphics
     <strong>Name:</strong> graphics-shapes
     <strong>Version:</strong> 1.0.1
@@ -783,7 +948,7 @@
 
 <hr/>
 <p>
-    <strong>35.</strong>
+    <strong>37.</strong>
     <strong>Group:</strong> androidx.graphics
     <strong>Name:</strong> graphics-shapes-desktop
     <strong>Version:</strong> 1.0.1
@@ -805,7 +970,7 @@
 </p>
 <hr/>
 <p>
-    <strong>36.</strong>
+    <strong>38.</strong>
     <strong>Group:</strong> androidx.interpolator
     <strong>Name:</strong> interpolator
     <strong>Version:</strong> 1.0.0
@@ -828,7 +993,7 @@
 
 <hr/>
 <p>
-    <strong>37.</strong>
+    <strong>39.</strong>
     <strong>Group:</strong> androidx.lifecycle
     <strong>Name:</strong> lifecycle-common
     <strong>Version:</strong> 2.11.0
@@ -851,7 +1016,7 @@
 
 <hr/>
 <p>
-    <strong>38.</strong>
+    <strong>40.</strong>
     <strong>Group:</strong> androidx.lifecycle
     <strong>Name:</strong> lifecycle-common-jvm
     <strong>Version:</strong> 2.11.0
@@ -873,7 +1038,7 @@
 </p>
 <hr/>
 <p>
-    <strong>39.</strong>
+    <strong>41.</strong>
     <strong>Group:</strong> androidx.lifecycle
     <strong>Name:</strong> lifecycle-livedata
     <strong>Version:</strong> 2.11.0
@@ -896,7 +1061,7 @@
 
 <hr/>
 <p>
-    <strong>40.</strong>
+    <strong>42.</strong>
     <strong>Group:</strong> androidx.lifecycle
     <strong>Name:</strong> lifecycle-livedata-core
     <strong>Version:</strong> 2.11.0
@@ -919,7 +1084,7 @@
 
 <hr/>
 <p>
-    <strong>41.</strong>
+    <strong>43.</strong>
     <strong>Group:</strong> androidx.lifecycle
     <strong>Name:</strong> lifecycle-livedata-core-ktx
     <strong>Version:</strong> 2.11.0
@@ -942,7 +1107,7 @@
 
 <hr/>
 <p>
-    <strong>42.</strong>
+    <strong>44.</strong>
     <strong>Group:</strong> androidx.lifecycle
     <strong>Name:</strong> lifecycle-process
     <strong>Version:</strong> 2.11.0
@@ -965,7 +1130,7 @@
 
 <hr/>
 <p>
-    <strong>43.</strong>
+    <strong>45.</strong>
     <strong>Group:</strong> androidx.lifecycle
     <strong>Name:</strong> lifecycle-runtime
     <strong>Version:</strong> 2.11.0
@@ -988,7 +1153,7 @@
 
 <hr/>
 <p>
-    <strong>44.</strong>
+    <strong>46.</strong>
     <strong>Group:</strong> androidx.lifecycle
     <strong>Name:</strong> lifecycle-runtime-android
     <strong>Version:</strong> 2.11.0
@@ -1011,7 +1176,7 @@
 
 <hr/>
 <p>
-    <strong>45.</strong>
+    <strong>47.</strong>
     <strong>Group:</strong> androidx.lifecycle
     <strong>Name:</strong> lifecycle-runtime-ktx
     <strong>Version:</strong> 2.11.0
@@ -1034,7 +1199,7 @@
 
 <hr/>
 <p>
-    <strong>46.</strong>
+    <strong>48.</strong>
     <strong>Group:</strong> androidx.lifecycle
     <strong>Name:</strong> lifecycle-runtime-ktx-android
     <strong>Version:</strong> 2.11.0
@@ -1057,7 +1222,7 @@
 
 <hr/>
 <p>
-    <strong>47.</strong>
+    <strong>49.</strong>
     <strong>Group:</strong> androidx.lifecycle
     <strong>Name:</strong> lifecycle-viewmodel
     <strong>Version:</strong> 2.11.0
@@ -1080,7 +1245,7 @@
 
 <hr/>
 <p>
-    <strong>48.</strong>
+    <strong>50.</strong>
     <strong>Group:</strong> androidx.lifecycle
     <strong>Name:</strong> lifecycle-viewmodel-android
     <strong>Version:</strong> 2.11.0
@@ -1103,7 +1268,7 @@
 
 <hr/>
 <p>
-    <strong>49.</strong>
+    <strong>51.</strong>
     <strong>Group:</strong> androidx.lifecycle
     <strong>Name:</strong> lifecycle-viewmodel-ktx
     <strong>Version:</strong> 2.11.0
@@ -1126,7 +1291,7 @@
 
 <hr/>
 <p>
-    <strong>50.</strong>
+    <strong>52.</strong>
     <strong>Group:</strong> androidx.lifecycle
     <strong>Name:</strong> lifecycle-viewmodel-savedstate
     <strong>Version:</strong> 2.11.0
@@ -1149,7 +1314,7 @@
 
 <hr/>
 <p>
-    <strong>51.</strong>
+    <strong>53.</strong>
     <strong>Group:</strong> androidx.lifecycle
     <strong>Name:</strong> lifecycle-viewmodel-savedstate-android
     <strong>Version:</strong> 2.11.0
@@ -1172,7 +1337,7 @@
 
 <hr/>
 <p>
-    <strong>52.</strong>
+    <strong>54.</strong>
     <strong>Group:</strong> androidx.loader
     <strong>Name:</strong> loader
     <strong>Version:</strong> 1.0.0
@@ -1195,62 +1360,16 @@
 
 <hr/>
 <p>
-    <strong>53.</strong>
-    <strong>Group:</strong> androidx.navigation
-    <strong>Name:</strong> navigation-common
-    <strong>Version:</strong> 2.9.8
-</p>
-<p>
-    <strong>POM Project URL:</strong>
-    <code>
-        <a href="https://developer.android.com/jetpack/androidx/releases/navigation#2.9.8">
-            https://developer.android.com/jetpack/androidx/releases/navigation#2.9.8
-        </a>
-    </code>
-</p>
-<p>
-    <strong>POM License: The Apache Software License, Version 2.0</strong>
-    -
-    <a href="http://www.apache.org/licenses/LICENSE-2.0.txt">
-        http://www.apache.org/licenses/LICENSE-2.0.txt
-    </a>
-</p>
-
-<hr/>
-<p>
-    <strong>54.</strong>
-    <strong>Group:</strong> androidx.navigation
-    <strong>Name:</strong> navigation-common-android
-    <strong>Version:</strong> 2.9.8
-</p>
-<p>
-    <strong>POM Project URL:</strong>
-    <code>
-        <a href="https://developer.android.com/jetpack/androidx/releases/navigation#2.9.8">
-            https://developer.android.com/jetpack/androidx/releases/navigation#2.9.8
-        </a>
-    </code>
-</p>
-<p>
-    <strong>POM License: The Apache Software License, Version 2.0</strong>
-    -
-    <a href="http://www.apache.org/licenses/LICENSE-2.0.txt">
-        http://www.apache.org/licenses/LICENSE-2.0.txt
-    </a>
-</p>
-
-<hr/>
-<p>
     <strong>55.</strong>
     <strong>Group:</strong> androidx.navigation
-    <strong>Name:</strong> navigation-fragment
-    <strong>Version:</strong> 2.9.8
+    <strong>Name:</strong> navigation-common
+    <strong>Version:</strong> 2.10.0
 </p>
 <p>
     <strong>POM Project URL:</strong>
     <code>
-        <a href="https://developer.android.com/jetpack/androidx/releases/navigation#2.9.8">
-            https://developer.android.com/jetpack/androidx/releases/navigation#2.9.8
+        <a href="https://developer.android.com/jetpack/androidx/releases/navigation#2.10.0">
+            https://developer.android.com/jetpack/androidx/releases/navigation#2.10.0
         </a>
     </code>
 </p>
@@ -1266,14 +1385,14 @@
 <p>
     <strong>56.</strong>
     <strong>Group:</strong> androidx.navigation
-    <strong>Name:</strong> navigation-runtime
-    <strong>Version:</strong> 2.9.8
+    <strong>Name:</strong> navigation-common-android
+    <strong>Version:</strong> 2.10.0
 </p>
 <p>
     <strong>POM Project URL:</strong>
     <code>
-        <a href="https://developer.android.com/jetpack/androidx/releases/navigation#2.9.8">
-            https://developer.android.com/jetpack/androidx/releases/navigation#2.9.8
+        <a href="https://developer.android.com/jetpack/androidx/releases/navigation#2.10.0">
+            https://developer.android.com/jetpack/androidx/releases/navigation#2.10.0
         </a>
     </code>
 </p>
@@ -1289,14 +1408,14 @@
 <p>
     <strong>57.</strong>
     <strong>Group:</strong> androidx.navigation
-    <strong>Name:</strong> navigation-runtime-android
-    <strong>Version:</strong> 2.9.8
+    <strong>Name:</strong> navigation-fragment
+    <strong>Version:</strong> 2.10.0
 </p>
 <p>
     <strong>POM Project URL:</strong>
     <code>
-        <a href="https://developer.android.com/jetpack/androidx/releases/navigation#2.9.8">
-            https://developer.android.com/jetpack/androidx/releases/navigation#2.9.8
+        <a href="https://developer.android.com/jetpack/androidx/releases/navigation#2.10.0">
+            https://developer.android.com/jetpack/androidx/releases/navigation#2.10.0
         </a>
     </code>
 </p>
@@ -1312,14 +1431,14 @@
 <p>
     <strong>58.</strong>
     <strong>Group:</strong> androidx.navigation
-    <strong>Name:</strong> navigation-ui
-    <strong>Version:</strong> 2.9.8
+    <strong>Name:</strong> navigation-runtime
+    <strong>Version:</strong> 2.10.0
 </p>
 <p>
     <strong>POM Project URL:</strong>
     <code>
-        <a href="https://developer.android.com/jetpack/androidx/releases/navigation#2.9.8">
-            https://developer.android.com/jetpack/androidx/releases/navigation#2.9.8
+        <a href="https://developer.android.com/jetpack/androidx/releases/navigation#2.10.0">
+            https://developer.android.com/jetpack/androidx/releases/navigation#2.10.0
         </a>
     </code>
 </p>
@@ -1334,6 +1453,52 @@
 <hr/>
 <p>
     <strong>59.</strong>
+    <strong>Group:</strong> androidx.navigation
+    <strong>Name:</strong> navigation-runtime-android
+    <strong>Version:</strong> 2.10.0
+</p>
+<p>
+    <strong>POM Project URL:</strong>
+    <code>
+        <a href="https://developer.android.com/jetpack/androidx/releases/navigation#2.10.0">
+            https://developer.android.com/jetpack/androidx/releases/navigation#2.10.0
+        </a>
+    </code>
+</p>
+<p>
+    <strong>POM License: The Apache Software License, Version 2.0</strong>
+    -
+    <a href="http://www.apache.org/licenses/LICENSE-2.0.txt">
+        http://www.apache.org/licenses/LICENSE-2.0.txt
+    </a>
+</p>
+
+<hr/>
+<p>
+    <strong>60.</strong>
+    <strong>Group:</strong> androidx.navigation
+    <strong>Name:</strong> navigation-ui
+    <strong>Version:</strong> 2.10.0
+</p>
+<p>
+    <strong>POM Project URL:</strong>
+    <code>
+        <a href="https://developer.android.com/jetpack/androidx/releases/navigation#2.10.0">
+            https://developer.android.com/jetpack/androidx/releases/navigation#2.10.0
+        </a>
+    </code>
+</p>
+<p>
+    <strong>POM License: The Apache Software License, Version 2.0</strong>
+    -
+    <a href="http://www.apache.org/licenses/LICENSE-2.0.txt">
+        http://www.apache.org/licenses/LICENSE-2.0.txt
+    </a>
+</p>
+
+<hr/>
+<p>
+    <strong>61.</strong>
     <strong>Group:</strong> androidx.navigationevent
     <strong>Name:</strong> navigationevent
     <strong>Version:</strong> 1.0.0
@@ -1356,7 +1521,7 @@
 
 <hr/>
 <p>
-    <strong>60.</strong>
+    <strong>62.</strong>
     <strong>Group:</strong> androidx.navigationevent
     <strong>Name:</strong> navigationevent-android
     <strong>Version:</strong> 1.0.0
@@ -1379,7 +1544,7 @@
 
 <hr/>
 <p>
-    <strong>61.</strong>
+    <strong>63.</strong>
     <strong>Group:</strong> androidx.preference
     <strong>Name:</strong> preference
     <strong>Version:</strong> 1.2.1
@@ -1402,7 +1567,7 @@
 
 <hr/>
 <p>
-    <strong>62.</strong>
+    <strong>64.</strong>
     <strong>Group:</strong> androidx.profileinstaller
     <strong>Name:</strong> profileinstaller
     <strong>Version:</strong> 1.4.0
@@ -1425,7 +1590,7 @@
 
 <hr/>
 <p>
-    <strong>63.</strong>
+    <strong>65.</strong>
     <strong>Group:</strong> androidx.recyclerview
     <strong>Name:</strong> recyclerview
     <strong>Version:</strong> 1.4.0
@@ -1448,7 +1613,7 @@
 
 <hr/>
 <p>
-    <strong>64.</strong>
+    <strong>66.</strong>
     <strong>Group:</strong> androidx.resourceinspection
     <strong>Name:</strong> resourceinspection-annotation
     <strong>Version:</strong> 1.0.1
@@ -1471,62 +1636,16 @@
 
 <hr/>
 <p>
-    <strong>65.</strong>
-    <strong>Group:</strong> androidx.savedstate
-    <strong>Name:</strong> savedstate
-    <strong>Version:</strong> 1.4.0
-</p>
-<p>
-    <strong>POM Project URL:</strong>
-    <code>
-        <a href="https://developer.android.com/jetpack/androidx/releases/savedstate#1.4.0">
-            https://developer.android.com/jetpack/androidx/releases/savedstate#1.4.0
-        </a>
-    </code>
-</p>
-<p>
-    <strong>POM License: The Apache Software License, Version 2.0</strong>
-    -
-    <a href="http://www.apache.org/licenses/LICENSE-2.0.txt">
-        http://www.apache.org/licenses/LICENSE-2.0.txt
-    </a>
-</p>
-
-<hr/>
-<p>
-    <strong>66.</strong>
-    <strong>Group:</strong> androidx.savedstate
-    <strong>Name:</strong> savedstate-android
-    <strong>Version:</strong> 1.4.0
-</p>
-<p>
-    <strong>POM Project URL:</strong>
-    <code>
-        <a href="https://developer.android.com/jetpack/androidx/releases/savedstate#1.4.0">
-            https://developer.android.com/jetpack/androidx/releases/savedstate#1.4.0
-        </a>
-    </code>
-</p>
-<p>
-    <strong>POM License: The Apache Software License, Version 2.0</strong>
-    -
-    <a href="http://www.apache.org/licenses/LICENSE-2.0.txt">
-        http://www.apache.org/licenses/LICENSE-2.0.txt
-    </a>
-</p>
-
-<hr/>
-<p>
     <strong>67.</strong>
     <strong>Group:</strong> androidx.savedstate
-    <strong>Name:</strong> savedstate-ktx
-    <strong>Version:</strong> 1.4.0
+    <strong>Name:</strong> savedstate
+    <strong>Version:</strong> 1.5.0
 </p>
 <p>
     <strong>POM Project URL:</strong>
     <code>
-        <a href="https://developer.android.com/jetpack/androidx/releases/savedstate#1.4.0">
-            https://developer.android.com/jetpack/androidx/releases/savedstate#1.4.0
+        <a href="https://developer.android.com/jetpack/androidx/releases/savedstate#1.5.0">
+            https://developer.android.com/jetpack/androidx/releases/savedstate#1.5.0
         </a>
     </code>
 </p>
@@ -1541,6 +1660,52 @@
 <hr/>
 <p>
     <strong>68.</strong>
+    <strong>Group:</strong> androidx.savedstate
+    <strong>Name:</strong> savedstate-android
+    <strong>Version:</strong> 1.5.0
+</p>
+<p>
+    <strong>POM Project URL:</strong>
+    <code>
+        <a href="https://developer.android.com/jetpack/androidx/releases/savedstate#1.5.0">
+            https://developer.android.com/jetpack/androidx/releases/savedstate#1.5.0
+        </a>
+    </code>
+</p>
+<p>
+    <strong>POM License: The Apache Software License, Version 2.0</strong>
+    -
+    <a href="http://www.apache.org/licenses/LICENSE-2.0.txt">
+        http://www.apache.org/licenses/LICENSE-2.0.txt
+    </a>
+</p>
+
+<hr/>
+<p>
+    <strong>69.</strong>
+    <strong>Group:</strong> androidx.savedstate
+    <strong>Name:</strong> savedstate-ktx
+    <strong>Version:</strong> 1.5.0
+</p>
+<p>
+    <strong>POM Project URL:</strong>
+    <code>
+        <a href="https://developer.android.com/jetpack/androidx/releases/savedstate#1.5.0">
+            https://developer.android.com/jetpack/androidx/releases/savedstate#1.5.0
+        </a>
+    </code>
+</p>
+<p>
+    <strong>POM License: The Apache Software License, Version 2.0</strong>
+    -
+    <a href="http://www.apache.org/licenses/LICENSE-2.0.txt">
+        http://www.apache.org/licenses/LICENSE-2.0.txt
+    </a>
+</p>
+
+<hr/>
+<p>
+    <strong>70.</strong>
     <strong>Group:</strong> androidx.slidingpanelayout
     <strong>Name:</strong> slidingpanelayout
     <strong>Version:</strong> 1.2.0
@@ -1563,7 +1728,7 @@
 
 <hr/>
 <p>
-    <strong>69.</strong>
+    <strong>71.</strong>
     <strong>Group:</strong> androidx.startup
     <strong>Name:</strong> startup-runtime
     <strong>Version:</strong> 1.1.1
@@ -1586,7 +1751,7 @@
 
 <hr/>
 <p>
-    <strong>70.</strong>
+    <strong>72.</strong>
     <strong>Group:</strong> androidx.test
     <strong>Name:</strong> core
     <strong>Version:</strong> 1.7.0
@@ -1609,7 +1774,7 @@
 
 <hr/>
 <p>
-    <strong>71.</strong>
+    <strong>73.</strong>
     <strong>Group:</strong> androidx.test
     <strong>Name:</strong> monitor
     <strong>Version:</strong> 1.8.0
@@ -1632,7 +1797,7 @@
 
 <hr/>
 <p>
-    <strong>72.</strong>
+    <strong>74.</strong>
     <strong>Group:</strong> androidx.test
     <strong>Name:</strong> runner
     <strong>Version:</strong> 1.7.0
@@ -1655,7 +1820,7 @@
 
 <hr/>
 <p>
-    <strong>73.</strong>
+    <strong>75.</strong>
     <strong>Group:</strong> androidx.test.espresso
     <strong>Name:</strong> espresso-core
     <strong>Version:</strong> 3.7.0
@@ -1678,7 +1843,7 @@
 
 <hr/>
 <p>
-    <strong>74.</strong>
+    <strong>76.</strong>
     <strong>Group:</strong> androidx.test.espresso
     <strong>Name:</strong> espresso-idling-resource
     <strong>Version:</strong> 3.7.0
@@ -1701,7 +1866,7 @@
 
 <hr/>
 <p>
-    <strong>75.</strong>
+    <strong>77.</strong>
     <strong>Group:</strong> androidx.test.services
     <strong>Name:</strong> storage
     <strong>Version:</strong> 1.6.0
@@ -1724,16 +1889,16 @@
 
 <hr/>
 <p>
-    <strong>76.</strong>
+    <strong>78.</strong>
     <strong>Group:</strong> androidx.tracing
     <strong>Name:</strong> tracing
-    <strong>Version:</strong> 1.2.0
+    <strong>Version:</strong> 2.0.0
 </p>
 <p>
     <strong>POM Project URL:</strong>
     <code>
-        <a href="https://developer.android.com/jetpack/androidx/releases/tracing#1.2.0">
-            https://developer.android.com/jetpack/androidx/releases/tracing#1.2.0
+        <a href="https://developer.android.com/jetpack/androidx/releases/tracing#2.0.0">
+            https://developer.android.com/jetpack/androidx/releases/tracing#2.0.0
         </a>
     </code>
 </p>
@@ -1747,7 +1912,30 @@
 
 <hr/>
 <p>
-    <strong>77.</strong>
+    <strong>79.</strong>
+    <strong>Group:</strong> androidx.tracing
+    <strong>Name:</strong> tracing-android
+    <strong>Version:</strong> 2.0.0
+</p>
+<p>
+    <strong>POM Project URL:</strong>
+    <code>
+        <a href="https://developer.android.com/jetpack/androidx/releases/tracing#2.0.0">
+            https://developer.android.com/jetpack/androidx/releases/tracing#2.0.0
+        </a>
+    </code>
+</p>
+<p>
+    <strong>POM License: The Apache Software License, Version 2.0</strong>
+    -
+    <a href="http://www.apache.org/licenses/LICENSE-2.0.txt">
+        http://www.apache.org/licenses/LICENSE-2.0.txt
+    </a>
+</p>
+
+<hr/>
+<p>
+    <strong>80.</strong>
     <strong>Group:</strong> androidx.transition
     <strong>Name:</strong> transition
     <strong>Version:</strong> 1.5.0
@@ -1770,7 +1958,7 @@
 
 <hr/>
 <p>
-    <strong>78.</strong>
+    <strong>81.</strong>
     <strong>Group:</strong> androidx.vectordrawable
     <strong>Name:</strong> vectordrawable
     <strong>Version:</strong> 1.1.0
@@ -1793,7 +1981,7 @@
 
 <hr/>
 <p>
-    <strong>79.</strong>
+    <strong>82.</strong>
     <strong>Group:</strong> androidx.vectordrawable
     <strong>Name:</strong> vectordrawable-animated
     <strong>Version:</strong> 1.1.0
@@ -1816,7 +2004,7 @@
 
 <hr/>
 <p>
-    <strong>80.</strong>
+    <strong>83.</strong>
     <strong>Group:</strong> androidx.versionedparcelable
     <strong>Name:</strong> versionedparcelable
     <strong>Version:</strong> 1.1.1
@@ -1839,7 +2027,7 @@
 
 <hr/>
 <p>
-    <strong>81.</strong>
+    <strong>84.</strong>
     <strong>Group:</strong> androidx.viewpager
     <strong>Name:</strong> viewpager
     <strong>Version:</strong> 1.0.0
@@ -1862,7 +2050,7 @@
 
 <hr/>
 <p>
-    <strong>82.</strong>
+    <strong>85.</strong>
     <strong>Group:</strong> androidx.viewpager2
     <strong>Name:</strong> viewpager2
     <strong>Version:</strong> 1.1.0
@@ -1885,7 +2073,7 @@
 
 <hr/>
 <p>
-    <strong>83.</strong>
+    <strong>86.</strong>
     <strong>Group:</strong> androidx.window
     <strong>Name:</strong> window
     <strong>Version:</strong> 1.0.0
@@ -1908,7 +2096,7 @@
 
 <hr/>
 <p>
-    <strong>84.</strong>
+    <strong>87.</strong>
     <strong>Group:</strong> com.google.android.material
     <strong>Name:</strong> material
     <strong>Version:</strong> 1.14.0
@@ -1931,7 +2119,7 @@
 
 <hr/>
 <p>
-    <strong>85.</strong>
+    <strong>88.</strong>
     <strong>Group:</strong> com.google.code.findbugs
     <strong>Name:</strong> jsr305
     <strong>Version:</strong> 3.0.2
@@ -1954,7 +2142,7 @@
 
 <hr/>
 <p>
-    <strong>86.</strong>
+    <strong>89.</strong>
     <strong>Group:</strong> com.google.errorprone
     <strong>Name:</strong> error_prone_annotations
     <strong>Version:</strong> 2.15.0
@@ -1969,7 +2157,7 @@
 
 <hr/>
 <p>
-    <strong>87.</strong>
+    <strong>90.</strong>
     <strong>Group:</strong> com.google.guava
     <strong>Name:</strong> listenablefuture
     <strong>Version:</strong> 1.0
@@ -1984,7 +2172,7 @@
 
 <hr/>
 <p>
-    <strong>88.</strong>
+    <strong>91.</strong>
     <strong>Group:</strong> javax.inject
     <strong>Name:</strong> javax.inject
     <strong>Version:</strong> 1
@@ -2007,7 +2195,7 @@
 
 <hr/>
 <p>
-    <strong>89.</strong>
+    <strong>92.</strong>
     <strong>Group:</strong> junit
     <strong>Name:</strong> junit
     <strong>Version:</strong> 4.13.2
@@ -2030,7 +2218,7 @@
 
 <hr/>
 <p>
-    <strong>90.</strong>
+    <strong>93.</strong>
     <strong>Group:</strong> org.hamcrest
     <strong>Name:</strong> hamcrest-core
     <strong>Version:</strong> 1.3
@@ -2044,7 +2232,7 @@
 </p>
 <hr/>
 <p>
-    <strong>91.</strong>
+    <strong>94.</strong>
     <strong>Group:</strong> org.hamcrest
     <strong>Name:</strong> hamcrest-library
     <strong>Version:</strong> 1.3
@@ -2058,7 +2246,7 @@
 </p>
 <hr/>
 <p>
-    <strong>92.</strong>
+    <strong>95.</strong>
     <strong>Group:</strong> org.jetbrains
     <strong>Name:</strong> annotations
     <strong>Version:</strong> 23.0.0
@@ -2081,7 +2269,7 @@
 
 <hr/>
 <p>
-    <strong>93.</strong>
+    <strong>96.</strong>
     <strong>Group:</strong> org.jetbrains.kotlin
     <strong>Name:</strong> kotlin-bom
     <strong>Version:</strong> 1.8.22
@@ -2104,7 +2292,7 @@
 
 <hr/>
 <p>
-    <strong>94.</strong>
+    <strong>97.</strong>
     <strong>Group:</strong> org.jetbrains.kotlin
     <strong>Name:</strong> kotlin-stdlib
     <strong>Version:</strong> 2.2.10
@@ -2127,7 +2315,7 @@
 
 <hr/>
 <p>
-    <strong>95.</strong>
+    <strong>98.</strong>
     <strong>Group:</strong> org.jetbrains.kotlinx
     <strong>Name:</strong> kotlinx-coroutines-android
     <strong>Version:</strong> 1.9.0
@@ -2150,7 +2338,7 @@
 
 <hr/>
 <p>
-    <strong>96.</strong>
+    <strong>99.</strong>
     <strong>Group:</strong> org.jetbrains.kotlinx
     <strong>Name:</strong> kotlinx-coroutines-bom
     <strong>Version:</strong> 1.9.0
@@ -2173,7 +2361,7 @@
 
 <hr/>
 <p>
-    <strong>97.</strong>
+    <strong>100.</strong>
     <strong>Group:</strong> org.jetbrains.kotlinx
     <strong>Name:</strong> kotlinx-coroutines-core
     <strong>Version:</strong> 1.9.0
@@ -2196,7 +2384,7 @@
 
 <hr/>
 <p>
-    <strong>98.</strong>
+    <strong>101.</strong>
     <strong>Group:</strong> org.jetbrains.kotlinx
     <strong>Name:</strong> kotlinx-coroutines-core-jvm
     <strong>Version:</strong> 1.9.0
@@ -2219,7 +2407,7 @@
 
 <hr/>
 <p>
-    <strong>99.</strong>
+    <strong>102.</strong>
     <strong>Group:</strong> org.jetbrains.kotlinx
     <strong>Name:</strong> kotlinx-serialization-bom
     <strong>Version:</strong> 1.7.3
@@ -2242,7 +2430,7 @@
 
 <hr/>
 <p>
-    <strong>100.</strong>
+    <strong>103.</strong>
     <strong>Group:</strong> org.jetbrains.kotlinx
     <strong>Name:</strong> kotlinx-serialization-core
     <strong>Version:</strong> 1.7.3
@@ -2265,7 +2453,7 @@
 
 <hr/>
 <p>
-    <strong>101.</strong>
+    <strong>104.</strong>
     <strong>Group:</strong> org.jetbrains.kotlinx
     <strong>Name:</strong> kotlinx-serialization-core-jvm
     <strong>Version:</strong> 1.7.3
@@ -2288,7 +2476,7 @@
 
 <hr/>
 <p>
-    <strong>102.</strong>
+    <strong>105.</strong>
     <strong>Group:</strong> org.jspecify
     <strong>Name:</strong> jspecify
     <strong>Version:</strong> 1.0.0
@@ -2321,7 +2509,7 @@
 <p id="timestamp">
     This report was generated at
     <em>
-        Thu Jul 16 09:26:32 IST 2026
+        Mon Aug 31 09:56:12 IST 2026
     </em>.
 </p>
 </body>

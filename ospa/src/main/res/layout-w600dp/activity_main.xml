@@ -12,7 +12,7 @@ across the layout configurations
         android:id="@+id/drawer_layout"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        tools:ignore="UnusedIds"
+        tools:ignore="InconsistentLayout,UnusedIds"
         tools:openDrawer="start">
 
         <include
@@ -24,9 +24,13 @@ across the layout configurations
 
         <com.google.android.material.navigation.NavigationView
             android:id="@+id/nav_view"
-            android:layout_width="wrap_content"
+            style="@style/Widget.Material3.NavigationView"
+            android:layout_width="320dp"
             android:layout_height="match_parent"
             android:layout_gravity="start"
+            android:background="?attr/colorSurfaceContainerLow"
+            app:itemHorizontalPadding="16dp"
+            app:itemIconPadding="20dp"
             app:headerLayout="@layout/nav_header_main"
             app:menu="@menu/navigation_drawer"
             tools:ignore="InconsistentLayout" />

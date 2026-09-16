@@ -11,7 +11,7 @@ across the layout configurations
         android:id="@+id/drawer_layout"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        tools:ignore="UnusedIds">
+        tools:ignore="InconsistentLayout,UnusedIds">
 
         <include
             android:id="@+id/app_bar_main"

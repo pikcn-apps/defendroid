@@ -1,5 +1,6 @@
 package com.pikcn.defendroid.ui;
 
+import android.graphics.Color;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -27,6 +28,7 @@ public class OpenLicensesFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+        binding.licenceView.setBackgroundColor(Color.TRANSPARENT);
         binding.licenceView.clearHistory();
         binding.licenceView.loadUrl("file:///android_asset/dependency-license.html");
     }

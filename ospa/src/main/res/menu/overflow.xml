@@ -1,14 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
-<menu xmlns:android="http://schemas.android.com/apk/res/android">
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
     <group android:id="@+id/group_options_menu">
         <item
             android:id="@+id/nav_preferences"
-            android:icon="@android:drawable/ic_menu_preferences"
-            android:title="@string/menu_preferences" />
+            android:icon="@drawable/ic_preferences"
+            android:title="@string/menu_preferences"
+            app:showAsAction="never" />
         <item
             android:id="@+id/nav_licences"
-            android:icon="@android:drawable/ic_menu_compass"
-            android:title="@string/menu_licences" />
+            android:icon="@drawable/ic_licenses"
+            android:title="@string/menu_licences"
+            app:showAsAction="never" />
     </group>
 
 </menu>

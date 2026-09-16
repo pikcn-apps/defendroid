@@ -8,25 +8,94 @@ import android.view.ViewGroup;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
+import androidx.lifecycle.ViewModelProvider;
+import androidx.recyclerview.widget.ConcatAdapter;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.pikcn.defendroid.R;
+import com.pikcn.defendroid.app.AppsScanResult;
 import com.pikcn.defendroid.app.ScanWorker;
 import com.pikcn.defendroid.databinding.FragmentAppsAdvisoryListBinding;
+import com.pikcn.defendroid.ui.AdvisoryEmptyStateRecyclerViewAdapter;
+import com.pikcn.defendroid.ui.AdvisorySummaryRecyclerViewAdapter;
+import com.pikcn.defendroid.ui.ScanViewModel;
+
+import java.util.List;
 
 public class AppsAdvisoryFragment extends Fragment {
+    @Nullable
+    private FragmentAppsAdvisoryListBinding binding;
 
     @NonNull
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
                              @Nullable Bundle savedInstanceState) {
-        final FragmentAppsAdvisoryListBinding binding =
-                FragmentAppsAdvisoryListBinding.inflate(inflater, container, false);
-        View root = binding.getRoot();
+        binding = FragmentAppsAdvisoryListBinding.inflate(inflater, container, false);
+        return binding.getRoot();
+    }
 
-        RecyclerView recyclerView = binding.list;
-        recyclerView.setLayoutManager(new LinearLayoutManager(inflater.getContext()));
-        recyclerView.setAdapter(new AppsAdvisoryRecyclerViewAdapter(ScanWorker.getAppsScanResults()));
-        return root;
+    @Override
+    public void onViewCreated(@NonNull final View view,
+                              @Nullable final Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+        final FragmentAppsAdvisoryListBinding currentBinding = binding;
+        if (currentBinding == null) {
+            throw new IllegalStateException("Apps advisory view binding is unavailable");
+        }
+
+        currentBinding.list.setLayoutManager(new LinearLayoutManager(requireContext()));
+        refreshAdvisories();
+
+        final ScanViewModel scanViewModel = new ViewModelProvider(requireActivity())
+                .get(ScanViewModel.class);
+        scanViewModel.getScanState().observe(getViewLifecycleOwner(), state -> {
+            if (state != null && state == ScanWorker.STATE_SUCCEEDED) {
+                refreshAdvisories();
+                scanViewModel.consumeTerminalState(ScanWorker.STATE_SUCCEEDED);
+            }
+        });
+    }
+
+    private void refreshAdvisories() {
+        final FragmentAppsAdvisoryListBinding currentBinding = binding;
+        if (currentBinding == null) {
+            return;
+        }
+
+        final List<AppsScanResult> results = ScanWorker.getAppsScanResults();
+        final int resultCount = results.size();
+        final boolean hasResults = resultCount > 0;
+        final boolean hasCompletedScan = ScanWorker.hasCompletedScan();
+        final int emptyTitleResource = hasCompletedScan
+                ? R.string.apps_empty_title
+                : R.string.no_scan_title;
+        final int emptyDescriptionResource = hasCompletedScan
+                ? R.string.apps_empty_description
+                : R.string.no_scan_description;
+
+        final RecyclerView recyclerView = currentBinding.list;
+        recyclerView.setAdapter(new ConcatAdapter(
+                new AdvisorySummaryRecyclerViewAdapter(
+                        R.drawable.ic_apps,
+                        getText(R.string.menu_apps_advisory),
+                        getResources().getQuantityString(
+                                R.plurals.app_advisory_count, resultCount, resultCount),
+                        getText(R.string.apps_summary_description)),
+                new AppsAdvisoryRecyclerViewAdapter(results),
+                new AdvisoryEmptyStateRecyclerViewAdapter(
+                        !hasResults,
+                        getText(emptyTitleResource),
+                        getText(emptyDescriptionResource))));
+    }
+
+    @Override
+    public void onDestroyView() {
+        final FragmentAppsAdvisoryListBinding currentBinding = binding;
+        if (currentBinding != null) {
+            currentBinding.list.setAdapter(null);
+        }
+        super.onDestroyView();
+        binding = null;
     }
 }

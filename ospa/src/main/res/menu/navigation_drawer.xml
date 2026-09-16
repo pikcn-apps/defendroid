@@ -5,20 +5,28 @@
 
     <group android:checkableBehavior="single">
         <item
+            android:id="@+id/nav_scan"
+            android:icon="@drawable/ic_scan_shield"
+            android:title="@string/scan" />
+        <item
             android:id="@+id/nav_apps_advisory"
-            android:icon="@android:drawable/ic_menu_view"
+            android:icon="@drawable/ic_apps"
             android:title="@string/menu_apps_advisory" />
         <item
             android:id="@+id/nav_settings_advisory"
-            android:icon="@android:drawable/ic_menu_preferences"
+            android:icon="@drawable/ic_device_settings"
             android:title="@string/menu_settings_advisory" />
+    </group>
+
+    <group android:checkableBehavior="single">
         <item
             android:id="@+id/nav_preferences"
-            android:icon="@android:drawable/ic_menu_more"
+            android:icon="@drawable/ic_preferences"
             android:title="@string/menu_preferences" />
         <item
             android:id="@+id/nav_licences"
-            android:icon="@android:drawable/ic_dialog_info"
+            android:icon="@drawable/ic_licenses"
             android:title="@string/menu_licences" />
     </group>
+
 </menu>

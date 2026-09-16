@@ -20,6 +20,7 @@ import androidx.annotation.Nullable;
 import com.pikcn.defendroid.BuildConfig;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -48,6 +49,9 @@ final class AppsScanner {
                 }
             }
         }
+        apps.sort(Comparator
+                .comparing(AppsScanResult::getAppName, String.CASE_INSENSITIVE_ORDER)
+                .thenComparing(AppsScanResult::getPackageName));
         return apps;
     }
 
@@ -64,7 +68,8 @@ final class AppsScanner {
         AppDetail app = new AppDetail();
         populateAppInfo(pm, app, packInfo);
         // CIS_Google_Android_Benchmark_v1.6.0 - 1.27 //
-        app.isThirdPartyKeyboard = inputMethodPackages.contains(app.packageName);
+        app.isThirdPartyKeyboard = !app.isSystemApp
+                && inputMethodPackages.contains(app.packageName);
         populateInstallSourceInfo(pm, app);
         populateDeviceAdminInfo(app, packInfo);
         populateAccessibilityInfo(app, packInfo);
@@ -87,21 +92,28 @@ final class AppsScanner {
     private static void populatePermissionInfo(PackageManager pm, AppDetail app,
                                                PackageInfo packInfo) {
         final String[] requestedPermissions = packInfo.requestedPermissions;
+        final boolean hasInternetAccess = pm.checkPermission(
+                Manifest.permission.INTERNET, app.packageName)
+                == PackageManager.PERMISSION_GRANTED;
         if (requestedPermissions != null) {
             for (String permission : requestedPermissions) {
                 // CIS_Google_Android_Benchmark_v1.6.0 - 1.10 //
                 if (Manifest.permission.INSTALL_PACKAGES.equals(permission)
                         || Manifest.permission.REQUEST_INSTALL_PACKAGES.equals(permission)) {
                     app.requestsInstallPackages = true;
-                    break;
                 }
             }
 
             // CIS_Google_Android_Benchmark_v1.6.0 - 1.25 //
-            populateGrantedDangerousPermissions(pm, app, requestedPermissions,
-                    packInfo.requestedPermissionsFlags);
+            // A granted sensitive permission is reported only when the app can also transmit
+            // that data over the internet. Check the effective package permission so advisories
+            // describe the app's actual capability rather than its manifest text alone.
+            if (hasInternetAccess) {
+                populateGrantedDangerousPermissions(pm, app, requestedPermissions,
+                        packInfo.requestedPermissionsFlags);
+            }
         }
-        app.usesClearTextTraffic = packInfo.applicationInfo != null
+        app.usesClearTextTraffic = hasInternetAccess && packInfo.applicationInfo != null
                 && ((packInfo.applicationInfo.flags
                 & ApplicationInfo.FLAG_USES_CLEARTEXT_TRAFFIC) > 0);
     }

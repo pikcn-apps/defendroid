@@ -1,13 +1,16 @@
 package com.pikcn.defendroid.ui;
 
+import android.animation.ValueAnimator;
 import android.content.Context;
 import android.os.Bundle;
+import android.text.TextUtils;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.annotation.StringRes;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.Lifecycle;
 import androidx.lifecycle.LifecycleEventObserver;
@@ -16,13 +19,14 @@ import androidx.navigation.NavController;
 import androidx.navigation.NavDestination;
 import androidx.navigation.fragment.NavHostFragment;
 
-import com.google.android.material.progressindicator.LinearProgressIndicator;
 import com.pikcn.defendroid.R;
 import com.pikcn.defendroid.app.ScanWorker;
 import com.pikcn.defendroid.databinding.FragmentScanBinding;
 
 public class ScanFragment extends Fragment {
     private FragmentScanBinding binding;
+    @Nullable
+    private Runnable pendingResultsNavigation;
 
     @NonNull
     @Override
@@ -41,14 +45,15 @@ public class ScanFragment extends Fragment {
         }
         final Context applicationContext = requireContext().getApplicationContext();
 
-        // Initial screen: only the scan button is visible.
-        viewBinding.progressScan.setVisibility(View.INVISIBLE);
-        viewBinding.textScan.setVisibility(View.INVISIBLE);
-        final ScanViewModel scanViewModel = new ViewModelProvider(this).get(ScanViewModel.class);
-        scanViewModel.getScanState().observe(getViewLifecycleOwner(), this::renderScanState);
+        final ScanViewModel scanViewModel = new ViewModelProvider(requireActivity())
+                .get(ScanViewModel.class);
+        scanViewModel.prepareForScreen();
+        renderScanState(scanViewModel, scanViewModel.getScanState().getValue());
+        scanViewModel.getScanState().observe(getViewLifecycleOwner(), state ->
+                renderScanState(scanViewModel, state));
         final LifecycleEventObserver resumeObserver = (source, event) -> {
             if (event == Lifecycle.Event.ON_RESUME) {
-                renderScanState(scanViewModel.getScanState().getValue());
+                renderScanState(scanViewModel, scanViewModel.getScanState().getValue());
             }
         };
         getViewLifecycleOwner().getLifecycle().addObserver(resumeObserver);
@@ -59,56 +64,99 @@ public class ScanFragment extends Fragment {
         });
     }
 
-    private void renderScanState(@Nullable final Integer state) {
+    private void renderScanState(@NonNull final ScanViewModel scanViewModel,
+                                 @Nullable final Integer state) {
         final FragmentScanBinding currentBinding = binding;
-        if (currentBinding == null || state == null) {
+        if (currentBinding == null) {
             return;
         }
 
-        currentBinding.textScan.setVisibility(View.VISIBLE);
+        if (state == null) {
+            cancelPendingResultsNavigation();
+            currentBinding.btnScan.setEnabled(true);
+            currentBinding.btnScan.setText(R.string.scan_button);
+            setStatusText(currentBinding, R.string.start_scan);
+            currentBinding.privacyOrbit.showIdle();
+            return;
+        }
+
         switch (state) {
             case ScanWorker.STATE_ENQUEUED:
-                currentBinding.btnScan.setEnabled(false);
-                currentBinding.textScan.setText(R.string.initiating_scan);
-                currentBinding.progressScan.setVisibility(View.VISIBLE);
-                currentBinding.progressScan.setIndeterminate(true);
-                currentBinding.progressScan.setIndicatorDirection(
-                        LinearProgressIndicator.INDICATOR_DIRECTION_END_TO_START);
-                break;
             case ScanWorker.STATE_RUNNING:
+                cancelPendingResultsNavigation();
                 currentBinding.btnScan.setEnabled(false);
-                currentBinding.textScan.setText(R.string.scanning);
-                currentBinding.progressScan.setVisibility(View.VISIBLE);
-                currentBinding.progressScan.setIndeterminate(true);
-                currentBinding.progressScan.setIndicatorDirection(
-                        LinearProgressIndicator.INDICATOR_DIRECTION_START_TO_END);
+                currentBinding.btnScan.setText(R.string.scan_button);
+                setStatusText(currentBinding, R.string.scanning);
+                currentBinding.privacyOrbit.startScanning();
                 break;
             case ScanWorker.STATE_SUCCEEDED:
                 currentBinding.btnScan.setEnabled(false);
-                currentBinding.textScan.setText(R.string.scan_complete);
-                currentBinding.progressScan.setVisibility(View.INVISIBLE);
-                if (getViewLifecycleOwner().getLifecycle().getCurrentState()
-                        .isAtLeast(Lifecycle.State.RESUMED)
-                        && !getParentFragmentManager().isStateSaved()) {
-                    final NavController controller = NavHostFragment.findNavController(this);
-                    final NavDestination destination = controller.getCurrentDestination();
-                    if (destination != null && destination.getId() == R.id.nav_scan) {
-                        controller.navigate(R.id.action_scan_to_apps);
-                    }
-                }
+                currentBinding.btnScan.setText(R.string.scan_button);
+                setStatusText(currentBinding, R.string.scan_complete);
+                currentBinding.privacyOrbit.showComplete();
+                scheduleResultsNavigation(scanViewModel, currentBinding);
                 break;
             case ScanWorker.STATE_FAILED:
             default:
+                cancelPendingResultsNavigation();
                 currentBinding.btnScan.setEnabled(true);
-                currentBinding.textScan.setText(R.string.error_during_scan);
-                currentBinding.progressScan.setVisibility(View.INVISIBLE);
-                currentBinding.progressScan.setIndeterminate(false);
+                currentBinding.btnScan.setText(R.string.scan_try_again);
+                setStatusText(currentBinding, R.string.error_during_scan);
+                currentBinding.privacyOrbit.showIdle();
                 break;
         }
     }
 
+    private void scheduleResultsNavigation(@NonNull final ScanViewModel scanViewModel,
+                                           @NonNull final FragmentScanBinding viewBinding) {
+        if (pendingResultsNavigation != null
+                || !getViewLifecycleOwner().getLifecycle().getCurrentState()
+                .isAtLeast(Lifecycle.State.RESUMED)) {
+            return;
+        }
+
+        pendingResultsNavigation = () -> {
+            pendingResultsNavigation = null;
+            if (binding != viewBinding
+                    || !getViewLifecycleOwner().getLifecycle().getCurrentState()
+                    .isAtLeast(Lifecycle.State.RESUMED)
+                    || getParentFragmentManager().isStateSaved()) {
+                return;
+            }
+
+            final NavController controller = NavHostFragment.findNavController(this);
+            final NavDestination destination = controller.getCurrentDestination();
+            if (destination != null && destination.getId() == R.id.nav_scan) {
+                controller.navigate(R.id.action_scan_to_apps);
+                scanViewModel.consumeTerminalState(ScanWorker.STATE_SUCCEEDED);
+            }
+        };
+        final long delay = ValueAnimator.areAnimatorsEnabled()
+                ? PrivacyOrbitView.getRecommendedCompletionHoldMillis()
+                : 0L;
+        viewBinding.getRoot().postDelayed(pendingResultsNavigation, delay);
+    }
+
+    private void setStatusText(@NonNull final FragmentScanBinding viewBinding,
+                               @StringRes final int textResource) {
+        final CharSequence nextText = getText(textResource);
+        if (!TextUtils.equals(viewBinding.textScan.getText(), nextText)) {
+            viewBinding.textScan.setText(nextText);
+        }
+    }
+
+    private void cancelPendingResultsNavigation() {
+        final Runnable callback = pendingResultsNavigation;
+        final FragmentScanBinding currentBinding = binding;
+        if (callback != null && currentBinding != null) {
+            currentBinding.getRoot().removeCallbacks(callback);
+        }
+        pendingResultsNavigation = null;
+    }
+
     @Override
     public void onDestroyView() {
+        cancelPendingResultsNavigation();
         if (binding != null) {
             binding.btnScan.setOnClickListener(null);
         }

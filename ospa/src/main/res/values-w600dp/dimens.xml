@@ -1,4 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <dimen name="fragment_horizontal_margin">48dp</dimen>
-    <dimen name="fab_margin">48dp</dimen>
+    <dimen name="fragment_horizontal_margin">32dp</dimen>
+    <dimen name="fab_margin">32dp</dimen>
+    <dimen name="screen_horizontal_padding">24dp</dimen>
+    <dimen name="screen_vertical_padding">24dp</dimen>
+    <dimen name="compact_card_padding">20dp</dimen>
+    <dimen name="comfortable_card_padding">24dp</dimen>
+    <dimen name="scan_content_top_padding">36dp</dimen>
+    <dimen name="scan_orbit_size">280dp</dimen>
 </resources>

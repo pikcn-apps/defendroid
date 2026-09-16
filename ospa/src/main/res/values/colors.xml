@@ -1,10 +1,74 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="purple_200">#FFBB86FC</color>
-    <color name="purple_500">#FF6200EE</color>
-    <color name="purple_700">#FF3700B3</color>
-    <color name="teal_200">#FF03DAC5</color>
-    <color name="teal_700">#FF018786</color>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+    <!-- Defendroid's calm, privacy-first light palette. -->
+    <color name="brand_primary">#006C4C</color>
+    <color name="brand_on_primary">#FFFFFF</color>
+    <color name="brand_primary_container">#8CF8C7</color>
+    <color name="brand_on_primary_container">#002116</color>
+    <color name="brand_secondary">#006875</color>
+    <color name="brand_on_secondary">#FFFFFF</color>
+    <color name="brand_secondary_container">#9DEFFD</color>
+    <color name="brand_on_secondary_container">#001F24</color>
+    <color name="brand_tertiary">#735C00</color>
+    <color name="brand_on_tertiary">#FFFFFF</color>
+    <color name="brand_tertiary_container">#FFE177</color>
+    <color name="brand_on_tertiary_container">#231B00</color>
+
+    <color name="app_background">#F7FAF8</color>
+    <color name="app_on_background">#181D1A</color>
+    <color name="surface">#F7FAF8</color>
+    <color name="surface_dim">#D8DBD8</color>
+    <color name="surface_bright">#F7FAF8</color>
+    <color name="surface_container_lowest">#FFFFFF</color>
+    <color name="surface_container_low">#F1F5F2</color>
+    <color name="surface_container">#ECEFEB</color>
+    <color name="surface_container_high">#E6E9E6</color>
+    <color name="surface_container_highest">#E0E4E0</color>
+    <color name="on_surface">#181D1A</color>
+    <color name="on_surface_variant">#3F4944</color>
+    <color name="outline">#707974</color>
+    <color name="outline_variant">#BFC9C3</color>
+
+    <color name="error">#BA1A1A</color>
+    <color name="on_error">#FFFFFF</color>
+    <color name="error_container">#FFDAD6</color>
+    <color name="on_error_container">#410002</color>
+    <color name="advisory">#8A4F00</color>
+    <color name="advisory_container">#FFE0B2</color>
+    <color name="on_advisory_container">#2C1600</color>
+    <color name="success">#126A43</color>
+    <color name="success_container">#A4F4C4</color>
+    <color name="on_success_container">#002112</color>
+
+    <!-- Accessible category colors. Labels and icons remain the primary category cues. -->
+    <color name="advisory_red">#B3261E</color>
+    <color name="advisory_red_container">#FFDAD6</color>
+    <color name="on_advisory_red_container">#410002</color>
+    <color name="advisory_orange">#8B4A00</color>
+    <color name="advisory_orange_container">#FFDCC2</color>
+    <color name="on_advisory_orange_container">#2D1600</color>
+    <color name="advisory_amber">#735C00</color>
+    <color name="advisory_amber_container">#FFE177</color>
+    <color name="on_advisory_amber_container">#231B00</color>
+    <color name="advisory_green">#146C2E</color>
+    <color name="advisory_green_container">#A5F5A9</color>
+    <color name="on_advisory_green_container">#002106</color>
+    <color name="advisory_teal">#006A60</color>
+    <color name="advisory_teal_container">#74F8E5</color>
+    <color name="on_advisory_teal_container">#00201C</color>
+    <color name="advisory_blue">#0061A4</color>
+    <color name="advisory_blue_container">#D1E4FF</color>
+    <color name="on_advisory_blue_container">#001D36</color>
+    <color name="advisory_indigo">#485D92</color>
+    <color name="advisory_indigo_container">#DAE2FF</color>
+    <color name="on_advisory_indigo_container">#001A41</color>
+    <color name="advisory_purple">#77558B</color>
+    <color name="advisory_purple_container">#F9D8FF</color>
+    <color name="on_advisory_purple_container">#2F143D</color>
+    <color name="advisory_rose">#9C405C</color>
+    <color name="advisory_rose_container">#FFD9E2</color>
+    <color name="on_advisory_rose_container">#3F001B</color>
+
+    <color name="nav_gradient_start">#C8F5E2</color>
+    <color name="nav_gradient_end">#E8F6F0</color>
 </resources>

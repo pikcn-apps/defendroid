@@ -9,39 +9,50 @@
     <com.google.android.material.appbar.AppBarLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:background="?attr/colorSurface"
+        android:elevation="0dp"
         android:fitsSystemWindows="true"
-        app:statusBarForeground="?attr/colorPrimaryVariant"
-        android:theme="@style/Theme.OpenSecurityPrivacyAdvisory.AppBarOverlay">
+        app:statusBarForeground="?attr/colorSurface">
 
         <androidx.appcompat.widget.Toolbar
             android:id="@+id/toolbar"
+            style="@style/Widget.Material3.Toolbar.Surface"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
-            android:background="?attr/colorPrimary"
-            app:popupTheme="@style/Theme.OpenSecurityPrivacyAdvisory.PopupOverlay" />
+            android:background="?attr/colorSurface"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp"
+            app:popupTheme="@style/Theme.OpenSecurityPrivacyAdvisory.PopupOverlay"
+            app:titleTextAppearance="@style/TextAppearance.Material3.TitleLarge"
+            app:titleTextColor="?attr/colorOnSurface" />
 
     </com.google.android.material.appbar.AppBarLayout>
 
     <include
         android:id="@+id/content_main"
         layout="@layout/content_main"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior"
         tools:ignore="UnusedIds" />
 
-    <!-- Snackbar is not used in this project -->
     <androidx.coordinatorlayout.widget.CoordinatorLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_marginBottom="56dp"
+        android:layout_marginBottom="@dimen/bottom_navigation_height"
         android:background="@android:color/transparent">
 
-        <com.google.android.material.floatingactionbutton.FloatingActionButton
+        <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
             android:id="@+id/fab"
+            style="@style/Widget.Material3.ExtendedFloatingActionButton.Primary"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="bottom|end"
             android:layout_margin="@dimen/fab_margin"
-
-            android:contentDescription="@string/app_desc"
-            app:srcCompat="@android:drawable/ic_popup_sync" />
+            android:contentDescription="@string/new_scan_description"
+            android:text="@string/new_scan"
+            app:icon="@drawable/ic_rescan"
+            app:iconTint="?attr/colorOnPrimaryContainer" />
     </androidx.coordinatorlayout.widget.CoordinatorLayout>
+
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

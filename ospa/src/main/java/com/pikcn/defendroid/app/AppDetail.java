@@ -6,7 +6,7 @@ import android.os.Build;
 import androidx.annotation.NonNull;
 
 import java.util.ArrayList;
-import java.util.HashSet;
+import java.util.EnumSet;
 import java.util.List;
 import java.util.Set;
 import java.util.TreeSet;
@@ -18,7 +18,7 @@ final class AppDetail {
     int targetSdkVersion;
     int compileSdkVersion;
 
-    final Set<String> installer = new HashSet<>();
+    final Set<String> installer = new TreeSet<>(String.CASE_INSENSITIVE_ORDER);
     boolean usesClearTextTraffic;
     boolean usesAccessibilityService;
     boolean usesDeviceAdmin;
@@ -69,13 +69,13 @@ final class AppDetail {
         if (isOld) {
             if (compileSdkVersion == targetSdkVersion || compileSdkVersion == 0) {
                 messages.add("App made for " + DroidHelper.getOsName(targetSdkVersion)
-                        + ", your system is Android " + DroidHelper.getOsName(Build.VERSION.SDK_INT) + ".");
+                        + ", your system is " + DroidHelper.getOsName(Build.VERSION.SDK_INT) + ".");
             } else if (compileSdkVersion < targetSdkVersion) {
                 messages.add("App compiled for " + DroidHelper.getOsName(compileSdkVersion)
-                        + ", your system is Android " + DroidHelper.getOsName(Build.VERSION.SDK_INT) + ".");
+                        + ", your system is " + DroidHelper.getOsName(Build.VERSION.SDK_INT) + ".");
             } else {
-                messages.add("App compiled for " + DroidHelper.getOsName(targetSdkVersion)
-                        + ", your system is Android " + DroidHelper.getOsName(Build.VERSION.SDK_INT) + ".");
+                messages.add("App made for " + DroidHelper.getOsName(targetSdkVersion)
+                        + ", your system is " + DroidHelper.getOsName(Build.VERSION.SDK_INT) + ".");
             }
         }
         if (unverifiedSource) {
@@ -98,8 +98,8 @@ final class AppDetail {
             messages.add("App uses deprecated, insecure device admin features.");
         }
 
-        if (isUnlaunchable) {
-            messages.add("Hidden App.");
+        if (isUnlaunchable && !isSystemApp) {
+            messages.add("Hidden app.");
         }
 
         if (requestsInstallPackages) {
@@ -118,6 +118,42 @@ final class AppDetail {
     }
 
     AppsScanResult toModel(Drawable icon) {
-        return new AppsScanResult(appName, packageName, this.toString(), icon);
+        final List<String> messages = getMessages();
+        return new AppsScanResult(appName, packageName,
+                String.join(System.lineSeparator(), messages), icon,
+                getAdvisoryCategories());
+    }
+
+    private Set<AppsScanResult.AdvisoryCategory> getAdvisoryCategories() {
+        final Set<AppsScanResult.AdvisoryCategory> categories =
+                EnumSet.noneOf(AppsScanResult.AdvisoryCategory.class);
+        if (usesAccessibilityService) {
+            categories.add(AppsScanResult.AdvisoryCategory.ACCESSIBILITY);
+        }
+        if (usesDeviceAdmin) {
+            categories.add(AppsScanResult.AdvisoryCategory.DEVICE_ADMIN);
+        }
+        if (requestsInstallPackages) {
+            categories.add(AppsScanResult.AdvisoryCategory.APP_INSTALLATION);
+        }
+        if (isThirdPartyKeyboard) {
+            categories.add(AppsScanResult.AdvisoryCategory.KEYBOARD);
+        }
+        if (!grantedDangerousPermissionLabels.isEmpty()) {
+            categories.add(AppsScanResult.AdvisoryCategory.SENSITIVE_PERMISSIONS);
+        }
+        if (usesClearTextTraffic) {
+            categories.add(AppsScanResult.AdvisoryCategory.NETWORK);
+        }
+        if (unverifiedSource) {
+            categories.add(AppsScanResult.AdvisoryCategory.INSTALL_SOURCE);
+        }
+        if (isOld) {
+            categories.add(AppsScanResult.AdvisoryCategory.COMPATIBILITY);
+        }
+        if (isUnlaunchable && !isSystemApp) {
+            categories.add(AppsScanResult.AdvisoryCategory.HIDDEN_APP);
+        }
+        return categories;
     }
 }

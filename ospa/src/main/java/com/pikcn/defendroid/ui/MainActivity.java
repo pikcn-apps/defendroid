@@ -2,7 +2,6 @@ package com.pikcn.defendroid.ui;
 
 import android.content.Context;
 import android.content.SharedPreferences;
-import android.graphics.Color;
 import android.graphics.Insets;
 import android.os.Bundle;
 import android.view.Menu;
@@ -11,11 +10,11 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowInsets;
 
-import androidx.activity.EdgeToEdge;
-import androidx.activity.SystemBarStyle;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.view.WindowCompat;
+import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.navigation.NavController;
 import androidx.navigation.NavDestination;
 import androidx.navigation.Navigation;
@@ -32,13 +31,21 @@ import com.pikcn.defendroid.databinding.ActivityMainBinding;
 public class MainActivity extends AppCompatActivity {
     private AppBarConfiguration mAppBarConfiguration;
     private boolean eulaNavigationPending;
+    @Nullable
+    private ActivityMainBinding activityBinding;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
-        EdgeToEdge.enable(this, SystemBarStyle.dark(Color.TRANSPARENT));
         super.onCreate(savedInstanceState);
+        // Use the documented manual path because this app's minimum SDK is 30. The broader
+        // Activity helper retains unused, deprecated system-bar implementations in the release DEX.
+        WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
 
         final ActivityMainBinding binding = ActivityMainBinding.inflate(getLayoutInflater());
+        activityBinding = binding;
+        // Keep the navigation graph hidden until the off-main-thread EULA read decides the
+        // correct first destination. This prevents accepted users seeing a legal-screen flash.
+        binding.getRoot().setVisibility(View.INVISIBLE);
         setContentView(binding.getRoot());
         applyWindowInsets(binding);
 
@@ -64,13 +71,18 @@ public class MainActivity extends AppCompatActivity {
         NavigationView navigationView = binding.navView;
 
         if (navigationView != null) {
-            mAppBarConfiguration = new AppBarConfiguration.Builder(
+            final AppBarConfiguration.Builder configurationBuilder =
+                    new AppBarConfiguration.Builder(
+                    R.id.nav_scan,
                     R.id.nav_apps_advisory,
                     R.id.nav_settings_advisory,
                     R.id.nav_preferences,
-                    R.id.nav_licences)
-                    .setOpenableLayout(binding.drawerLayout)
-                    .build();
+                    R.id.nav_licences);
+            final DrawerLayout drawerLayout = findViewById(R.id.drawer_layout);
+            if (drawerLayout != null) {
+                configurationBuilder.setOpenableLayout(drawerLayout);
+            }
+            mAppBarConfiguration = configurationBuilder.build();
             NavigationUI.setupActionBarWithNavController(this, navController, mAppBarConfiguration);
             NavigationUI.setupWithNavController(navigationView, navController);
         }
@@ -79,13 +91,15 @@ public class MainActivity extends AppCompatActivity {
         final BottomNavigationView bottomNavigationView = binding.appBarMain.contentMain.bottomNavView;
         if (bottomNavigationView != null) {
             mAppBarConfiguration = new AppBarConfiguration.Builder(
-                    R.id.nav_apps_advisory, R.id.nav_settings_advisory).build();
+                    R.id.nav_scan, R.id.nav_apps_advisory,
+                    R.id.nav_settings_advisory).build();
             NavigationUI.setupActionBarWithNavController(this, navController, mAppBarConfiguration);
             NavigationUI.setupWithNavController(bottomNavigationView, navController);
         }
 
 
-        navController.addOnDestinationChangedListener(new MainDestinationChangedListener(binding));
+        navController.addOnDestinationChangedListener(
+                new MainDestinationChangedListener(this, binding));
 
         leaveEulaWhenAlreadyAccepted(navController);
     }
@@ -108,6 +122,16 @@ public class MainActivity extends AppCompatActivity {
     public boolean onPrepareOptionsMenu(Menu menu) {
         int currentId = getCurrentNavDestinationId();
         menu.setGroupVisible(R.id.group_options_menu, currentId != R.id.nav_eula);
+        final MenuItem preferencesItem = menu.findItem(R.id.nav_preferences);
+        if (preferencesItem != null) {
+            preferencesItem.setVisible(currentId != R.id.nav_eula
+                    && currentId != R.id.nav_preferences);
+        }
+        final MenuItem licensesItem = menu.findItem(R.id.nav_licences);
+        if (licensesItem != null) {
+            licensesItem.setVisible(currentId != R.id.nav_eula
+                    && currentId != R.id.nav_licences);
+        }
         return super.onPrepareOptionsMenu(menu);
     }
 
@@ -132,8 +156,8 @@ public class MainActivity extends AppCompatActivity {
     @Override
     public boolean onSupportNavigateUp() {
         int currentId = getCurrentNavDestinationId();
-        if (currentId == R.id.nav_scan || currentId == R.id.nav_eula) {
-            // No Back Support for Scan and Eula Fragments
+        if (currentId == R.id.nav_eula) {
+            // The EULA must not expose navigation away before it is accepted.
             return false;
         }
 
@@ -165,14 +189,19 @@ public class MainActivity extends AppCompatActivity {
 
     private void leaveEulaWhenAlreadyAccepted(@NonNull final NavController navController) {
         if (getCurrentNavDestinationId(navController) != R.id.nav_eula) {
+            revealContent();
             return;
         }
 
         final Thread preferenceThread = new Thread(() -> {
             final boolean accepted = EulaAcceptanceStore.isAccepted(MainActivity.this);
-            if (accepted) {
-                runOnUiThread(this::onEulaAccepted);
-            }
+            runOnUiThread(() -> {
+                if (accepted) {
+                    onEulaAccepted();
+                } else {
+                    revealContent();
+                }
+            });
         }, "Defendroid EULA read");
         preferenceThread.start();
     }
@@ -226,6 +255,25 @@ public class MainActivity extends AppCompatActivity {
             navController.navigate(R.id.action_eula_to_scan);
             invalidateOptionsMenu();
         }
+        revealContent();
+    }
+
+    private void revealContent() {
+        final ActivityMainBinding binding = activityBinding;
+        if (binding != null && binding.getRoot().getVisibility() != View.VISIBLE) {
+            binding.getRoot().setAlpha(0f);
+            binding.getRoot().setVisibility(View.VISIBLE);
+            binding.getRoot().animate()
+                    .alpha(1f)
+                    .setDuration(180L)
+                    .start();
+        }
+    }
+
+    @Override
+    protected void onDestroy() {
+        activityBinding = null;
+        super.onDestroy();
     }
 
     private static void applyWindowInsets(@NonNull ActivityMainBinding binding) {

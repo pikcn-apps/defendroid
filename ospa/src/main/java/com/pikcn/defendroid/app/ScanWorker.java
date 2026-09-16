@@ -27,6 +27,7 @@ public final class ScanWorker implements Runnable {
     private static final String SCAN_SYSTEM_APPS_KEY = "scan_system_apps";
     private static final List<AppsScanResult> APPS_SCAN_RESULTS = new ArrayList<>();
     private static final List<SettingsScanResult> SETTINGS_SCAN_RESULTS = new ArrayList<>();
+    private static boolean completedScan;
     private final Context context;
     private final long generation;
     private final IntConsumer stateConsumer;
@@ -62,6 +63,7 @@ public final class ScanWorker implements Runnable {
                 APPS_SCAN_RESULTS.addAll(appsResults);
                 SETTINGS_SCAN_RESULTS.clear();
                 SETTINGS_SCAN_RESULTS.addAll(settingsResults);
+                completedScan = true;
             }
             postState(STATE_SUCCEEDED);
         } catch (RuntimeException e) {
@@ -91,6 +93,12 @@ public final class ScanWorker implements Runnable {
     public static List<SettingsScanResult> getSettingsScanResults() {
         synchronized (RESULTS_LOCK) {
             return new ArrayList<>(SETTINGS_SCAN_RESULTS);
+        }
+    }
+
+    public static boolean hasCompletedScan() {
+        synchronized (RESULTS_LOCK) {
+            return completedScan;
         }
     }
 }

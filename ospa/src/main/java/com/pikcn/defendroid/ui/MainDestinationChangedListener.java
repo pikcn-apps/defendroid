@@ -6,18 +6,23 @@ import android.view.View;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.widget.Toolbar;
+import androidx.core.view.GravityCompat;
+import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.navigation.NavController;
 import androidx.navigation.NavDestination;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
-import com.google.android.material.floatingactionbutton.FloatingActionButton;
+import com.google.android.material.navigation.NavigationView;
 import com.pikcn.defendroid.R;
 import com.pikcn.defendroid.databinding.ActivityMainBinding;
 
 public class MainDestinationChangedListener implements NavController.OnDestinationChangedListener {
+    private final MainActivity activity;
     private final ActivityMainBinding mainBinding;
 
-    public MainDestinationChangedListener(@NonNull final ActivityMainBinding mainBinding) {
+    public MainDestinationChangedListener(@NonNull final MainActivity activity,
+                                          @NonNull final ActivityMainBinding mainBinding) {
+        this.activity = activity;
         this.mainBinding = mainBinding;
     }
 
@@ -26,31 +31,45 @@ public class MainDestinationChangedListener implements NavController.OnDestinati
                                      @NonNull NavDestination navDestination,
                                      @Nullable Bundle bundle) {
         final int currentId = navDestination.getId();
-        final BottomNavigationView bottomNavigationView = mainBinding.appBarMain.contentMain.bottomNavView;
-        final FloatingActionButton floatingActionButton = mainBinding.appBarMain.fab;
+        final boolean isAdvisory = currentId == R.id.nav_apps_advisory
+                || currentId == R.id.nav_settings_advisory;
+        final boolean isRestrictedDestination = currentId == R.id.nav_eula;
+        final BottomNavigationView bottomNavigationView =
+                mainBinding.appBarMain.contentMain.bottomNavView;
+        final View floatingActionButton = mainBinding.appBarMain.fab;
         final Toolbar toolbar = mainBinding.appBarMain.toolbar;
 
         if (bottomNavigationView != null) {
-            if (currentId == R.id.nav_apps_advisory || currentId == R.id.nav_settings_advisory) {
-                bottomNavigationView.setVisibility(View.VISIBLE);
-            } else {
-                bottomNavigationView.setVisibility(View.GONE);
-            }
+            bottomNavigationView.setVisibility(isAdvisory ? View.VISIBLE : View.GONE);
             mainBinding.appBarMain.contentMain.getRoot().requestApplyInsets();
         }
 
         if (floatingActionButton != null) {
-            if (currentId == R.id.nav_apps_advisory || currentId == R.id.nav_settings_advisory) {
-                floatingActionButton.setVisibility(View.VISIBLE);
+            floatingActionButton.setVisibility(isAdvisory ? View.VISIBLE : View.GONE);
+        }
+
+        toolbar.setVisibility(currentId == R.id.nav_eula ? View.GONE : View.VISIBLE);
+        if (isRestrictedDestination) {
+            // The EULA intentionally has no navigation away before it is accepted.
+            toolbar.setNavigationIcon(null);
+        }
+
+        final NavigationView navigationView = mainBinding.navView;
+        if (navigationView != null) {
+            navigationView.setVisibility(isRestrictedDestination ? View.GONE : View.VISIBLE);
+        }
+
+        final DrawerLayout drawerLayout = activity.findViewById(R.id.drawer_layout);
+        if (navigationView != null && drawerLayout != null) {
+            if (isRestrictedDestination) {
+                drawerLayout.closeDrawer(GravityCompat.START, false);
+                drawerLayout.setDrawerLockMode(DrawerLayout.LOCK_MODE_LOCKED_CLOSED);
             } else {
-                floatingActionButton.setVisibility(View.GONE);
+                drawerLayout.setDrawerLockMode(DrawerLayout.LOCK_MODE_UNLOCKED);
             }
         }
 
-        if (currentId == R.id.nav_eula) {
-            toolbar.setNavigationIcon(android.R.drawable.ic_media_ff);
-        } else if (currentId == R.id.nav_scan) {
-            toolbar.setNavigationIcon(android.R.drawable.ic_popup_sync);
-        }
+        mainBinding.appBarMain.getRoot().requestApplyInsets();
+        activity.invalidateOptionsMenu();
     }
 }
