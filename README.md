@@ -22,6 +22,7 @@
 - Advisory only: every finding is reported for review, and the app never changes an app or a device setting.
 - A shortcut from each app advisory to that app's system settings screen.
 - An option to include system apps in the app advisory scan.
+- Disabled and suspended apps are reviewed and marked as such in the app advisory, with an option to exclude disabled apps from the scan.
 - Light, dark, and follow-system themes.
 - Layouts for phones, tablets, and large-screen windows.
 - Bundled open-source license notices, viewable offline from the app.
@@ -35,9 +36,10 @@ scanning remains available while Wi-Fi is off. It requests no location,
 storage, contacts, telephone, camera, microphone, account, or
 advertising-identifier access. Scan results are held in the process's memory
 only and are never written to a file or database. The theme choice, the
-system-apps scan option, and the agreement acceptance are the only stored
-preferences, held in the app's private storage. Cloud backup, device-to-device
-transfer, and cleartext traffic are disabled in the manifest.
+system-apps scan option, the skip-disabled-apps option, and the agreement
+acceptance are the only stored preferences, held in the app's private storage.
+Cloud backup, device-to-device transfer, and cleartext traffic are disabled in
+the manifest.
 
 The hosted privacy policy is at
 <https://www.pikcn.com/documents/defendroid-privacy-policy.html>. It opens from

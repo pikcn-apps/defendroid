@@ -39,6 +39,14 @@
 
         <SwitchPreferenceCompat
             app:defaultValue="false"
+            app:icon="@drawable/ic_apps"
+            app:iconSpaceReserved="true"
+            app:key="skip_disabled_apps"
+            app:summary="@string/preferences_skip_disabled_summary"
+            app:title="@string/preferences_skip_disabled_title" />
+
+        <SwitchPreferenceCompat
+            app:defaultValue="false"
             app:icon="@drawable/ic_scan_shield"
             app:iconSpaceReserved="true"
             app:key="scan_system_apps"

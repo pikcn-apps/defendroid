@@ -28,6 +28,7 @@ import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.annotation.ColorRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.StringRes;
 import androidx.core.content.ContextCompat;
@@ -47,13 +48,15 @@ import java.util.ArrayList;
 import java.util.List;
 
 final class AppsAdvisoryViewHolder extends RecyclerView.ViewHolder {
+    private static final int STATE_TAG_COUNT = 2;
+
     private final ImageView icon;
     private final TextView appName;
     private final TextView packageName;
     private final ChipGroup advisoryChips;
     private final TextView description;
-    private final List<TextView> categoryTags = new ArrayList<>(
-            AppsScanResult.AdvisoryCategory.values().length);
+    private final List<TextView> tags = new ArrayList<>(
+            AppsScanResult.AdvisoryCategory.values().length + STATE_TAG_COUNT);
 
     AppsAdvisoryViewHolder(@NonNull FragmentAppsAdvisoryBinding binding) {
         super(binding.getRoot());
@@ -68,43 +71,59 @@ final class AppsAdvisoryViewHolder extends RecyclerView.ViewHolder {
         appName.setText(item.getAppName());
         packageName.setText(item.getPackageName());
         icon.setImageDrawable(item.getIcon());
-        bindCategoryTags(item);
+        bindTags(item);
         description.setText(item.getDescription());
         bindOpenSettingsAction(item.getPackageName());
     }
 
-    private void bindCategoryTags(@NonNull AppsScanResult item) {
+    private void bindTags(@NonNull AppsScanResult item) {
         final Context context = itemView.getContext();
         int tagIndex = 0;
         for (AppsScanResult.AdvisoryCategory category : item.getCategories()) {
             final AdvisoryPalette palette = getCategoryPalette(category);
-            final TextView tag = getOrCreateTag(context, tagIndex);
-            tag.setVisibility(View.VISIBLE);
-            tag.setLayoutDirection(View.LAYOUT_DIRECTION_LOCALE);
-            tag.setText(getCategoryLabel(category));
-            tag.setContentDescription(null);
-            tag.setEnabled(true);
-            tag.setClickable(false);
-            tag.setLongClickable(false);
-            tag.setFocusable(false);
-            ViewCompat.setBackgroundTintList(tag, ColorStateList.valueOf(ContextCompat.getColor(
-                    context, palette.getContainerColorRes())));
-            tag.setTextColor(ContextCompat.getColor(context, palette.getOnContainerColorRes()));
+            bindTag(context, tagIndex, getCategoryLabel(category),
+                    palette.getContainerColorRes(), palette.getOnContainerColorRes());
             tagIndex++;
         }
-        for (int index = tagIndex; index < categoryTags.size(); index++) {
-            hideTag(categoryTags.get(index));
+        if (item.isDisabled()) {
+            bindTag(context, tagIndex, R.string.app_state_disabled,
+                    R.color.surface_container_highest, R.color.on_surface_variant);
+            tagIndex++;
         }
+        if (item.isSuspended()) {
+            bindTag(context, tagIndex, R.string.app_state_suspended,
+                    R.color.surface_container_highest, R.color.on_surface_variant);
+            tagIndex++;
+        }
+        for (int index = tagIndex; index < tags.size(); index++) {
+            hideTag(tags.get(index));
+        }
+    }
+
+    private void bindTag(@NonNull Context context, int tagIndex, @StringRes int label,
+                         @ColorRes int containerColor, @ColorRes int onContainerColor) {
+        final TextView tag = getOrCreateTag(context, tagIndex);
+        tag.setVisibility(View.VISIBLE);
+        tag.setLayoutDirection(View.LAYOUT_DIRECTION_LOCALE);
+        tag.setText(label);
+        tag.setContentDescription(null);
+        tag.setEnabled(true);
+        tag.setClickable(false);
+        tag.setLongClickable(false);
+        tag.setFocusable(false);
+        ViewCompat.setBackgroundTintList(tag, ColorStateList.valueOf(ContextCompat.getColor(
+                context, containerColor)));
+        tag.setTextColor(ContextCompat.getColor(context, onContainerColor));
     }
 
     @NonNull
     private TextView getOrCreateTag(@NonNull Context context, int tagIndex) {
-        if (tagIndex < categoryTags.size()) {
-            return categoryTags.get(tagIndex);
+        if (tagIndex < tags.size()) {
+            return tags.get(tagIndex);
         }
         final TextView tag = new MaterialTextView(context);
         configureCompactTag(context, tag);
-        categoryTags.add(tag);
+        tags.add(tag);
         advisoryChips.addView(tag);
         return tag;
     }

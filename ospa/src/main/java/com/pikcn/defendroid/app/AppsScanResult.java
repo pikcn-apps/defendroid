@@ -42,11 +42,14 @@ public final class AppsScanResult {
     private final String packageName;
     private final String description;
     private final Set<AdvisoryCategory> categories;
+    private final boolean disabled;
+    private final boolean suspended;
 
 
     AppsScanResult(@NonNull String appName, @NonNull String packageName,
                    @NonNull String description, @NonNull Drawable icon,
-                   @NonNull Set<AdvisoryCategory> categories) {
+                   @NonNull Set<AdvisoryCategory> categories,
+                   boolean disabled, boolean suspended) {
         if (categories.isEmpty()) {
             throw new IllegalArgumentException("An advisory result must contain a finding");
         }
@@ -55,6 +58,8 @@ public final class AppsScanResult {
         this.description = description;
         this.icon = icon;
         this.categories = Collections.unmodifiableSet(EnumSet.copyOf(categories));
+        this.disabled = disabled;
+        this.suspended = suspended;
     }
 
     @NonNull
@@ -85,5 +90,13 @@ public final class AppsScanResult {
     @NonNull
     public Set<AdvisoryCategory> getCategories() {
         return categories;
+    }
+
+    public boolean isDisabled() {
+        return disabled;
+    }
+
+    public boolean isSuspended() {
+        return suspended;
     }
 }

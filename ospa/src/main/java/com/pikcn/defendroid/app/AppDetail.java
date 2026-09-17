@@ -34,6 +34,8 @@ final class AppDetail {
     String packageName = "";
     boolean isSystemApp;
     boolean isPreloaded;
+    boolean isDisabled;
+    boolean isSuspended;
     int targetSdkVersion;
     int compileSdkVersion;
 
@@ -123,11 +125,20 @@ final class AppDetail {
         }
 
         if (!grantedDangerousPermissionLabels.isEmpty()) {
-            messages.add("Has been granted sensitive permissions that should be reviewed.");
+            messages.add("Granted sensitive permissions: "
+                    + String.join("; ", grantedDangerousPermissionLabels) + ".");
         }
 
         if (isThirdPartyKeyboard) {
             messages.add("Provides a third-party keyboard; confirm that it is approved for use.");
+        }
+
+        if (isDisabled) {
+            messages.add("The app is disabled.");
+        }
+
+        if (isSuspended) {
+            messages.add("The app is suspended.");
         }
 
         return messages;
@@ -137,7 +148,7 @@ final class AppDetail {
         final List<String> messages = getMessages();
         return new AppsScanResult(appName, packageName,
                 String.join(System.lineSeparator(), messages), icon,
-                getAdvisoryCategories());
+                getAdvisoryCategories(), isDisabled, isSuspended);
     }
 
     private Set<AppsScanResult.AdvisoryCategory> getAdvisoryCategories() {

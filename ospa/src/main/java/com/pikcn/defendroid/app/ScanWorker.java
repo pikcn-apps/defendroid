@@ -17,6 +17,7 @@
 package com.pikcn.defendroid.app;
 
 import android.content.Context;
+import android.content.SharedPreferences;
 import android.os.Handler;
 import android.os.Looper;
 import android.util.Log;
@@ -41,6 +42,7 @@ public final class ScanWorker implements Runnable {
     private static final Object RESULTS_LOCK = new Object();
     private static final AtomicLong LATEST_SCAN_GENERATION = new AtomicLong();
     private static final String SCAN_SYSTEM_APPS_KEY = "scan_system_apps";
+    private static final String SKIP_DISABLED_APPS_KEY = "skip_disabled_apps";
     private static final List<AppsScanResult> APPS_SCAN_RESULTS = new ArrayList<>();
     private static final List<SettingsScanResult> SETTINGS_SCAN_RESULTS = new ArrayList<>();
     private static boolean completedScan;
@@ -60,11 +62,12 @@ public final class ScanWorker implements Runnable {
     public void run() {
         try {
             postState(STATE_RUNNING);
-            final boolean includeSystemApps = PreferenceManager
-                    .getDefaultSharedPreferences(context)
-                    .getBoolean(SCAN_SYSTEM_APPS_KEY, false);
+            final SharedPreferences preferences =
+                    PreferenceManager.getDefaultSharedPreferences(context);
+            final boolean includeSystemApps = preferences.getBoolean(SCAN_SYSTEM_APPS_KEY, false);
+            final boolean skipDisabledApps = preferences.getBoolean(SKIP_DISABLED_APPS_KEY, false);
             final List<AppsScanResult> appsResults = AppsScanner.appAnalysis(
-                    context, includeSystemApps);
+                    context, includeSystemApps, skipDisabledApps);
             if (generation != LATEST_SCAN_GENERATION.get()) {
                 postState(STATE_FAILED);
                 return;

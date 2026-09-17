@@ -58,6 +58,8 @@
     <string name="app_category_source">Installation source</string>
     <string name="app_category_compatibility">Outdated Android target</string>
     <string name="app_category_hidden_app">Hidden app</string>
+    <string name="app_state_disabled">Disabled app</string>
+    <string name="app_state_suspended">Suspended app</string>
     <string name="app_open_settings">Open app settings</string>
     <string name="app_settings_unavailable">App settings are not available on this device.</string>
     <string name="settings_category_system_update">System update</string>
@@ -103,6 +105,8 @@
     </string-array>
 
     <string name="preferences_scan_category">Scan behavior</string>
+    <string name="preferences_skip_disabled_title">Skip disabled apps</string>
+    <string name="preferences_skip_disabled_summary">Exclude disabled apps from the app advisory scan</string>
     <string name="preferences_system_apps_title">Scan system apps</string>
     <string name="preferences_system_apps_summary">Include system apps and updated system apps in the app advisory scan</string>
     <string name="preferences_about_category">About and privacy</string>

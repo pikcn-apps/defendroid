@@ -18,12 +18,14 @@ package com.pikcn.defendroid.app;
 
 import android.Manifest;
 import android.content.Context;
+import android.content.Intent;
 import android.content.pm.ActivityInfo;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.InstallSourceInfo;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.content.pm.PermissionInfo;
+import android.content.pm.ResolveInfo;
 import android.content.pm.ServiceInfo;
 import android.os.Build;
 import android.util.Log;
@@ -44,24 +46,32 @@ import java.util.Set;
 final class AppsScanner {
     private static final String GOOGLE_PLAY_PACKAGE = "com.android.vending";
     private static final String DATA_APP_DIR = "/data/app/";
+    private static final int DISABLED_COMPONENT_FLAGS = PackageManager.MATCH_DISABLED_COMPONENTS
+            | PackageManager.MATCH_DISABLED_UNTIL_USED_COMPONENTS;
 
     private AppsScanner()  { throw new UnsupportedOperationException(); }
     static List<AppsScanResult> appAnalysis(final Context context,
-                                             final boolean includeSystemApps) {
+                                             final boolean includeSystemApps,
+                                             final boolean skipDisabledApps) {
         return getAppList(context.getPackageManager(), getInstalledInputMethodPackages(context),
-                includeSystemApps);
+                includeSystemApps, skipDisabledApps);
     }
 
     private static List<AppsScanResult> getAppList(PackageManager pm,
                                                     Set<String> inputMethodPackages,
-                                                    boolean includeSystemApps) {
+                                                    boolean includeSystemApps,
+                                                    boolean skipDisabledApps) {
         List<PackageInfo> packList = getInstalledPackages(pm);
         List<AppsScanResult> apps = new ArrayList<>();
 
         for (PackageInfo packInfo : packList) {
             if (packInfo.applicationInfo != null
                     && (includeSystemApps || !isSystemPackage(packInfo.applicationInfo))) {
-                AppDetail app = getAppDetail(pm, packInfo, inputMethodPackages);
+                final boolean isDisabled = isDisabledPackage(pm, packInfo.packageName);
+                if (skipDisabledApps && isDisabled) {
+                    continue;
+                }
+                AppDetail app = getAppDetail(pm, packInfo, inputMethodPackages, isDisabled);
                 app.compute();
                 if (app.isUnsafe()) {
                     apps.add(app.toModel(packInfo.applicationInfo.loadIcon(pm)));
@@ -83,17 +93,41 @@ final class AppsScanner {
     }
 
     private static AppDetail getAppDetail(PackageManager pm, PackageInfo packInfo,
-                                          Set<String> inputMethodPackages) {
+                                          Set<String> inputMethodPackages,
+                                          boolean isDisabled) {
         AppDetail app = new AppDetail();
-        populateAppInfo(pm, app, packInfo);
+        populateAppInfo(pm, app, packInfo, isDisabled);
         // CIS_Google_Android_Benchmark_v1.6.0 - 1.27 //
         app.isThirdPartyKeyboard = !app.isSystemApp
                 && inputMethodPackages.contains(app.packageName);
         populateInstallSourceInfo(pm, app);
-        populateDeviceAdminInfo(app, packInfo);
-        populateAccessibilityInfo(app, packInfo);
+        final PackageInfo componentInfo = isDisabled
+                ? getPackageInfoWithDisabledComponents(pm, packInfo)
+                : packInfo;
+        populateDeviceAdminInfo(app, componentInfo);
+        populateAccessibilityInfo(app, componentInfo);
         populatePermissionInfo(pm, app, packInfo);
         return app;
+    }
+
+    // A disabled package lists its services and receivers only under the match flags.
+    private static PackageInfo getPackageInfoWithDisabledComponents(PackageManager pm,
+                                                                    PackageInfo packInfo) {
+        final int flags = DroidHelper.FLAGS | DISABLED_COMPONENT_FLAGS;
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                return pm.getPackageInfo(packInfo.packageName,
+                        PackageManager.PackageInfoFlags.of(flags));
+            } else {
+                return pm.getPackageInfo(packInfo.packageName, flags);
+            }
+        } catch (PackageManager.NameNotFoundException e) {
+            if (BuildConfig.DEBUG) {
+                Log.d(AppsScanner.class.getCanonicalName(),
+                        "Cannot resolve " + packInfo.packageName, e);
+            }
+            return packInfo;
+        }
     }
 
     private static Set<String> getInstalledInputMethodPackages(final Context context) {
@@ -154,6 +188,10 @@ final class AppsScanner {
 
             final String permissionName = requestedPermissions[index];
             if (permissionName == null || permissionName.isEmpty()) {
+                continue;
+            }
+            // Granted without a prompt to legacy targets and by roles, and exposes no user data.
+            if (Manifest.permission.POST_NOTIFICATIONS.equals(permissionName)) {
                 continue;
             }
 
@@ -246,7 +284,8 @@ final class AppsScanner {
         return installers;
     }
 
-    private static void populateAppInfo(PackageManager pm, AppDetail app, PackageInfo packInfo) {
+    private static void populateAppInfo(PackageManager pm, AppDetail app, PackageInfo packInfo,
+                                        boolean isDisabled) {
         if (packInfo.applicationInfo != null) {
             app.packageName = packInfo.applicationInfo.packageName;
             app.appName = String.valueOf(packInfo.applicationInfo.loadLabel(pm));
@@ -256,8 +295,32 @@ final class AppsScanner {
                     : 0;
             app.isSystemApp = isSystemPackage(packInfo.applicationInfo);
             app.isPreloaded = isPreloadedPackage(packInfo.applicationInfo);
-            app.isUnlaunchable = pm.getLaunchIntentForPackage(app.packageName) == null;
+            app.isDisabled = isDisabled;
+            app.isSuspended = isSuspendedPackage(packInfo.applicationInfo);
+            app.isUnlaunchable = !hasLauncherActivity(pm, app.packageName, isDisabled);
         }
+    }
+
+    private static boolean hasLauncherActivity(PackageManager pm, String packageName,
+                                               boolean isDisabled) {
+        // Enabled packages are queried without the flags so a self-hidden launcher still counts.
+        final int flags = isDisabled ? DISABLED_COMPONENT_FLAGS : 0;
+        return hasMainActivity(pm, packageName, Intent.CATEGORY_LAUNCHER, flags)
+                || hasMainActivity(pm, packageName, Intent.CATEGORY_INFO, flags);
+    }
+
+    private static boolean hasMainActivity(PackageManager pm, String packageName,
+                                           String category, int flags) {
+        final Intent intent = new Intent(Intent.ACTION_MAIN).addCategory(category)
+                .setPackage(packageName);
+        final List<ResolveInfo> activities;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            activities = pm.queryIntentActivities(intent,
+                    PackageManager.ResolveInfoFlags.of(flags));
+        } else {
+            activities = pm.queryIntentActivities(intent, flags);
+        }
+        return !activities.isEmpty();
     }
 
     @Nullable
@@ -275,6 +338,23 @@ final class AppsScanner {
             }
         }
         return null;
+    }
+
+    private static boolean isDisabledPackage(PackageManager pm, String packageName) {
+        try {
+            return switch (pm.getApplicationEnabledSetting(packageName)) {
+                case PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
+                     PackageManager.COMPONENT_ENABLED_STATE_DISABLED_USER,
+                     PackageManager.COMPONENT_ENABLED_STATE_DISABLED_UNTIL_USED -> true;
+                default -> false;
+            };
+        } catch (IllegalArgumentException e) {
+            return false;
+        }
+    }
+
+    private static boolean isSuspendedPackage(ApplicationInfo pkgInfo) {
+        return (pkgInfo.flags & ApplicationInfo.FLAG_SUSPENDED) != 0;
     }
 
     private static boolean isSystemPackage(ApplicationInfo pkgInfo) {
