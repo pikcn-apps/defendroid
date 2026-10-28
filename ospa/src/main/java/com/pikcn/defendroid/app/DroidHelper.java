@@ -19,7 +19,6 @@ package com.pikcn.defendroid.app;
 import android.app.KeyguardManager;
 import android.content.Context;
 import android.content.pm.PackageManager;
-import android.icu.text.SimpleDateFormat;
 import android.net.wifi.WifiManager;
 import android.os.UserManager;
 import android.provider.Settings;
@@ -27,9 +26,9 @@ import android.util.Log;
 
 import com.pikcn.defendroid.BuildConfig;
 
-import java.text.ParseException;
-import java.util.Date;
-import java.util.Locale;
+import java.time.LocalDate;
+import java.time.ZoneOffset;
+import java.time.format.DateTimeParseException;
 
 final class DroidHelper {
     private static final long MAXIMUM_SCREEN_TIMEOUT_MILLIS = 120_000L;
@@ -49,19 +48,20 @@ final class DroidHelper {
      * @return true when the security patch date is less than 60 days old
      */
     static boolean isSecurityPatched() {
+        return isSecurityPatchCurrent(android.os.Build.VERSION.SECURITY_PATCH,
+                LocalDate.now(ZoneOffset.UTC));
+    }
+
+    static boolean isSecurityPatchCurrent(final String securityPatch,
+                                          final LocalDate currentDate) {
         try {
-            final long sixtyDays = 1000L * 60L * 60L * 24L * 60L;
-            final Date parsedPatchDate = new SimpleDateFormat("yyyy-MM-dd", Locale.US)
-                    .parse(android.os.Build.VERSION.SECURITY_PATCH);
-            if (parsedPatchDate == null) {
-                return false;
-            }
-            final long patchDate = parsedPatchDate.getTime();
-            return System.currentTimeMillis() - patchDate < sixtyDays;
-        } catch (ParseException e) {
+            final LocalDate patchDate = LocalDate.parse(securityPatch);
+            return !patchDate.isAfter(currentDate)
+                    && patchDate.isAfter(currentDate.minusDays(60L));
+        } catch (DateTimeParseException e) {
             if (BuildConfig.DEBUG) {
                 Log.d(DroidHelper.class.getCanonicalName(),
-                        "Cannot parse " + android.os.Build.VERSION.SECURITY_PATCH, e);
+                        "Cannot parse " + securityPatch, e);
             }
             return false;
         }
@@ -74,57 +74,6 @@ final class DroidHelper {
         final KeyguardManager keyguardManager =
                 (KeyguardManager) context.getSystemService(Context.KEYGUARD_SERVICE);
         return keyguardManager != null && keyguardManager.isDeviceSecure();
-    }
-
-    /**
-     * CIS Google Android Benchmark v1.6.0, 1.3: hide the unlock pattern.
-     */
-    static boolean isPatternVisible(final Context context) {
-        try {
-            final int visible = Settings.Secure.getInt(
-                    context.getContentResolver(), "lock_pattern_visible_pattern", -1);
-            return visible == 1;
-        } catch (SecurityException e) {
-            if (BuildConfig.DEBUG) {
-                Log.d(DroidHelper.class.getCanonicalName(),
-                        "Cannot get Settings.Secure lock_pattern_visible_pattern", e);
-            }
-            return false;
-        }
-    }
-
-    /**
-     * CIS Google Android Benchmark v1.6.0, 1.4: lock immediately after timeout.
-     */
-    static boolean isLockScreenTimeoutZero(final Context context) {
-        try {
-            final int timeout = Settings.Secure.getInt(
-                    context.getContentResolver(), "lock_screen_lock_after_timeout");
-            return timeout == 0;
-        } catch (Settings.SettingNotFoundException | SecurityException e) {
-            if (BuildConfig.DEBUG) {
-                Log.d(DroidHelper.class.getCanonicalName(),
-                        "Cannot get Settings.Secure lock_screen_lock_after_timeout", e);
-            }
-            return true;
-        }
-    }
-
-    /**
-     * CIS Google Android Benchmark v1.6.0, 1.5: power button instantly locks.
-     */
-    static boolean isInstantPowerLockSet(final Context context) {
-        try {
-            final int result = Settings.Secure.getInt(
-                    context.getContentResolver(), "power_button_instantly_locks");
-            return result == 1;
-        } catch (Settings.SettingNotFoundException | SecurityException e) {
-            if (BuildConfig.DEBUG) {
-                Log.d(DroidHelper.class.getCanonicalName(),
-                        "Cannot get Settings.Secure power_button_instantly_locks", e);
-            }
-            return true;
-        }
     }
 
     /**
@@ -205,14 +154,17 @@ final class DroidHelper {
 
     static String getOsName(final int sdk) {
         return switch (sdk) {
-            case 1, 2, 3 -> "Android Cupcake";
+            case 1 -> "Android 1.0";
+            case 2 -> "Android 1.1";
+            case 3 -> "Android Cupcake";
             case 4 -> "Android Donut";
             case 5, 6, 7 -> "Android Eclair";
             case 8 -> "Android Froyo";
             case 9, 10 -> "Android Gingerbread";
             case 11, 12, 13 -> "Android Honeycomb";
             case 14, 15 -> "Android Ice Cream Sandwich";
-            case 16, 17, 18, 19, 20 -> "Android KitKat";
+            case 16, 17, 18 -> "Android Jelly Bean";
+            case 19, 20 -> "Android KitKat";
             case 21, 22 -> "Android 5 (Lollipop)";
             case 23 -> "Android 6 (Marshmallow)";
             case 24, 25 -> "Android 7 (Nougat)";

@@ -67,14 +67,22 @@ final class AppsScanner {
         for (PackageInfo packInfo : packList) {
             if (packInfo.applicationInfo != null
                     && (includeSystemApps || !isSystemPackage(packInfo.applicationInfo))) {
-                final boolean isDisabled = isDisabledPackage(pm, packInfo.packageName);
-                if (skipDisabledApps && isDisabled) {
-                    continue;
-                }
-                AppDetail app = getAppDetail(pm, packInfo, inputMethodPackages, isDisabled);
-                app.compute();
-                if (app.isUnsafe()) {
-                    apps.add(app.toModel(packInfo.applicationInfo.loadIcon(pm)));
+                try {
+                    final boolean isDisabled = isDisabledPackage(pm, packInfo);
+                    if (skipDisabledApps && isDisabled) {
+                        continue;
+                    }
+                    AppDetail app = getAppDetail(pm, packInfo, inputMethodPackages, isDisabled);
+                    app.compute();
+                    if (app.isUnsafe()) {
+                        apps.add(app.toModel(packInfo.applicationInfo.loadIcon(pm)));
+                    }
+                } catch (RuntimeException e) {
+                    apps.add(createInspectionFailure(pm, packInfo));
+                    if (BuildConfig.DEBUG) {
+                        Log.d(AppsScanner.class.getCanonicalName(),
+                                "Cannot inspect " + packInfo.packageName, e);
+                    }
                 }
             }
         }
@@ -82,6 +90,17 @@ final class AppsScanner {
                 .comparing(AppsScanResult::getAppName, String.CASE_INSENSITIVE_ORDER)
                 .thenComparing(AppsScanResult::getPackageName));
         return apps;
+    }
+
+    private static AppsScanResult createInspectionFailure(PackageManager pm,
+                                                           PackageInfo packInfo) {
+        final String packageName = packInfo.packageName == null
+                ? "Unknown package" : packInfo.packageName;
+        final AppDetail app = new AppDetail();
+        app.packageName = packageName;
+        app.appName = packageName;
+        app.inspectionFailed = true;
+        return app.toModel(pm.getDefaultActivityIcon());
     }
 
     private static List<PackageInfo> getInstalledPackages(final PackageManager pm) {
@@ -154,18 +173,15 @@ final class AppsScanner {
                 if (Manifest.permission.INSTALL_PACKAGES.equals(permission)
                         || Manifest.permission.REQUEST_INSTALL_PACKAGES.equals(permission)) {
                     app.requestsInstallPackages = true;
+                    break;
                 }
             }
 
             // CIS_Google_Android_Benchmark_v1.6.0 - 1.25 //
-            // A granted sensitive permission is reported only when the app can also transmit
-            // that data over the internet. Check the effective package permission so advisories
-            // describe the app's actual capability rather than its manifest text alone.
-            if (hasInternetAccess) {
-                populateGrantedDangerousPermissions(pm, app, requestedPermissions,
-                        packInfo.requestedPermissionsFlags);
-            }
+            populateGrantedDangerousPermissions(pm, app, requestedPermissions,
+                    packInfo.requestedPermissionsFlags);
         }
+        app.hasInternetAccess = hasInternetAccess;
         app.usesClearTextTraffic = hasInternetAccess && packInfo.applicationInfo != null
                 && ((packInfo.applicationInfo.flags
                 & ApplicationInfo.FLAG_USES_CLEARTEXT_TRAFFIC) > 0);
@@ -198,9 +214,10 @@ final class AppsScanner {
             try {
                 final PermissionInfo permissionInfo = getPermissionInfo(pm, permissionName);
                 if (permissionInfo.getProtection() == PermissionInfo.PROTECTION_DANGEROUS) {
-                    final String label = String.valueOf(permissionInfo.loadLabel(pm)).trim();
-                    app.grantedDangerousPermissionLabels.add(
-                            label.isEmpty() ? permissionName : label);
+                    final String label = PackageMetadataSanitizer.sanitizeLabel(
+                            permissionInfo.loadLabel(pm), permissionName);
+                    app.grantedDangerousPermissionLabels.add(label.equals(permissionName)
+                            ? permissionName : label + " (" + permissionName + ")");
                 }
             } catch (PackageManager.NameNotFoundException | SecurityException e) {
                 if (BuildConfig.DEBUG) {
@@ -288,7 +305,8 @@ final class AppsScanner {
                                         boolean isDisabled) {
         if (packInfo.applicationInfo != null) {
             app.packageName = packInfo.applicationInfo.packageName;
-            app.appName = String.valueOf(packInfo.applicationInfo.loadLabel(pm));
+            app.appName = PackageMetadataSanitizer.sanitizeLabel(
+                    packInfo.applicationInfo.loadLabel(pm), packInfo.applicationInfo.packageName);
             app.targetSdkVersion = packInfo.applicationInfo.targetSdkVersion;
             app.compileSdkVersion = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
                     ? packInfo.applicationInfo.compileSdkVersion
@@ -328,10 +346,8 @@ final class AppsScanner {
         try {
             ApplicationInfo info = packageManager.getApplicationInfo(packageName,
                     PackageManager.GET_META_DATA);
-            String appName = packageManager.getApplicationLabel(info).toString();
-            if (!appName.isEmpty()) {
-                return appName;
-            }
+            return PackageMetadataSanitizer.sanitizeLabel(
+                    packageManager.getApplicationLabel(info), packageName);
         } catch (PackageManager.NameNotFoundException e) {
             if (BuildConfig.DEBUG) {
                 Log.d(AppsScanner.class.getCanonicalName(), "Cannot resolve " + packageName, e);
@@ -340,9 +356,12 @@ final class AppsScanner {
         return null;
     }
 
-    private static boolean isDisabledPackage(PackageManager pm, String packageName) {
+    private static boolean isDisabledPackage(PackageManager pm, PackageInfo packInfo) {
+        if (packInfo.applicationInfo != null && !packInfo.applicationInfo.enabled) {
+            return true;
+        }
         try {
-            return switch (pm.getApplicationEnabledSetting(packageName)) {
+            return switch (pm.getApplicationEnabledSetting(packInfo.packageName)) {
                 case PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
                      PackageManager.COMPONENT_ENABLED_STATE_DISABLED_USER,
                      PackageManager.COMPONENT_ENABLED_STATE_DISABLED_UNTIL_USED -> true;

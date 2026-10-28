@@ -4,19 +4,19 @@
 
 [![Get it on Google Play](https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png)](https://play.google.com/store/apps/details?id=com.pikcn.defendroid)
 
-| Field | Value |
-|---|---|
-| Application ID | `com.pikcn.defendroid` |
-| Supported Android versions | Android 11 (API 30) through Android 17 (API 37) |
-| Internet access | Not requested. The app does not declare `android.permission.INTERNET`. |
-| Data collected | None |
-| Data shared | None |
-| Advertising and tracking | None. The app has no advertising, analytics, or crash-reporting dependency. |
-| Primary permissions | Query all packages, to list the installed apps under review, and read-only Wi-Fi state. Full detail is in Permissions below. |
+| Field                      | Value                                                                                                                        |
+|----------------------------|------------------------------------------------------------------------------------------------------------------------------|
+| Application ID             | `com.pikcn.defendroid`                                                                                                       |
+| Supported Android versions | Android 11 (API 30) through Android 17 (API 37)                                                                              |
+| Internet access            | Not requested. The app does not declare `android.permission.INTERNET`.                                                       |
+| Data collected             | None                                                                                                                         |
+| Data shared                | None                                                                                                                         |
+| Advertising and tracking   | None. The app has no advertising, analytics, or crash-reporting dependency.                                                  |
+| Primary permissions        | Query all packages, to list the installed apps under review, and read-only Wi-Fi state. Full detail is in Permissions below. |
 
 ## Features
 
-- App advisories for installed apps: apps built for older Android versions, installation source, hidden or unlaunchable apps, cleartext traffic capability, declared accessibility services and legacy device-administrator components, permission to install apps from unknown sources, granted sensitive permissions, and third-party keyboards.
+- App advisories for installed apps: apps built for older Android versions, installation source, hidden or unlaunchable apps, internet access, manifest-level cleartext policy, declared accessibility services and legacy device-administrator components, permission to install apps from unknown sources, granted sensitive permissions, and third-party keyboards.
 - Settings advisories for the device: security patch age, secure screen lock and password visibility, possible root indicators, automatic date, time and time zone, screen timeout, Bluetooth status, additional user profiles, and Wi-Fi scanning while Wi-Fi is off.
 - Selected recommendations from the CIS Google Android Benchmark v1.6.0, applied wherever Android exposes a public, read-only way to inspect the related state.
 - Advisory only: every finding is reported for review, and the app never changes an app or a device setting.
@@ -48,10 +48,10 @@ the build.
 
 ## Permissions
 
-| Permission | Why it's used |
-|---|---|
-| `android.permission.QUERY_ALL_PACKAGES` | Enumerates every installed package so the app advisory can review each one's declared components, permissions, and installation source. |
-| `android.permission.ACCESS_WIFI_STATE` | Performs a single read-only query of whether Wi-Fi scanning stays available while Wi-Fi is off. The app never starts a Wi-Fi scan and never reads network names, scan results, or credentials. |
+| Permission                              | Why it's used                                                                                                                                                                                  |
+|-----------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `android.permission.QUERY_ALL_PACKAGES` | Enumerates every installed package so the app advisory can review each one's declared components, permissions, and installation source.                                                        |
+| `android.permission.ACCESS_WIFI_STATE`  | Performs a single read-only query of whether Wi-Fi scanning stays available while Wi-Fi is off. The app never starts a Wi-Fi scan and never reads network names, scan results, or credentials. |
 
 The app deliberately does not request `INTERNET`, `ACCESS_NETWORK_STATE`,
 `CHANGE_WIFI_STATE`, `ACCESS_FINE_LOCATION`, `ACCESS_COARSE_LOCATION`,
@@ -72,16 +72,16 @@ a built package carries only the two permissions listed above.
 
 ### Requirements
 
-| Component | Version |
-|---|---|
-| JDK | 21, resolved through the Gradle daemon toolchain; Java source and target compatibility is 21 |
-| Android Studio | 2026.1.4 |
-| Android Gradle Plugin | 9.4.0 |
-| Gradle wrapper | 9.7.1 |
-| Compile SDK | 37 |
-| Target SDK | 37 |
-| Minimum SDK | 30 |
-| Build Tools | 37.0.0 |
+| Component             | Version                                                                                      |
+|-----------------------|----------------------------------------------------------------------------------------------|
+| JDK                   | 21, resolved through the Gradle daemon toolchain; Java source and target compatibility is 21 |
+| Android Studio        | 2026.1.4                                                                                     |
+| Android Gradle Plugin | 9.4.0                                                                                        |
+| Gradle wrapper        | 9.7.1                                                                                        |
+| Compile SDK           | 37                                                                                           |
+| Target SDK            | 37                                                                                           |
+| Minimum SDK           | 30                                                                                           |
+| Build Tools           | 37.0.0                                                                                       |
 
 The Gradle daemon JVM is pinned to a JetBrains Runtime 21 toolchain in
 `gradle/gradle-daemon-jvm.properties`, which the Foojay resolver downloads on

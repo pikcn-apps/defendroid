@@ -146,9 +146,9 @@ public class PreferencesFragment extends PreferenceFragmentCompat implements Pre
             case "application_version" ->
                     "https://play.google.com/store/apps/details?id=com.pikcn.defendroid";
             case "privacy_policy" ->
-                    "https://pikcn.com/documents/defendroid-privacy-policy.html";
+                    "https://www.pikcn.com/documents/defendroid-privacy-policy.html";
             case "application_source_code" -> "https://gitlab.com/pikcn-apps/defendroid";
-            case "about_pikcn" -> "https://pikcn.com/about/";
+            case "about_pikcn" -> "https://www.pikcn.com/about/";
             case null, default -> null;
         };
         if (url == null) {

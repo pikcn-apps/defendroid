@@ -25,6 +25,7 @@ import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowInsets;
+import android.view.WindowManager;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -53,6 +54,8 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        // Scan results expose installed-app inventory and the device's security posture.
+        getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
         // Use the documented manual path because this app's minimum SDK is 30. The broader
         // Activity helper retains unused, deprecated system-bar implementations in the release DEX.
         WindowCompat.setDecorFitsSystemWindows(getWindow(), false);

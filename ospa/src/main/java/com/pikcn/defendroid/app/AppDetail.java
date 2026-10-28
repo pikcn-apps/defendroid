@@ -41,6 +41,7 @@ final class AppDetail {
 
     final Set<String> installer = new TreeSet<>(String.CASE_INSENSITIVE_ORDER);
     InstallSource installSource = InstallSource.UNKNOWN;
+    boolean hasInternetAccess;
     boolean usesClearTextTraffic;
     boolean usesAccessibilityService;
     boolean usesDeviceAdmin;
@@ -48,6 +49,7 @@ final class AppDetail {
     boolean isUnlaunchable;
     boolean requestsInstallPackages;
     boolean isThirdPartyKeyboard;
+    boolean inspectionFailed;
     final Set<String> grantedDangerousPermissionLabels =
             new TreeSet<>(String.CASE_INSENSITIVE_ORDER);
 
@@ -84,6 +86,9 @@ final class AppDetail {
 
     private List<String> getMessages() {
         List<String> messages = new ArrayList<>();
+        if (inspectionFailed) {
+            messages.add("The package could not be inspected completely.");
+        }
         if (isOld) {
             final String deviceVersion = DroidHelper.getOsName(Build.VERSION.SDK_INT);
             if (compileSdkVersion > 0 && compileSdkVersion < targetSdkVersion) {
@@ -102,8 +107,12 @@ final class AppDetail {
                     + String.join(", ", installer) + ".");
         }
 
+        if (hasInternetAccess) {
+            messages.add("Can access the internet.");
+        }
+
         if (usesClearTextTraffic) {
-            messages.add("Permitted to send unencrypted network traffic.");
+            messages.add("Its application manifest permits cleartext network traffic.");
         }
 
         if (usesAccessibilityService) {
@@ -154,6 +163,9 @@ final class AppDetail {
     private Set<AppsScanResult.AdvisoryCategory> getAdvisoryCategories() {
         final Set<AppsScanResult.AdvisoryCategory> categories =
                 EnumSet.noneOf(AppsScanResult.AdvisoryCategory.class);
+        if (inspectionFailed) {
+            categories.add(AppsScanResult.AdvisoryCategory.INSPECTION_ERROR);
+        }
         if (usesAccessibilityService) {
             categories.add(AppsScanResult.AdvisoryCategory.ACCESSIBILITY);
         }
@@ -169,7 +181,7 @@ final class AppDetail {
         if (!grantedDangerousPermissionLabels.isEmpty()) {
             categories.add(AppsScanResult.AdvisoryCategory.SENSITIVE_PERMISSIONS);
         }
-        if (usesClearTextTraffic) {
+        if (hasInternetAccess) {
             categories.add(AppsScanResult.AdvisoryCategory.NETWORK);
         }
         if (hasInstallSourceFinding()) {

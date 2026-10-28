@@ -21,4 +21,8 @@
     <exclude domain="sharedpref" />
     <exclude domain="external" />
     <exclude domain="root" />
+    <exclude domain="device_file" />
+    <exclude domain="device_database" />
+    <exclude domain="device_sharedpref" />
+    <exclude domain="device_root" />
 </full-backup-content>

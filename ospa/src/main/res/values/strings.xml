@@ -50,11 +50,12 @@
     <string name="apps_summary_description">App configurations that may affect security or privacy. Defendroid does not modify them.</string>
     <string name="settings_summary_description">Device settings that require attention. Defendroid does not modify them.</string>
     <string name="app_category_accessibility">Accessibility service</string>
+    <string name="app_category_inspection_error">Inspection incomplete</string>
     <string name="app_category_device_admin">Device administrator</string>
     <string name="app_category_installation">Install unknown apps</string>
     <string name="app_category_keyboard">Third-party keyboard</string>
     <string name="app_category_permissions">Sensitive permissions</string>
-    <string name="app_category_network">Cleartext traffic</string>
+    <string name="app_category_network">Network access</string>
     <string name="app_category_source">Installation source</string>
     <string name="app_category_compatibility">Outdated Android target</string>
     <string name="app_category_hidden_app">Hidden app</string>
@@ -74,7 +75,7 @@
     <string name="apps_empty_title">No app advisories</string>
     <string name="apps_empty_description">The scan found no installed app configuration that requires attention.</string>
     <string name="settings_empty_title">No settings advisories</string>
-    <string name="settings_empty_description">The scan found no device setting that requires attention.</string>
+    <string name="settings_empty_description">The selected checks found no device setting that requires attention.</string>
     <string name="no_scan_title">No scan results</string>
     <string name="no_scan_description">Run a device scan to view advisories. Scan data does not leave this device.</string>
     <plurals name="app_advisory_count">

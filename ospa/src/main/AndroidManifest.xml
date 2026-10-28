@@ -38,16 +38,18 @@
     <application
         android:name=".DefendroidApplication"
         android:allowBackup="false"
+        android:allowCrossUidActivitySwitchFromBelow="false"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:enableOnBackInvokedCallback="true"
         android:fullBackupContent="@xml/backup"
         android:icon="@mipmap/ic_launcher"
+        android:intentMatchingFlags="enforceIntentFilter"
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.OpenSecurityPrivacyAdvisory.NoActionBar"
         android:usesCleartextTraffic="false"
-        tools:targetApi="tiramisu">
+        tools:targetApi="37">
         <activity
             android:name=".ui.MainActivity"
             android:exported="true"
@@ -59,11 +61,13 @@
             </intent-filter>
         </activity>
 
+        <!--suppress AndroidDomInspection -->
         <provider
             android:name="androidx.startup.InitializationProvider"
             android:authorities="com.pikcn.defendroid.androidx-startup"
             tools:ignore="MissingClass"
             tools:node="remove" />
+        <!--suppress AndroidDomInspection -->
         <receiver
             android:name="androidx.profileinstaller.ProfileInstallReceiver"
             tools:ignore="MissingClass"

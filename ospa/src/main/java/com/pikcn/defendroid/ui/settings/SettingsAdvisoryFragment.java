@@ -66,8 +66,8 @@ public class SettingsAdvisoryFragment extends Fragment {
         final ScanViewModel scanViewModel = new ViewModelProvider(requireActivity())
                 .get(ScanViewModel.class);
         scanViewModel.getScanState().observe(getViewLifecycleOwner(), state -> {
+            refreshAdvisories();
             if (state != null && state == ScanWorker.STATE_SUCCEEDED) {
-                refreshAdvisories();
                 scanViewModel.consumeTerminalState(ScanWorker.STATE_SUCCEEDED);
             }
         });

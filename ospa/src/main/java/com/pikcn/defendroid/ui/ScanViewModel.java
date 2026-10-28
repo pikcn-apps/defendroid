@@ -48,13 +48,13 @@ public final class ScanViewModel extends ViewModel {
             return;
         }
 
+        final ScanWorker worker = new ScanWorker(context, this::onScanStateChanged);
         scanInProgress = true;
         terminalStatePending = false;
         scanState.setValue(ScanWorker.STATE_ENQUEUED);
 
         // A scan is one finite task, so it does not need a reusable, closeable executor.
-        final Thread scanThread = new Thread(
-                new ScanWorker(context, this::onScanStateChanged), "Defendroid scan");
+        final Thread scanThread = new Thread(worker, "Defendroid scan");
         scanThread.start();
     }
 

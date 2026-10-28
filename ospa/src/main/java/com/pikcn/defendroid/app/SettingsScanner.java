@@ -45,33 +45,6 @@ final class SettingsScanner {
                     "Set a PIN, pattern, or password to protect the device."));
         }
 
-        if (DroidHelper.isPatternVisible(applicationContext)) {
-            // CIS_Google_Android_Benchmark_v1.6.0 - 1.3 //
-            result.add(new SettingsScanResult(
-                    SettingsScanResult.Category.LOCK_AND_CREDENTIALS,
-                    "Unlock pattern is visible",
-                    "Disable the visible pattern option so that the unlock pattern is not "
-                            + "displayed while it is entered."));
-        }
-
-        if (!DroidHelper.isLockScreenTimeoutZero(applicationContext)) {
-            // CIS_Google_Android_Benchmark_v1.6.0 - 1.4 //
-            result.add(new SettingsScanResult(
-                    SettingsScanResult.Category.LOCK_AND_CREDENTIALS,
-                    "Screen does not lock immediately",
-                    "Set the automatic lock delay so that the device locks as soon as the "
-                            + "screen turns off."));
-        }
-
-        if (!DroidHelper.isInstantPowerLockSet(applicationContext)) {
-            // CIS_Google_Android_Benchmark_v1.6.0 - 1.5 //
-            result.add(new SettingsScanResult(
-                    SettingsScanResult.Category.LOCK_AND_CREDENTIALS,
-                    "Power button does not lock instantly",
-                    "Enable the option that locks the device immediately when the power "
-                            + "button is pressed."));
-        }
-
         if (!DroidHelper.isPasswordHidden(applicationContext)) {
             // CIS_Google_Android_Benchmark_v1.6.0 - 1.8 //
             result.add(new SettingsScanResult(

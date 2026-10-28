@@ -172,55 +172,38 @@ final class AppsAdvisoryViewHolder extends RecyclerView.ViewHolder {
 
     @StringRes
     private static int getCategoryLabel(@NonNull AppsScanResult.AdvisoryCategory category) {
-        switch (category) {
-            case ACCESSIBILITY:
-                return R.string.app_category_accessibility;
-            case DEVICE_ADMIN:
-                return R.string.app_category_device_admin;
-            case APP_INSTALLATION:
-                return R.string.app_category_installation;
-            case KEYBOARD:
-                return R.string.app_category_keyboard;
-            case SENSITIVE_PERMISSIONS:
-                return R.string.app_category_permissions;
-            case NETWORK:
-                return R.string.app_category_network;
-            case INSTALL_SOURCE:
-                return R.string.app_category_source;
-            case COMPATIBILITY:
-                return R.string.app_category_compatibility;
-            case HIDDEN_APP:
-                return R.string.app_category_hidden_app;
-            default:
-                throw new IllegalArgumentException("Unknown app advisory category: " + category);
-        }
+        return switch (category) {
+            case INSPECTION_ERROR -> R.string.app_category_inspection_error;
+            case ACCESSIBILITY -> R.string.app_category_accessibility;
+            case DEVICE_ADMIN -> R.string.app_category_device_admin;
+            case APP_INSTALLATION -> R.string.app_category_installation;
+            case KEYBOARD -> R.string.app_category_keyboard;
+            case SENSITIVE_PERMISSIONS -> R.string.app_category_permissions;
+            case NETWORK -> R.string.app_category_network;
+            case INSTALL_SOURCE -> R.string.app_category_source;
+            case COMPATIBILITY -> R.string.app_category_compatibility;
+            case HIDDEN_APP -> R.string.app_category_hidden_app;
+            default ->
+                    throw new IllegalArgumentException("Unknown app advisory category: " + category);
+        };
     }
 
     @NonNull
     private static AdvisoryPalette getCategoryPalette(
             @NonNull AppsScanResult.AdvisoryCategory category) {
-        switch (category) {
-            case ACCESSIBILITY:
-                return AdvisoryPalette.INDIGO;
-            case DEVICE_ADMIN:
-                return AdvisoryPalette.RED;
-            case APP_INSTALLATION:
-                return AdvisoryPalette.ORANGE;
-            case KEYBOARD:
-                return AdvisoryPalette.TEAL;
-            case SENSITIVE_PERMISSIONS:
-                return AdvisoryPalette.ROSE;
-            case NETWORK:
-                return AdvisoryPalette.BLUE;
-            case INSTALL_SOURCE:
-                return AdvisoryPalette.AMBER;
-            case COMPATIBILITY:
-                return AdvisoryPalette.GREEN;
-            case HIDDEN_APP:
-                return AdvisoryPalette.PURPLE;
-            default:
-                throw new IllegalArgumentException("Unknown app advisory category: " + category);
-        }
+        return switch (category) {
+            case INSPECTION_ERROR, DEVICE_ADMIN -> AdvisoryPalette.RED;
+            case ACCESSIBILITY -> AdvisoryPalette.INDIGO;
+            case APP_INSTALLATION -> AdvisoryPalette.ORANGE;
+            case KEYBOARD -> AdvisoryPalette.TEAL;
+            case SENSITIVE_PERMISSIONS -> AdvisoryPalette.ROSE;
+            case NETWORK -> AdvisoryPalette.BLUE;
+            case INSTALL_SOURCE -> AdvisoryPalette.AMBER;
+            case COMPATIBILITY -> AdvisoryPalette.GREEN;
+            case HIDDEN_APP -> AdvisoryPalette.PURPLE;
+            default ->
+                    throw new IllegalArgumentException("Unknown app advisory category: " + category);
+        };
     }
 
     private static void openApplicationDetails(@NonNull Context context,

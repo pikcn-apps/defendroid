@@ -54,6 +54,9 @@ public final class ScanWorker implements Runnable {
         this.context = context.getApplicationContext();
         synchronized (RESULTS_LOCK) {
             this.generation = LATEST_SCAN_GENERATION.incrementAndGet();
+            APPS_SCAN_RESULTS.clear();
+            SETTINGS_SCAN_RESULTS.clear();
+            completedScan = false;
         }
         this.stateConsumer = stateConsumer;
     }

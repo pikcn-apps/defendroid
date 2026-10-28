@@ -24,6 +24,7 @@
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/list"
         android:name="com.pikcn.defendroid.ui.settings.SettingsAdvisoryFragment"
+        android:accessibilityDataSensitive="yes"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:clipToPadding="false"
@@ -38,5 +39,6 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintWidth_max="@dimen/list_content_max_width"
+        tools:targetApi="34"
         tools:listitem="@layout/fragment_settings_advisory" />
 </androidx.constraintlayout.widget.ConstraintLayout>

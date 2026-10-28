@@ -26,6 +26,7 @@ import java.util.Set;
 
 public final class AppsScanResult {
     public enum AdvisoryCategory {
+        INSPECTION_ERROR,
         ACCESSIBILITY,
         DEVICE_ADMIN,
         APP_INSTALLATION,
