@@ -66,7 +66,7 @@ public final class AdvisorySummaryRecyclerViewAdapter
         return 1;
     }
 
-    static final class ViewHolder extends RecyclerView.ViewHolder {
+    public static final class ViewHolder extends RecyclerView.ViewHolder {
         @NonNull
         final FragmentAdvisorySummaryBinding binding;
 

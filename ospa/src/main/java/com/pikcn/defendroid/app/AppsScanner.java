@@ -28,7 +28,9 @@ import android.content.pm.PermissionInfo;
 import android.content.pm.ResolveInfo;
 import android.content.pm.ServiceInfo;
 import android.os.Build;
+import android.text.TextUtils;
 import android.util.Log;
+import android.view.inputmethod.InputMethod;
 import android.view.inputmethod.InputMethodInfo;
 import android.view.inputmethod.InputMethodManager;
 
@@ -87,15 +89,14 @@ final class AppsScanner {
             }
         }
         apps.sort(Comparator
-                .comparing(AppsScanResult::getAppName, String.CASE_INSENSITIVE_ORDER)
-                .thenComparing(AppsScanResult::getPackageName));
+                .comparing(AppsScanResult::appName, String.CASE_INSENSITIVE_ORDER)
+                .thenComparing(AppsScanResult::packageName));
         return apps;
     }
 
     private static AppsScanResult createInspectionFailure(PackageManager pm,
                                                            PackageInfo packInfo) {
-        final String packageName = packInfo.packageName == null
-                ? "Unknown package" : packInfo.packageName;
+        final String packageName = TextUtils.isEmpty(packInfo.packageName) ? "Unknown package" : packInfo.packageName;
         final AppDetail app = new AppDetail();
         app.packageName = packageName;
         app.appName = packageName;
@@ -118,7 +119,8 @@ final class AppsScanner {
         populateAppInfo(pm, app, packInfo, isDisabled);
         // CIS_Google_Android_Benchmark_v1.6.0 - 1.27 //
         app.isThirdPartyKeyboard = !app.isSystemApp
-                && inputMethodPackages.contains(app.packageName);
+                && (inputMethodPackages.contains(app.packageName)
+                || (isDisabled && declaresInputMethod(pm, app.packageName)));
         populateInstallSourceInfo(pm, app);
         final PackageInfo componentInfo = isDisabled
                 ? getPackageInfoWithDisabledComponents(pm, packInfo)
@@ -127,6 +129,33 @@ final class AppsScanner {
         populateAccessibilityInfo(app, componentInfo);
         populatePermissionInfo(pm, app, packInfo);
         return app;
+    }
+
+    private static boolean declaresInputMethod(PackageManager pm, String packageName) {
+        final Intent intent = new Intent(InputMethod.SERVICE_INTERFACE)
+                .setPackage(packageName);
+        final int flags = DISABLED_COMPONENT_FLAGS
+                | PackageManager.GET_META_DATA
+                | PackageManager.MATCH_DIRECT_BOOT_AWARE
+                | PackageManager.MATCH_DIRECT_BOOT_UNAWARE;
+
+        final List<ResolveInfo> services;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            services = pm.queryIntentServices(intent, PackageManager.ResolveInfoFlags.of(flags));
+        } else {
+            services = pm.queryIntentServices(intent, flags);
+        }
+
+        for (ResolveInfo result : services) {
+            final ServiceInfo service = result.serviceInfo;
+            if (service != null
+                    && Manifest.permission.BIND_INPUT_METHOD.equals(service.permission)
+                    && service.metaData != null
+                    && service.metaData.getInt(InputMethod.SERVICE_META_DATA, 0) != 0) {
+                return true;
+            }
+        }
+        return false;
     }
 
     // A disabled package lists its services and receivers only under the match flags.

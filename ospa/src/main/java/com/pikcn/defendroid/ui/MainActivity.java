@@ -70,14 +70,10 @@ public class MainActivity extends AppCompatActivity {
 
         setSupportActionBar(binding.appBarMain.toolbar);
 
-
-        if (binding.appBarMain.fab != null) {
-            binding.appBarMain.fab.setOnClickListener(view -> {
-                NavController navController = Navigation.findNavController(this, R.id.nav_host_fragment_content_main);
-                navController.navigate(R.id.nav_scan);
-            });
-        }
-
+        binding.appBarMain.fab.setOnClickListener(view -> {
+            NavController navController = Navigation.findNavController(this, R.id.nav_host_fragment_content_main);
+            navController.navigate(R.id.nav_scan);
+        });
 
         final androidx.fragment.app.Fragment fragment = getSupportFragmentManager()
                 .findFragmentById(R.id.nav_host_fragment_content_main);
@@ -309,9 +305,7 @@ public class MainActivity extends AppCompatActivity {
                 binding.appBarMain.contentMain.bottomNavView);
 
         final View fab = binding.appBarMain.fab;
-        if (fab != null) {
-            applyFabInsets(fab);
-        }
+        applyFabInsets(fab);
     }
 
     private static void applyHorizontalInsets(@NonNull View view) {

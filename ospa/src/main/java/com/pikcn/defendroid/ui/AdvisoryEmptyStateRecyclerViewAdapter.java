@@ -58,7 +58,7 @@ public final class AdvisoryEmptyStateRecyclerViewAdapter
         return visible ? 1 : 0;
     }
 
-    static final class ViewHolder extends RecyclerView.ViewHolder {
+    public static final class ViewHolder extends RecyclerView.ViewHolder {
         @NonNull
         final FragmentAdvisoryEmptyBinding binding;
 

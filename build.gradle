@@ -2,9 +2,9 @@ import com.github.jk1.license.render.SimpleHtmlReportRenderer
 
 // Top-level build file where you can add configuration options common to all sub-projects/modules.
 plugins {
-    id 'com.android.application' version '9.4.1' apply false
+    id 'com.android.application' version '9.5.3' apply false
     id 'org.owasp.dependencycheck' version '13.0.0' apply true
-    id 'com.github.jk1.dependency-license-report' version '3.1.4' apply true
+    id 'com.github.jk1.dependency-license-report' version '3.1.6' apply true
 }
 
 def nvdApiKey = providers.environmentVariable('NVD_API_KEY')
@@ -13,11 +13,10 @@ dependencyCheck {
     autoUpdate = true
     skipTestGroups = false
     format = 'ALL'
-    nvd {
-        // A CI variable that exists but is blank must not be passed on as an empty key.
-        if (nvdApiKey.isPresent() && !nvdApiKey.get().isBlank()) {
-            apiKey = nvdApiKey.get()
-        }
+
+    // A CI variable that exists but is blank must not be passed on as an empty key.
+    if (nvdApiKey.isPresent() && !nvdApiKey.get().isBlank()) {
+        nvd.apiKey = nvdApiKey.get()
     }
 }
 

@@ -24,7 +24,9 @@ import java.util.Collections;
 import java.util.EnumSet;
 import java.util.Set;
 
-public final class AppsScanResult {
+public record AppsScanResult(Drawable icon, String appName, String packageName, String description,
+                             Set<AdvisoryCategory> categories, boolean disabled,
+                             boolean suspended) {
     public enum AdvisoryCategory {
         INSPECTION_ERROR,
         ACCESSIBILITY,
@@ -38,66 +40,43 @@ public final class AppsScanResult {
         HIDDEN_APP
     }
 
-    private final Drawable icon;
-    private final String appName;
-    private final String packageName;
-    private final String description;
-    private final Set<AdvisoryCategory> categories;
-    private final boolean disabled;
-    private final boolean suspended;
-
-
     AppsScanResult(@NonNull String appName, @NonNull String packageName,
                    @NonNull String description, @NonNull Drawable icon,
                    @NonNull Set<AdvisoryCategory> categories,
                    boolean disabled, boolean suspended) {
+        this(icon, appName, packageName, description, Collections.unmodifiableSet(EnumSet.copyOf(categories)), disabled, suspended);
         if (categories.isEmpty()) {
             throw new IllegalArgumentException("An advisory result must contain a finding");
         }
-        this.appName = appName;
-        this.packageName = packageName;
-        this.description = description;
-        this.icon = icon;
-        this.categories = Collections.unmodifiableSet(EnumSet.copyOf(categories));
-        this.disabled = disabled;
-        this.suspended = suspended;
     }
 
+    @Override
     @NonNull
-    public Drawable getIcon() {
+    public Drawable icon() {
         return icon;
     }
 
+    @Override
     @NonNull
-    public String getAppName() {
+    public String appName() {
         return appName;
     }
 
+    @Override
     @NonNull
-    public String getPackageName() {
+    public String packageName() {
         return packageName;
     }
 
+    @Override
     @NonNull
-    public String getDisplayName() {
-        return appName + " (" + packageName + ")";
-    }
-
-    @NonNull
-    public String getDescription() {
+    public String description() {
         return description;
     }
 
+    @Override
     @NonNull
-    public Set<AdvisoryCategory> getCategories() {
+    public Set<AdvisoryCategory> categories() {
         return categories;
-    }
-
-    public boolean isDisabled() {
-        return disabled;
-    }
-
-    public boolean isSuspended() {
-        return suspended;
     }
 }

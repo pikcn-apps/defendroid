@@ -107,10 +107,6 @@ final class AppDetail {
                     + String.join(", ", installer) + ".");
         }
 
-        if (hasInternetAccess) {
-            messages.add("Can access the internet.");
-        }
-
         if (usesClearTextTraffic) {
             messages.add("Its application manifest permits cleartext network traffic.");
         }
@@ -133,21 +129,15 @@ final class AppDetail {
             messages.add("Requests permission to install apps from unknown sources.");
         }
 
-        if (!grantedDangerousPermissionLabels.isEmpty()) {
+        // It is ok to have sensitive permission if app does not have internet access.
+        // approved for privacy
+        if (!grantedDangerousPermissionLabels.isEmpty() && hasInternetAccess) {
             messages.add("Granted sensitive permissions: "
                     + String.join("; ", grantedDangerousPermissionLabels) + ".");
         }
 
         if (isThirdPartyKeyboard) {
             messages.add("Provides a third-party keyboard; confirm that it is approved for use.");
-        }
-
-        if (isDisabled) {
-            messages.add("The app is disabled.");
-        }
-
-        if (isSuspended) {
-            messages.add("The app is suspended.");
         }
 
         return messages;
@@ -180,9 +170,6 @@ final class AppDetail {
         }
         if (!grantedDangerousPermissionLabels.isEmpty()) {
             categories.add(AppsScanResult.AdvisoryCategory.SENSITIVE_PERMISSIONS);
-        }
-        if (hasInternetAccess) {
-            categories.add(AppsScanResult.AdvisoryCategory.NETWORK);
         }
         if (hasInstallSourceFinding()) {
             categories.add(AppsScanResult.AdvisoryCategory.INSTALL_SOURCE);

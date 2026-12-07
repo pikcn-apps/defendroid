@@ -68,29 +68,29 @@ final class AppsAdvisoryViewHolder extends RecyclerView.ViewHolder {
     }
 
     void bind(@NonNull AppsScanResult item) {
-        appName.setText(item.getAppName());
-        packageName.setText(item.getPackageName());
-        icon.setImageDrawable(item.getIcon());
+        appName.setText(item.appName());
+        packageName.setText(item.packageName());
+        icon.setImageDrawable(item.icon());
         bindTags(item);
-        description.setText(item.getDescription());
-        bindOpenSettingsAction(item.getPackageName());
+        description.setText(item.description());
+        bindOpenSettingsAction(item.packageName());
     }
 
     private void bindTags(@NonNull AppsScanResult item) {
         final Context context = itemView.getContext();
         int tagIndex = 0;
-        for (AppsScanResult.AdvisoryCategory category : item.getCategories()) {
+        for (AppsScanResult.AdvisoryCategory category : item.categories()) {
             final AdvisoryPalette palette = getCategoryPalette(category);
             bindTag(context, tagIndex, getCategoryLabel(category),
                     palette.getContainerColorRes(), palette.getOnContainerColorRes());
             tagIndex++;
         }
-        if (item.isDisabled()) {
+        if (item.disabled()) {
             bindTag(context, tagIndex, R.string.app_state_disabled,
                     R.color.surface_container_highest, R.color.on_surface_variant);
             tagIndex++;
         }
-        if (item.isSuspended()) {
+        if (item.suspended()) {
             bindTag(context, tagIndex, R.string.app_state_suspended,
                     R.color.surface_container_highest, R.color.on_surface_variant);
             tagIndex++;
@@ -183,8 +183,6 @@ final class AppsAdvisoryViewHolder extends RecyclerView.ViewHolder {
             case INSTALL_SOURCE -> R.string.app_category_source;
             case COMPATIBILITY -> R.string.app_category_compatibility;
             case HIDDEN_APP -> R.string.app_category_hidden_app;
-            default ->
-                    throw new IllegalArgumentException("Unknown app advisory category: " + category);
         };
     }
 
@@ -201,8 +199,6 @@ final class AppsAdvisoryViewHolder extends RecyclerView.ViewHolder {
             case INSTALL_SOURCE -> AdvisoryPalette.AMBER;
             case COMPATIBILITY -> AdvisoryPalette.GREEN;
             case HIDDEN_APP -> AdvisoryPalette.PURPLE;
-            default ->
-                    throw new IllegalArgumentException("Unknown app advisory category: " + category);
         };
     }
 

@@ -16,6 +16,8 @@
 
 package com.pikcn.defendroid.app;
 
+import android.text.TextUtils;
+
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
@@ -45,7 +47,7 @@ final class PackageMetadataSanitizer {
             offset += Character.charCount(codePoint);
 
             if (Character.isWhitespace(codePoint)) {
-                pendingSpace = sanitized.length() > 0;
+                pendingSpace = !TextUtils.isEmpty(sanitized);
                 continue;
             }
             if (Character.isISOControl(codePoint) || isDirectionalControl(codePoint)) {
@@ -63,7 +65,7 @@ final class PackageMetadataSanitizer {
             displayedCodePoints++;
         }
 
-        if (sanitized.length() == 0) {
+        if (TextUtils.isEmpty(sanitized)) {
             return fallback;
         }
         if (truncated) {

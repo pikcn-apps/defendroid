@@ -60,9 +60,7 @@ public class MainDestinationChangedListener implements NavController.OnDestinati
             mainBinding.appBarMain.contentMain.getRoot().requestApplyInsets();
         }
 
-        if (floatingActionButton != null) {
-            floatingActionButton.setVisibility(isAdvisory ? View.VISIBLE : View.GONE);
-        }
+        floatingActionButton.setVisibility(isAdvisory ? View.VISIBLE : View.GONE);
 
         toolbar.setVisibility(currentId == R.id.nav_eula ? View.GONE : View.VISIBLE);
         if (isRestrictedDestination) {
