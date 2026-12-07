@@ -19,7 +19,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".ui.OpenLicensesFragment">
+    tools:context=".ui.DocumentFragment">
 
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/licenses_intro_card"
@@ -63,13 +63,14 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/licenses_intro_card"
+        app:layout_goneMarginTop="@dimen/screen_vertical_padding"
         app:layout_constraintWidth_max="@dimen/list_content_max_width"
         app:shapeAppearanceOverlay="@style/ShapeAppearance.Defendroid.Medium"
         app:strokeColor="?attr/colorOutlineVariant"
         app:strokeWidth="1dp">
 
         <WebView
-            android:id="@+id/licenceView"
+            android:id="@+id/documentView"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:background="@android:color/transparent"

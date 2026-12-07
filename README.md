@@ -25,7 +25,7 @@
 - Disabled and suspended apps are reviewed and marked as such in the app advisory, with an option to exclude disabled apps from the scan.
 - Light, dark, and follow-system themes.
 - Layouts for phones, tablets, and large-screen windows.
-- Bundled open-source license notices, viewable offline from the app.
+- The privacy policy and open-source license notices are bundled and open offline in the app.
 
 ## Privacy at a glance
 
@@ -41,10 +41,9 @@ acceptance are the only stored preferences, held in the app's private storage.
 Cloud backup, device-to-device transfer, and cleartext traffic are disabled in
 the manifest.
 
-The hosted privacy policy is at
-<https://www.pikcn.com/documents/defendroid-privacy-policy.html>. It opens from
-Preferences inside the app, along with the license text for every component in
-the build.
+The privacy policy is bundled in the app and opens offline from Preferences,
+along with the license text for every component in the build. The same policy is
+published at <https://www.pikcn.com/documents/defendroid-privacy-policy.html>.
 
 ## Permissions
 
@@ -75,10 +74,10 @@ a built package carries only the two permissions listed above.
 | Component             | Version                                                                                      |
 |-----------------------|----------------------------------------------------------------------------------------------|
 | JDK                   | 21, resolved through the Gradle daemon toolchain; Java source and target compatibility is 21 |
-| Android Studio        | 2026.1.4                                                                                     |
-| Android Gradle Plugin | 9.4.0                                                                                        |
-| Gradle wrapper        | 9.7.1                                                                                        |
-| Compile SDK           | 37                                                                                           |
+| Android Studio        | Any version compatible with Android Gradle Plugin 9.5.3                                      |
+| Android Gradle Plugin | 9.5.3                                                                                        |
+| Gradle wrapper        | 9.9.3                                                                                        |
+| Compile SDK           | 37.2                                                                                         |
 | Target SDK            | 37                                                                                           |
 | Minimum SDK           | 30                                                                                           |
 | Build Tools           | 37.0.0                                                                                       |
@@ -86,12 +85,8 @@ a built package carries only the two permissions listed above.
 The Gradle daemon JVM is pinned to a JetBrains Runtime 21 toolchain in
 `gradle/gradle-daemon-jvm.properties`, which the Foojay resolver downloads on
 first use if no matching JDK is installed. The wrapper script itself still
-needs a Java launcher to start; on Windows, point `JAVA_HOME` at Android
-Studio's bundled runtime when it is not already configured.
-
-```powershell
-$env:JAVA_HOME = 'C:\Program Files\Android\Android Studio\jbr'
-```
+needs a Java launcher to start; point `JAVA_HOME` at Android Studio's bundled
+runtime when it is not already configured.
 
 ### Build
 
@@ -100,9 +95,9 @@ Run to install the debug build on a connected device.
 
 From a terminal:
 
-```powershell
-.\gradlew.bat :ospa:assembleDebug
-.\gradlew.bat :ospa:installDebug
+```bash
+./gradlew :ospa:assembleDebug
+./gradlew :ospa:installDebug
 ```
 
 ### Lint
@@ -111,8 +106,8 @@ Lint runs with `checkAllWarnings`, `checkTestSources`, and `warningsAsErrors`
 enabled, and `javac` runs with `-Xlint:all` and `-Werror`, so any new warning
 fails the build.
 
-```powershell
-.\gradlew.bat :ospa:lintDebug :ospa:lintRelease
+```bash
+./gradlew :ospa:lintDebug :ospa:lintRelease
 ```
 
 ### Test
@@ -136,17 +131,18 @@ Dependency-Check plugin. Setting the `NVD_API_KEY` environment variable to a
 National Vulnerability Database API key speeds up the feed update but is not
 required. The report is written to `build/reports/dependency-check-report.html`.
 
-```powershell
-.\gradlew.bat dependencyCheckUpdate dependencyCheckAggregate
+```bash
+./gradlew dependencyCheckUpdate dependencyCheckAggregate
 ```
 
-The license report for every component in the build is generated at
-`build/reports/dependency-license/index.html`. The copy shipped inside the app
-and shown on the Open-source licenses screen is
-`ospa/src/main/assets/dependency-license.html`.
+The license report for every component in the release build is generated in
+`ospa/build/reports/dependency-licenses/` and copied, with each library's own
+license and NOTICE texts embedded, to `ospa/src/main/assets/open-source-licenses.html`,
+the page shown on the Open-source licenses screen. Regenerate it whenever a
+dependency changes.
 
-```powershell
-.\gradlew.bat generateLicenseReport
+```bash
+./gradlew :ospa:generateLicenseReport
 ```
 
 ### Continuous integration
@@ -163,15 +159,16 @@ APK, the release bundle, and the R8 mapping file. Both jobs read the
 
 No signing key or signing configuration is committed to this repository.
 
-```powershell
-.\gradlew.bat :ospa:assembleRelease
-.\gradlew.bat :ospa:bundleRelease
+```bash
+./gradlew :ospa:assembleRelease
+./gradlew :ospa:bundleRelease
 ```
 
 Release builds are minified and resource-shrunk by R8 using Android's
-optimized default rules; `ospa/proguard-rules.pro` adds none of its own. The
-mapping file is written to `ospa/build/outputs/mapping/release/mapping.txt`
-and is the only means of retracing a stack trace from a shipped binary.
+optimized default rules. `ospa/proguard-rules.pro` adds only `-dontobfuscate`,
+so class and method names stay readable in a stack trace from a shipped binary;
+the mapping file at `ospa/build/outputs/mapping/release/mapping.txt` maps
+optimized line numbers back to the source.
 
 ## Project layout
 
@@ -183,7 +180,7 @@ ospa/src/main/java/com/pikcn/defendroid/        application class and theme pref
 ospa/src/main/java/com/pikcn/defendroid/app/    app and settings scanners, scan worker, result models
 ospa/src/main/java/com/pikcn/defendroid/ui/     activity, fragments, adapters and view model
 ospa/src/main/res/                              resources, with layouts for phone, 600dp and 1240dp widths
-ospa/src/main/assets/                           bundled open-source license notices
+ospa/src/main/assets/                           bundled privacy policy and open-source license notices
 ospa/src/debug/                                 debug-only application subclass that installs StrictMode
 ```
 
@@ -203,7 +200,9 @@ problem.
 
 Released under the Apache License, Version 2.0. The full text is in the
 `LICENSE` file in this repository. Releases up to version 1.0.0 were
-distributed under the GNU Affero General Public License, Version 3.0.
+distributed under the GNU Affero General Public License, Version 3.0. The
+copyright line and the attributions for bundled third-party components are in
+the `NOTICE` file.
 
 CIS Benchmarks is a trademark of the Center for Internet Security, Inc.
 Defendroid is not affiliated with or endorsed by the Center for Internet

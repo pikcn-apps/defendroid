@@ -17,6 +17,7 @@ out/
 # Gradle files
 .gradle/
 .gradle
+.kotlin/
 build/
 release/
 debug/
@@ -45,6 +46,7 @@ captures/
 # IntelliJ / Android Studio project files are regenerated on import
 *.iml
 .idea/
+.run/
 .DS_Store
 
 # Keystore files

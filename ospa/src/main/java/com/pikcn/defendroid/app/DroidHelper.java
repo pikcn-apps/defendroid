@@ -20,8 +20,10 @@ import android.app.KeyguardManager;
 import android.content.Context;
 import android.content.pm.PackageManager;
 import android.net.wifi.WifiManager;
+import android.os.Build;
 import android.os.UserManager;
 import android.provider.Settings;
+import android.text.ShowSecretsSetting;
 import android.util.Log;
 
 import com.pikcn.defendroid.BuildConfig;
@@ -80,6 +82,20 @@ final class DroidHelper {
      * CIS Google Android Benchmark v1.6.0, 1.8: hide passwords while typing.
      */
     static boolean isPasswordHidden(final Context context) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.BAKLAVA
+                && Build.VERSION.SDK_INT_FULL >= Build.VERSION_CODES_FULL.CINNAMON_BUN_2) {
+            return !ShowSecretsSetting.shouldShowTouchInput(context)
+                    && !ShowSecretsSetting.shouldShowPhysicalInput(context);
+        }
+        return isLegacyPasswordHidden(context);
+    }
+
+    /**
+     * Android API 37.2 split this setting into touch and physical input; earlier releases only
+     * have the single, now deprecated, setting.
+     */
+    @SuppressWarnings("deprecation")
+    private static boolean isLegacyPasswordHidden(final Context context) {
         final int show = Settings.System.getInt(
                 context.getContentResolver(), Settings.System.TEXT_SHOW_PASSWORD, 0);
         return show == 0;

@@ -1,0 +1,1044 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Dependency License Report for Defendroid by Pikcn — Open Source Licenses</title>
+    <meta charset="utf-8">
+    <style>
+    @media print {
+        .inventory {
+            display: none;
+        }
+
+        .content {
+            position: static !important;
+        }
+    }
+
+    html, body, section {
+      height: 100%;
+    }
+
+    body {
+      font-family: sans-serif;
+      line-height: 125%;
+      margin: 0;
+      background: #eee;
+    }
+
+    .header {
+        /* #22aa44 */
+        background: #ff5588;
+        color: white;
+        padding: 2em 1em 1em 1em;
+    }
+
+    .header h1 {
+        font-size: 16pt;
+        margin: 0.5em 0;
+    }
+
+    .header h2 {
+        font-size: 10pt;
+        margin: 0;
+    }
+
+    .container {
+    }
+
+    .inventory {
+        background: #292e34;
+        color: #ddd;
+        padding: 0;
+        position: fixed;
+        left: 0;
+        top: 0;
+        height: 100%;
+        width: 20em;
+        overflow: auto;
+    }
+
+    .inventory ul {
+        margin: 0;
+        padding: 0;
+    }
+
+    .inventory li {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .inventory li a {
+        width: 100%;
+        box-sizing: border-box;
+        color: #ddd;
+        text-decoration: none;
+        display: flex;
+        flex-direction: row;
+        padding: 15px 12px;
+    }
+
+    .inventory li a:hover {
+        background: #383f45;
+        color: white;
+    }
+
+    .license .name {
+        flex-grow: 1;
+
+    }
+
+    .license .badge {
+        background: #ff5588;
+        padding: 10px 15px;
+        border-radius: 20px;
+        color: white;
+    }
+
+    .content {
+        padding: 1rem;
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 20em;
+    }
+
+    .dependency {
+        background: white;
+        padding: 1em;
+        margin-bottom: 1em;
+    }
+
+    .dependency label {
+        font-weight: bold;
+    }
+
+    .dependency-value {
+    }
+    </style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+/*
+ * Copyright © 2026 Pikcn Technologies (OPC) Private Limited
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ * Added to the generated dependency license report by the syncOpenSourceLicensesAsset task.
+ * The renderer emits a desktop two-pane layout: a position:fixed 20em sidebar with the content
+ * offset by left:20em. On a phone that sidebar covers most of the viewport and the content is
+ * squeezed into a strip at the edge. These rules collapse it to a single readable column and add
+ * a dark palette, since the viewer follows the system theme.
+ */
+:root {
+    color-scheme: light dark;
+    --lic-surface: #ffffff;
+    --lic-surface-soft: #eef3ef;
+    --lic-text: #181d1a;
+    --lic-line: #bfc9c3;
+    --lic-header: #d9f6e8;
+    --lic-badge-bg: #d9f6e8;
+    --lic-badge-text: #006c4c;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --lic-surface: #08100d;
+        --lic-surface-soft: #19211d;
+        --lic-text: #dfe4e0;
+        --lic-line: #3f4944;
+        --lic-header: #153d31;
+        --lic-badge-bg: #153d31;
+        --lic-badge-text: #6ddbaa;
+    }
+}
+
+html, body, section {
+    height: auto;
+}
+
+body {
+    background: var(--lic-surface);
+    color: var(--lic-text);
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-text-size-adjust: 100%;
+}
+
+/* The sidebar is a desktop navigation aid; inline it above the content instead of fixing it. */
+.inventory {
+    position: static;
+    width: auto;
+    height: auto;
+    background: var(--lic-surface-soft);
+    color: var(--lic-text);
+    border-bottom: 1px solid var(--lic-line);
+}
+
+.inventory li a {
+    color: var(--lic-text);
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--lic-line);
+}
+
+.content {
+    position: static;
+    left: auto;
+    margin: 0;
+    padding: 0 16px 32px 16px;
+}
+
+.header {
+    background: var(--lic-header);
+    padding: 24px 16px 16px 16px;
+}
+
+/* Long coordinates and license URLs must wrap rather than force a horizontal scroll. */
+.content a[href],
+.content p,
+.content li,
+.content td,
+.content th {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+/* The bundled license files are named by their long paths inside each jar. */
+.content summary,
+.content code {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+/* The renderer puts the report's two section titles straight into the sidebar, which has no
+   padding of its own. */
+.inventory h3 {
+    margin: 16px;
+}
+
+.content pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    background: var(--lic-surface-soft);
+    padding: 12px;
+    border-radius: 8px;
+}
+
+.content table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+
+.content th,
+.content td {
+    text-align: start;
+    padding: 8px;
+    border-bottom: 1px solid var(--lic-line);
+}
+
+.dependency {
+    background: var(--lic-surface);
+    border: 1px solid var(--lic-line);
+    border-radius: 12px;
+    padding: 12px;
+    margin: 12px 0;
+}
+
+/* The generator hardcodes a magenta accent (#ff5588) for the header and the count badges, and a
+   dark slate for the sidebar. Re-tone both to the app's own palette. */
+.header {
+    background: var(--lic-header);
+    color: var(--lic-text);
+}
+
+.header h1,
+.header h2 {
+    color: var(--lic-text);
+}
+
+.license .badge {
+    background: var(--lic-badge-bg);
+    color: var(--lic-badge-text);
+    border-radius: 999px;
+    padding: 2px 10px;
+    font-weight: 600;
+    min-width: 0;
+}
+
+/* Counts sit at the end of a flex row; keep the license name readable beside them. */
+.inventory li a.license {
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.inventory li a .name {
+    flex: 1 1 auto;
+}
+</style>
+</head>
+<body>
+<div class="container">
+<div class='inventory'>
+<div class='header'>
+<h1>Defendroid by Pikcn</h1>
+<h2>Dependency License Report</h2>
+</div>
+<h3>Defendroid by Pikcn — Open Source Licenses</h3>
+<ul>
+<li><a class='license' href='#Defendroid_by_Pikcn_—_Open_Source_Licenses_Apache_License,_Version_2.0'><span class='name'>Apache License, Version 2.0</span> <span class='badge'>90</span></a></li>
+</ul>
+</div>
+<div class='content'>
+<h1>Defendroid by Pikcn — Open Source Licenses</h1>
+<a id='Defendroid_by_Pikcn_—_Open_Source_Licenses_Apache_License,_Version_2.0'></a>
+<h2>Apache License, Version 2.0</h2>
+<div class='dependency'>
+<p><strong> 1.</strong> <strong>Group:</strong> androidx.activity <strong>Name:</strong> activity <strong>Version:</strong> 1.13.0 </p><label>POM Project URL</label>
+<div class='dependency-value'><a href='https://developer.android.com/jetpack/androidx/releases/activity#1.13.0'>https://developer.android.com/jetpack/androidx/releases/activity#1.13.0</a></div>
+<label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+</div>
+<div class='dependency'>
+<p><strong> 2.</strong> <strong>Group:</strong> androidx.activity <strong>Name:</strong> activity-ktx <strong>Version:</strong> 1.13.0 </p><label>POM Project URL</label>
+<div class='dependency-value'><a href='https://developer.android.com/jetpack/androidx/releases/activity#1.13.0'>https://developer.android.com/jetpack/androidx/releases/activity#1.13.0</a></div>
+<label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+</div>
+<div class='dependency'>
+<p><strong> 3.</strong> <strong>Group:</strong> androidx.annotation <strong>Name:</strong> annotation <strong>Version:</strong> 1.11.0 </p><label>POM Project URL</label>
+<div class='dependency-value'><a href='https://developer.android.com/jetpack/androidx/releases/annotation#1.11.0'>https://developer.android.com/jetpack/androidx/releases/annotation#1.11.0</a></div>
+<label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+</div>
+<div class='dependency'>
+<p><strong> 4.</strong> <strong>Group:</strong> androidx.annotation <strong>Name:</strong> annotation-experimental <strong>Version:</strong> 1.4.1 </p><label>POM Project URL</label>
+<div class='dependency-value'><a href='https://developer.android.com/jetpack/androidx/releases/annotation#1.4.1'>https://developer.android.com/jetpack/androidx/releases/annotation#1.4.1</a></div>
+<label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+</div>
+<div class='dependency'>
+<p><strong> 5.</strong> <strong>Group:</strong> androidx.annotation <strong>Name:</strong> annotation-jvm <strong>Version:</strong> 1.11.0 </p><label>POM Project URL</label>
+<div class='dependency-value'><a href='https://developer.android.com/jetpack/androidx/releases/annotation#1.11.0'>https://developer.android.com/jetpack/androidx/releases/annotation#1.11.0</a></div>
+<label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+<label>Embedded license files</label>
+<div class='dependency-value'><a href='#embedded-license-1'><code>annotation-jvm-1.11.0.jar/META-INF/androidx/annotation/annotation/LICENSE.txt</code></a></div>
+</div>
+<div class='dependency'>
+<p><strong> 6.</strong> <strong>Group:</strong> androidx.appcompat <strong>Name:</strong> appcompat <strong>Version:</strong> 1.8.0 </p><label>POM Project URL</label>
+<div class='dependency-value'><a href='https://developer.android.com/jetpack/androidx/releases/appcompat#1.8.0'>https://developer.android.com/jetpack/androidx/releases/appcompat#1.8.0</a></div>
+<label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+</div>
+<div class='dependency'>
+<p><strong> 7.</strong> <strong>Group:</strong> androidx.appcompat <strong>Name:</strong> appcompat-resources <strong>Version:</strong> 1.8.0 </p><label>POM Project URL</label>
+<div class='dependency-value'><a href='https://developer.android.com/jetpack/androidx/releases/appcompat#1.8.0'>https://developer.android.com/jetpack/androidx/releases/appcompat#1.8.0</a></div>
+<label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+</div>
+<div class='dependency'>
+<p><strong> 8.</strong> <strong>Group:</strong> androidx.arch.core <strong>Name:</strong> core-common <strong>Version:</strong> 2.2.0 </p><label>POM Project URL</label>
+<div class='dependency-value'><a href='https://developer.android.com/jetpack/androidx/releases/arch-core#2.2.0'>https://developer.android.com/jetpack/androidx/releases/arch-core#2.2.0</a></div>
+<label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+</div>
+<div class='dependency'>
+<p><strong> 9.</strong> <strong>Group:</strong> androidx.arch.core <strong>Name:</strong> core-runtime <strong>Version:</strong> 2.2.0 </p><label>POM Project URL</label>
+<div class='dependency-value'><a href='https://developer.android.com/jetpack/androidx/releases/arch-core#2.2.0'>https://developer.android.com/jetpack/androidx/releases/arch-core#2.2.0</a></div>
+<label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+</div>
+<div class='dependency'>
+<p><strong> 10.</strong> <strong>Group:</strong> androidx.cardview <strong>Name:</strong> cardview <strong>Version:</strong> 1.0.0 </p><label>POM Project URL</label>
+<div class='dependency-value'><a href='https://developer.android.com/tools/extras/support-library.html'>https://developer.android.com/tools/extras/support-library.html</a></div>
+<label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+</div>
+<div class='dependency'>
+<p><strong> 11.</strong> <strong>Group:</strong> androidx.collection <strong>Name:</strong> collection <strong>Version:</strong> 1.6.0 </p><label>POM Project URL</label>
+<div class='dependency-value'><a href='https://developer.android.com/jetpack/androidx/releases/collection#1.6.0'>https://developer.android.com/jetpack/androidx/releases/collection#1.6.0</a></div>
+<label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+</div>
+<div class='dependency'>
+<p><strong> 12.</strong> <strong>Group:</strong> androidx.collection <strong>Name:</strong> collection-jvm <strong>Version:</strong> 1.6.0 </p><label>POM Project URL</label>
+<div class='dependency-value'><a href='https://developer.android.com/jetpack/androidx/releases/collection#1.6.0'>https://developer.android.com/jetpack/androidx/releases/collection#1.6.0</a></div>
+<label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+<label>Embedded license files</label>
+<div class='dependency-value'><a href='#embedded-license-1'><code>collection-jvm-1.6.0.jar/META-INF/androidx/collection/collection/LICENSE.txt</code></a></div>
+</div>
+<div class='dependency'>
+<p><strong> 13.</strong> <strong>Group:</strong> androidx.compose.runtime <strong>Name:</strong> runtime-annotation <strong>Version:</strong> 1.9.0 </p><label>POM Project URL</label>
+<div class='dependency-value'><a href='https://developer.android.com/jetpack/androidx/releases/compose-runtime#1.9.0'>https://developer.android.com/jetpack/androidx/releases/compose-runtime#1.9.0</a></div>
+<label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+</div>
+<div class='dependency'>
+<p><strong> 14.</strong> <strong>Group:</strong> androidx.compose.runtime <strong>Name:</strong> runtime-annotation-android <strong>Version:</strong> 1.9.0 </p><label>POM Project URL</label>
+<div class='dependency-value'><a href='https://developer.android.com/jetpack/androidx/releases/compose-runtime#1.9.0'>https://developer.android.com/jetpack/androidx/releases/compose-runtime#1.9.0</a></div>
+<label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+</div>
+<div class='dependency'>
+<p><strong> 15.</strong> <strong>Group:</strong> androidx.concurrent <strong>Name:</strong> concurrent-futures <strong>Version:</strong> 1.1.0 </p><label>POM Project URL</label>
+<div class='dependency-value'><a href='https://developer.android.com/topic/libraries/architecture/index.html'>https://developer.android.com/topic/libraries/architecture/index.html</a></div>
+<label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+</div>
+<div class='dependency'>
+<p><strong> 16.</strong> <strong>Group:</strong> androidx.constraintlayout <strong>Name:</strong> constraintlayout <strong>Version:</strong> 2.2.2 </p><label>POM Project URL</label>
+<div class='dependency-value'><a href='https://developer.android.com/jetpack/androidx/releases/constraintlayout#2.2.2'>https://developer.android.com/jetpack/androidx/releases/constraintlayout#2.2.2</a></div>
+<label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+</div>
+<div class='dependency'>
+<p><strong> 17.</strong> <strong>Group:</strong> androidx.constraintlayout <strong>Name:</strong> constraintlayout-core <strong>Version:</strong> 1.1.2 </p><label>POM Project URL</label>
+<div class='dependency-value'><a href='https://developer.android.com/jetpack/androidx/releases/constraintlayout#1.1.2'>https://developer.android.com/jetpack/androidx/releases/constraintlayout#1.1.2</a></div>
+<label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+<label>Embedded license files</label>
+<div class='dependency-value'><a href='#embedded-license-1'><code>constraintlayout-core-1.1.2.jar/META-INF/androidx/constraintlayout/constraintlayout-core/LICENSE.txt</code></a></div>
+</div>
+<div class='dependency'>
+<p><strong> 18.</strong> <strong>Group:</strong> androidx.coordinatorlayout <strong>Name:</strong> coordinatorlayout <strong>Version:</strong> 1.3.0 </p><label>POM Project URL</label>
+<div class='dependency-value'><a href='https://developer.android.com/jetpack/androidx/releases/coordinatorlayout#1.3.0'>https://developer.android.com/jetpack/androidx/releases/coordinatorlayout#1.3.0</a></div>
+<label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+</div>
+<div class='dependency'>
+<p><strong> 19.</strong> <strong>Group:</strong> androidx.core <strong>Name:</strong> core <strong>Version:</strong> 1.19.1 </p><label>POM Project URL</label>
+<div class='dependency-value'><a href='https://developer.android.com/jetpack/androidx/releases/core#1.19.1'>https://developer.android.com/jetpack/androidx/releases/core#1.19.1</a></div>
+<label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+</div>
+<div class='dependency'>
+<p><strong> 20.</strong> <strong>Group:</strong> androidx.core <strong>Name:</strong> core-ktx <strong>Version:</strong> 1.19.1 </p><label>POM Project URL</label>
+<div class='dependency-value'><a href='https://developer.android.com/jetpack/androidx/releases/core#1.19.1'>https://developer.android.com/jetpack/androidx/releases/core#1.19.1</a></div>
+<label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+</div>
+<div class='dependency'>
+<p><strong> 21.</strong> <strong>Group:</strong> androidx.core <strong>Name:</strong> core-viewtree <strong>Version:</strong> 1.0.0 </p><label>POM Project URL</label>
+<div class='dependency-value'><a href='https://developer.android.com/jetpack/androidx/releases/core#1.0.0'>https://developer.android.com/jetpack/androidx/releases/core#1.0.0</a></div>
+<label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+</div>
+<div class='dependency'>
+<p><strong> 22.</strong> <strong>Group:</strong> androidx.cursoradapter <strong>Name:</strong> cursoradapter <strong>Version:</strong> 1.0.0 </p><label>POM Project URL</label>
+<div class='dependency-value'><a href='https://developer.android.com/tools/extras/support-library.html'>https://developer.android.com/tools/extras/support-library.html</a></div>
+<label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+</div>
+<div class='dependency'>
+<p><strong> 23.</strong> <strong>Group:</strong> androidx.customview <strong>Name:</strong> customview <strong>Version:</strong> 1.2.0 </p><label>POM Project URL</label>
+<div class='dependency-value'><a href='https://developer.android.com/jetpack/androidx/releases/customview#1.2.0'>https://developer.android.com/jetpack/androidx/releases/customview#1.2.0</a></div>
+<label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+</div>
+<div class='dependency'>
+<p><strong> 24.</strong> <strong>Group:</strong> androidx.customview <strong>Name:</strong> customview-poolingcontainer <strong>Version:</strong> 1.0.0 </p><label>POM Project URL</label>
+<div class='dependency-value'><a href='https://developer.android.com/jetpack/androidx/releases/customview#1.0.0'>https://developer.android.com/jetpack/androidx/releases/customview#1.0.0</a></div>
+<label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+</div>
+<div class='dependency'>
+<p><strong> 25.</strong> <strong>Group:</strong> androidx.databinding <strong>Name:</strong> viewbinding <strong>Version:</strong> 9.5.3 </p><label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+</div>
+<div class='dependency'>
+<p><strong> 26.</strong> <strong>Group:</strong> androidx.drawerlayout <strong>Name:</strong> drawerlayout <strong>Version:</strong> 1.2.0 </p><label>POM Project URL</label>
+<div class='dependency-value'><a href='https://developer.android.com/jetpack/androidx/releases/drawerlayout#1.2.0'>https://developer.android.com/jetpack/androidx/releases/drawerlayout#1.2.0</a></div>
+<label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+</div>
+<div class='dependency'>
+<p><strong> 27.</strong> <strong>Group:</strong> androidx.dynamicanimation <strong>Name:</strong> dynamicanimation <strong>Version:</strong> 1.1.0 </p><label>POM Project URL</label>
+<div class='dependency-value'><a href='https://developer.android.com/jetpack/androidx/releases/dynamicanimation#1.1.0'>https://developer.android.com/jetpack/androidx/releases/dynamicanimation#1.1.0</a></div>
+<label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+</div>
+<div class='dependency'>
+<p><strong> 28.</strong> <strong>Group:</strong> androidx.emoji2 <strong>Name:</strong> emoji2 <strong>Version:</strong> 1.3.0 </p><label>POM Project URL</label>
+<div class='dependency-value'><a href='https://developer.android.com/jetpack/androidx/releases/emoji2#1.3.0'>https://developer.android.com/jetpack/androidx/releases/emoji2#1.3.0</a></div>
+<label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+</div>
+<div class='dependency'>
+<p><strong> 29.</strong> <strong>Group:</strong> androidx.emoji2 <strong>Name:</strong> emoji2-views-helper <strong>Version:</strong> 1.3.0 </p><label>POM Project URL</label>
+<div class='dependency-value'><a href='https://developer.android.com/jetpack/androidx/releases/emoji2#1.3.0'>https://developer.android.com/jetpack/androidx/releases/emoji2#1.3.0</a></div>
+<label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+</div>
+<div class='dependency'>
+<p><strong> 30.</strong> <strong>Group:</strong> androidx.fragment <strong>Name:</strong> fragment <strong>Version:</strong> 1.9.1 </p><label>POM Project URL</label>
+<div class='dependency-value'><a href='https://developer.android.com/jetpack/androidx/releases/fragment#1.9.1'>https://developer.android.com/jetpack/androidx/releases/fragment#1.9.1</a></div>
+<label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+</div>
+<div class='dependency'>
+<p><strong> 31.</strong> <strong>Group:</strong> androidx.fragment <strong>Name:</strong> fragment-ktx <strong>Version:</strong> 1.9.1 </p><label>POM Project URL</label>
+<div class='dependency-value'><a href='https://developer.android.com/jetpack/androidx/releases/fragment#1.9.1'>https://developer.android.com/jetpack/androidx/releases/fragment#1.9.1</a></div>
+<label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+</div>
+<div class='dependency'>
+<p><strong> 32.</strong> <strong>Group:</strong> androidx.graphics <strong>Name:</strong> graphics-shapes <strong>Version:</strong> 1.0.1 </p><label>POM Project URL</label>
+<div class='dependency-value'><a href='https://developer.android.com/jetpack/androidx/releases/graphics#1.0.1'>https://developer.android.com/jetpack/androidx/releases/graphics#1.0.1</a></div>
+<label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+</div>
+<div class='dependency'>
+<p><strong> 33.</strong> <strong>Group:</strong> androidx.graphics <strong>Name:</strong> graphics-shapes-desktop <strong>Version:</strong> 1.0.1 </p><label>POM Project URL</label>
+<div class='dependency-value'><a href='https://developer.android.com/jetpack/androidx/releases/graphics#1.0.1'>https://developer.android.com/jetpack/androidx/releases/graphics#1.0.1</a></div>
+<label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+<label>Embedded license files</label>
+<div class='dependency-value'><a href='#embedded-license-1'><code>graphics-shapes-desktop-1.0.1.jar/META-INF/androidx/graphics/graphics-shapes/LICENSE.txt</code></a></div>
+</div>
+<div class='dependency'>
+<p><strong> 34.</strong> <strong>Group:</strong> androidx.interpolator <strong>Name:</strong> interpolator <strong>Version:</strong> 1.0.0 </p><label>POM Project URL</label>
+<div class='dependency-value'><a href='https://developer.android.com/tools/extras/support-library.html'>https://developer.android.com/tools/extras/support-library.html</a></div>
+<label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+</div>
+<div class='dependency'>
+<p><strong> 35.</strong> <strong>Group:</strong> androidx.lifecycle <strong>Name:</strong> lifecycle-common <strong>Version:</strong> 2.11.1 </p><label>POM Project URL</label>
+<div class='dependency-value'><a href='https://developer.android.com/jetpack/androidx/releases/lifecycle#2.11.1'>https://developer.android.com/jetpack/androidx/releases/lifecycle#2.11.1</a></div>
+<label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+</div>
+<div class='dependency'>
+<p><strong> 36.</strong> <strong>Group:</strong> androidx.lifecycle <strong>Name:</strong> lifecycle-common-jvm <strong>Version:</strong> 2.11.1 </p><label>POM Project URL</label>
+<div class='dependency-value'><a href='https://developer.android.com/jetpack/androidx/releases/lifecycle#2.11.1'>https://developer.android.com/jetpack/androidx/releases/lifecycle#2.11.1</a></div>
+<label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+<label>Embedded license files</label>
+<div class='dependency-value'><a href='#embedded-license-1'><code>lifecycle-common-jvm-2.11.1.jar/META-INF/androidx/lifecycle/lifecycle-common/LICENSE.txt</code></a></div>
+</div>
+<div class='dependency'>
+<p><strong> 37.</strong> <strong>Group:</strong> androidx.lifecycle <strong>Name:</strong> lifecycle-livedata <strong>Version:</strong> 2.11.1 </p><label>POM Project URL</label>
+<div class='dependency-value'><a href='https://developer.android.com/jetpack/androidx/releases/lifecycle#2.11.1'>https://developer.android.com/jetpack/androidx/releases/lifecycle#2.11.1</a></div>
+<label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+</div>
+<div class='dependency'>
+<p><strong> 38.</strong> <strong>Group:</strong> androidx.lifecycle <strong>Name:</strong> lifecycle-livedata-core <strong>Version:</strong> 2.11.1 </p><label>POM Project URL</label>
+<div class='dependency-value'><a href='https://developer.android.com/jetpack/androidx/releases/lifecycle#2.11.1'>https://developer.android.com/jetpack/androidx/releases/lifecycle#2.11.1</a></div>
+<label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+</div>
+<div class='dependency'>
+<p><strong> 39.</strong> <strong>Group:</strong> androidx.lifecycle <strong>Name:</strong> lifecycle-livedata-core-ktx <strong>Version:</strong> 2.11.1 </p><label>POM Project URL</label>
+<div class='dependency-value'><a href='https://developer.android.com/jetpack/androidx/releases/lifecycle#2.11.1'>https://developer.android.com/jetpack/androidx/releases/lifecycle#2.11.1</a></div>
+<label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+</div>
+<div class='dependency'>
+<p><strong> 40.</strong> <strong>Group:</strong> androidx.lifecycle <strong>Name:</strong> lifecycle-process <strong>Version:</strong> 2.11.1 </p><label>POM Project URL</label>
+<div class='dependency-value'><a href='https://developer.android.com/jetpack/androidx/releases/lifecycle#2.11.1'>https://developer.android.com/jetpack/androidx/releases/lifecycle#2.11.1</a></div>
+<label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+</div>
+<div class='dependency'>
+<p><strong> 41.</strong> <strong>Group:</strong> androidx.lifecycle <strong>Name:</strong> lifecycle-runtime <strong>Version:</strong> 2.11.1 </p><label>POM Project URL</label>
+<div class='dependency-value'><a href='https://developer.android.com/jetpack/androidx/releases/lifecycle#2.11.1'>https://developer.android.com/jetpack/androidx/releases/lifecycle#2.11.1</a></div>
+<label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+</div>
+<div class='dependency'>
+<p><strong> 42.</strong> <strong>Group:</strong> androidx.lifecycle <strong>Name:</strong> lifecycle-runtime-android <strong>Version:</strong> 2.11.1 </p><label>POM Project URL</label>
+<div class='dependency-value'><a href='https://developer.android.com/jetpack/androidx/releases/lifecycle#2.11.1'>https://developer.android.com/jetpack/androidx/releases/lifecycle#2.11.1</a></div>
+<label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+</div>
+<div class='dependency'>
+<p><strong> 43.</strong> <strong>Group:</strong> androidx.lifecycle <strong>Name:</strong> lifecycle-runtime-ktx <strong>Version:</strong> 2.11.1 </p><label>POM Project URL</label>
+<div class='dependency-value'><a href='https://developer.android.com/jetpack/androidx/releases/lifecycle#2.11.1'>https://developer.android.com/jetpack/androidx/releases/lifecycle#2.11.1</a></div>
+<label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+</div>
+<div class='dependency'>
+<p><strong> 44.</strong> <strong>Group:</strong> androidx.lifecycle <strong>Name:</strong> lifecycle-runtime-ktx-android <strong>Version:</strong> 2.11.1 </p><label>POM Project URL</label>
+<div class='dependency-value'><a href='https://developer.android.com/jetpack/androidx/releases/lifecycle#2.11.1'>https://developer.android.com/jetpack/androidx/releases/lifecycle#2.11.1</a></div>
+<label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+</div>
+<div class='dependency'>
+<p><strong> 45.</strong> <strong>Group:</strong> androidx.lifecycle <strong>Name:</strong> lifecycle-viewmodel <strong>Version:</strong> 2.11.1 </p><label>POM Project URL</label>
+<div class='dependency-value'><a href='https://developer.android.com/jetpack/androidx/releases/lifecycle#2.11.1'>https://developer.android.com/jetpack/androidx/releases/lifecycle#2.11.1</a></div>
+<label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+</div>
+<div class='dependency'>
+<p><strong> 46.</strong> <strong>Group:</strong> androidx.lifecycle <strong>Name:</strong> lifecycle-viewmodel-android <strong>Version:</strong> 2.11.1 </p><label>POM Project URL</label>
+<div class='dependency-value'><a href='https://developer.android.com/jetpack/androidx/releases/lifecycle#2.11.1'>https://developer.android.com/jetpack/androidx/releases/lifecycle#2.11.1</a></div>
+<label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+</div>
+<div class='dependency'>
+<p><strong> 47.</strong> <strong>Group:</strong> androidx.lifecycle <strong>Name:</strong> lifecycle-viewmodel-ktx <strong>Version:</strong> 2.11.1 </p><label>POM Project URL</label>
+<div class='dependency-value'><a href='https://developer.android.com/jetpack/androidx/releases/lifecycle#2.11.1'>https://developer.android.com/jetpack/androidx/releases/lifecycle#2.11.1</a></div>
+<label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+</div>
+<div class='dependency'>
+<p><strong> 48.</strong> <strong>Group:</strong> androidx.lifecycle <strong>Name:</strong> lifecycle-viewmodel-savedstate <strong>Version:</strong> 2.11.1 </p><label>POM Project URL</label>
+<div class='dependency-value'><a href='https://developer.android.com/jetpack/androidx/releases/lifecycle#2.11.1'>https://developer.android.com/jetpack/androidx/releases/lifecycle#2.11.1</a></div>
+<label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+</div>
+<div class='dependency'>
+<p><strong> 49.</strong> <strong>Group:</strong> androidx.lifecycle <strong>Name:</strong> lifecycle-viewmodel-savedstate-android <strong>Version:</strong> 2.11.1 </p><label>POM Project URL</label>
+<div class='dependency-value'><a href='https://developer.android.com/jetpack/androidx/releases/lifecycle#2.11.1'>https://developer.android.com/jetpack/androidx/releases/lifecycle#2.11.1</a></div>
+<label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+</div>
+<div class='dependency'>
+<p><strong> 50.</strong> <strong>Group:</strong> androidx.loader <strong>Name:</strong> loader <strong>Version:</strong> 1.0.0 </p><label>POM Project URL</label>
+<div class='dependency-value'><a href='https://developer.android.com/tools/extras/support-library.html'>https://developer.android.com/tools/extras/support-library.html</a></div>
+<label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+</div>
+<div class='dependency'>
+<p><strong> 51.</strong> <strong>Group:</strong> androidx.navigation <strong>Name:</strong> navigation-common <strong>Version:</strong> 2.10.2 </p><label>POM Project URL</label>
+<div class='dependency-value'><a href='https://developer.android.com/jetpack/androidx/releases/navigation#2.10.2'>https://developer.android.com/jetpack/androidx/releases/navigation#2.10.2</a></div>
+<label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+</div>
+<div class='dependency'>
+<p><strong> 52.</strong> <strong>Group:</strong> androidx.navigation <strong>Name:</strong> navigation-common-android <strong>Version:</strong> 2.10.2 </p><label>POM Project URL</label>
+<div class='dependency-value'><a href='https://developer.android.com/jetpack/androidx/releases/navigation#2.10.2'>https://developer.android.com/jetpack/androidx/releases/navigation#2.10.2</a></div>
+<label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+</div>
+<div class='dependency'>
+<p><strong> 53.</strong> <strong>Group:</strong> androidx.navigation <strong>Name:</strong> navigation-fragment <strong>Version:</strong> 2.10.2 </p><label>POM Project URL</label>
+<div class='dependency-value'><a href='https://developer.android.com/jetpack/androidx/releases/navigation#2.10.2'>https://developer.android.com/jetpack/androidx/releases/navigation#2.10.2</a></div>
+<label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+</div>
+<div class='dependency'>
+<p><strong> 54.</strong> <strong>Group:</strong> androidx.navigation <strong>Name:</strong> navigation-runtime <strong>Version:</strong> 2.10.2 </p><label>POM Project URL</label>
+<div class='dependency-value'><a href='https://developer.android.com/jetpack/androidx/releases/navigation#2.10.2'>https://developer.android.com/jetpack/androidx/releases/navigation#2.10.2</a></div>
+<label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+</div>
+<div class='dependency'>
+<p><strong> 55.</strong> <strong>Group:</strong> androidx.navigation <strong>Name:</strong> navigation-runtime-android <strong>Version:</strong> 2.10.2 </p><label>POM Project URL</label>
+<div class='dependency-value'><a href='https://developer.android.com/jetpack/androidx/releases/navigation#2.10.2'>https://developer.android.com/jetpack/androidx/releases/navigation#2.10.2</a></div>
+<label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+</div>
+<div class='dependency'>
+<p><strong> 56.</strong> <strong>Group:</strong> androidx.navigation <strong>Name:</strong> navigation-ui <strong>Version:</strong> 2.10.2 </p><label>POM Project URL</label>
+<div class='dependency-value'><a href='https://developer.android.com/jetpack/androidx/releases/navigation#2.10.2'>https://developer.android.com/jetpack/androidx/releases/navigation#2.10.2</a></div>
+<label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+</div>
+<div class='dependency'>
+<p><strong> 57.</strong> <strong>Group:</strong> androidx.navigationevent <strong>Name:</strong> navigationevent <strong>Version:</strong> 1.0.0 </p><label>POM Project URL</label>
+<div class='dependency-value'><a href='https://developer.android.com/jetpack/androidx/releases/navigationevent#1.0.0'>https://developer.android.com/jetpack/androidx/releases/navigationevent#1.0.0</a></div>
+<label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+</div>
+<div class='dependency'>
+<p><strong> 58.</strong> <strong>Group:</strong> androidx.navigationevent <strong>Name:</strong> navigationevent-android <strong>Version:</strong> 1.0.0 </p><label>POM Project URL</label>
+<div class='dependency-value'><a href='https://developer.android.com/jetpack/androidx/releases/navigationevent#1.0.0'>https://developer.android.com/jetpack/androidx/releases/navigationevent#1.0.0</a></div>
+<label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+</div>
+<div class='dependency'>
+<p><strong> 59.</strong> <strong>Group:</strong> androidx.preference <strong>Name:</strong> preference <strong>Version:</strong> 1.2.1 </p><label>POM Project URL</label>
+<div class='dependency-value'><a href='https://developer.android.com/jetpack/androidx/releases/preference#1.2.1'>https://developer.android.com/jetpack/androidx/releases/preference#1.2.1</a></div>
+<label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+</div>
+<div class='dependency'>
+<p><strong> 60.</strong> <strong>Group:</strong> androidx.profileinstaller <strong>Name:</strong> profileinstaller <strong>Version:</strong> 1.4.0 </p><label>POM Project URL</label>
+<div class='dependency-value'><a href='https://developer.android.com/jetpack/androidx/releases/profileinstaller#1.4.0'>https://developer.android.com/jetpack/androidx/releases/profileinstaller#1.4.0</a></div>
+<label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+</div>
+<div class='dependency'>
+<p><strong> 61.</strong> <strong>Group:</strong> androidx.recyclerview <strong>Name:</strong> recyclerview <strong>Version:</strong> 1.4.0 </p><label>POM Project URL</label>
+<div class='dependency-value'><a href='https://developer.android.com/jetpack/androidx/releases/recyclerview#1.4.0'>https://developer.android.com/jetpack/androidx/releases/recyclerview#1.4.0</a></div>
+<label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+</div>
+<div class='dependency'>
+<p><strong> 62.</strong> <strong>Group:</strong> androidx.resourceinspection <strong>Name:</strong> resourceinspection-annotation <strong>Version:</strong> 1.0.1 </p><label>POM Project URL</label>
+<div class='dependency-value'><a href='https://developer.android.com/jetpack/androidx/releases/resourceinspection#1.0.1'>https://developer.android.com/jetpack/androidx/releases/resourceinspection#1.0.1</a></div>
+<label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+</div>
+<div class='dependency'>
+<p><strong> 63.</strong> <strong>Group:</strong> androidx.savedstate <strong>Name:</strong> savedstate <strong>Version:</strong> 1.5.0 </p><label>POM Project URL</label>
+<div class='dependency-value'><a href='https://developer.android.com/jetpack/androidx/releases/savedstate#1.5.0'>https://developer.android.com/jetpack/androidx/releases/savedstate#1.5.0</a></div>
+<label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+</div>
+<div class='dependency'>
+<p><strong> 64.</strong> <strong>Group:</strong> androidx.savedstate <strong>Name:</strong> savedstate-android <strong>Version:</strong> 1.5.0 </p><label>POM Project URL</label>
+<div class='dependency-value'><a href='https://developer.android.com/jetpack/androidx/releases/savedstate#1.5.0'>https://developer.android.com/jetpack/androidx/releases/savedstate#1.5.0</a></div>
+<label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+</div>
+<div class='dependency'>
+<p><strong> 65.</strong> <strong>Group:</strong> androidx.savedstate <strong>Name:</strong> savedstate-ktx <strong>Version:</strong> 1.5.0 </p><label>POM Project URL</label>
+<div class='dependency-value'><a href='https://developer.android.com/jetpack/androidx/releases/savedstate#1.5.0'>https://developer.android.com/jetpack/androidx/releases/savedstate#1.5.0</a></div>
+<label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+</div>
+<div class='dependency'>
+<p><strong> 66.</strong> <strong>Group:</strong> androidx.slidingpanelayout <strong>Name:</strong> slidingpanelayout <strong>Version:</strong> 1.2.0 </p><label>POM Project URL</label>
+<div class='dependency-value'><a href='https://developer.android.com/jetpack/androidx/releases/slidingpanelayout#1.2.0'>https://developer.android.com/jetpack/androidx/releases/slidingpanelayout#1.2.0</a></div>
+<label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+</div>
+<div class='dependency'>
+<p><strong> 67.</strong> <strong>Group:</strong> androidx.startup <strong>Name:</strong> startup-runtime <strong>Version:</strong> 1.1.1 </p><label>POM Project URL</label>
+<div class='dependency-value'><a href='https://developer.android.com/jetpack/androidx/releases/startup#1.1.1'>https://developer.android.com/jetpack/androidx/releases/startup#1.1.1</a></div>
+<label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+</div>
+<div class='dependency'>
+<p><strong> 68.</strong> <strong>Group:</strong> androidx.tracing <strong>Name:</strong> tracing <strong>Version:</strong> 2.0.0 </p><label>POM Project URL</label>
+<div class='dependency-value'><a href='https://developer.android.com/jetpack/androidx/releases/tracing#2.0.0'>https://developer.android.com/jetpack/androidx/releases/tracing#2.0.0</a></div>
+<label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+</div>
+<div class='dependency'>
+<p><strong> 69.</strong> <strong>Group:</strong> androidx.tracing <strong>Name:</strong> tracing-android <strong>Version:</strong> 2.0.0 </p><label>POM Project URL</label>
+<div class='dependency-value'><a href='https://developer.android.com/jetpack/androidx/releases/tracing#2.0.0'>https://developer.android.com/jetpack/androidx/releases/tracing#2.0.0</a></div>
+<label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+</div>
+<div class='dependency'>
+<p><strong> 70.</strong> <strong>Group:</strong> androidx.transition <strong>Name:</strong> transition <strong>Version:</strong> 1.5.0 </p><label>POM Project URL</label>
+<div class='dependency-value'><a href='https://developer.android.com/jetpack/androidx/releases/transition#1.5.0'>https://developer.android.com/jetpack/androidx/releases/transition#1.5.0</a></div>
+<label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+</div>
+<div class='dependency'>
+<p><strong> 71.</strong> <strong>Group:</strong> androidx.vectordrawable <strong>Name:</strong> vectordrawable <strong>Version:</strong> 1.1.0 </p><label>POM Project URL</label>
+<div class='dependency-value'><a href='https://developer.android.com/jetpack/androidx'>https://developer.android.com/jetpack/androidx</a></div>
+<label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+</div>
+<div class='dependency'>
+<p><strong> 72.</strong> <strong>Group:</strong> androidx.vectordrawable <strong>Name:</strong> vectordrawable-animated <strong>Version:</strong> 1.1.0 </p><label>POM Project URL</label>
+<div class='dependency-value'><a href='https://developer.android.com/jetpack/androidx'>https://developer.android.com/jetpack/androidx</a></div>
+<label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+</div>
+<div class='dependency'>
+<p><strong> 73.</strong> <strong>Group:</strong> androidx.versionedparcelable <strong>Name:</strong> versionedparcelable <strong>Version:</strong> 1.1.1 </p><label>POM Project URL</label>
+<div class='dependency-value'><a href='https://developer.android.com/tools/extras/support-library.html'>https://developer.android.com/tools/extras/support-library.html</a></div>
+<label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+</div>
+<div class='dependency'>
+<p><strong> 74.</strong> <strong>Group:</strong> androidx.viewpager <strong>Name:</strong> viewpager <strong>Version:</strong> 1.0.0 </p><label>POM Project URL</label>
+<div class='dependency-value'><a href='https://developer.android.com/tools/extras/support-library.html'>https://developer.android.com/tools/extras/support-library.html</a></div>
+<label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+</div>
+<div class='dependency'>
+<p><strong> 75.</strong> <strong>Group:</strong> androidx.viewpager2 <strong>Name:</strong> viewpager2 <strong>Version:</strong> 1.1.0-beta02 </p><label>POM Project URL</label>
+<div class='dependency-value'><a href='https://developer.android.com/jetpack/androidx/releases/viewpager2#1.1.0-beta02'>https://developer.android.com/jetpack/androidx/releases/viewpager2#1.1.0-beta02</a></div>
+<label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+</div>
+<div class='dependency'>
+<p><strong> 76.</strong> <strong>Group:</strong> androidx.window <strong>Name:</strong> window <strong>Version:</strong> 1.0.0 </p><label>POM Project URL</label>
+<div class='dependency-value'><a href='https://developer.android.com/jetpack/androidx/releases/window#1.0.0'>https://developer.android.com/jetpack/androidx/releases/window#1.0.0</a></div>
+<label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+</div>
+<div class='dependency'>
+<p><strong> 77.</strong> <strong>Group:</strong> com.google.android.material <strong>Name:</strong> material <strong>Version:</strong> 1.14.0 </p><label>POM Project URL</label>
+<div class='dependency-value'><a href='https://github.com/material-components/material-components-android'>https://github.com/material-components/material-components-android</a></div>
+<label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+</div>
+<div class='dependency'>
+<p><strong> 78.</strong> <strong>Group:</strong> com.google.errorprone <strong>Name:</strong> error_prone_annotations <strong>Version:</strong> 2.15.0 </p><label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+</div>
+<div class='dependency'>
+<p><strong> 79.</strong> <strong>Group:</strong> com.google.guava <strong>Name:</strong> listenablefuture <strong>Version:</strong> 1.0 </p><label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+</div>
+<div class='dependency'>
+<p><strong> 80.</strong> <strong>Group:</strong> org.jetbrains <strong>Name:</strong> annotations <strong>Version:</strong> 23.0.0 </p><label>POM Project URL</label>
+<div class='dependency-value'><a href='https://github.com/JetBrains/java-annotations'>https://github.com/JetBrains/java-annotations</a></div>
+<label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+</div>
+<div class='dependency'>
+<p><strong> 81.</strong> <strong>Group:</strong> org.jetbrains.kotlin <strong>Name:</strong> kotlin-bom <strong>Version:</strong> 1.8.22 </p><label>POM Project URL</label>
+<div class='dependency-value'><a href='https://kotlinlang.org/'>https://kotlinlang.org/</a></div>
+<label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+</div>
+<div class='dependency'>
+<p><strong> 82.</strong> <strong>Group:</strong> org.jetbrains.kotlin <strong>Name:</strong> kotlin-stdlib <strong>Version:</strong> 2.2.10 </p><label>POM Project URL</label>
+<div class='dependency-value'><a href='https://kotlinlang.org/'>https://kotlinlang.org/</a></div>
+<label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+</div>
+<div class='dependency'>
+<p><strong> 83.</strong> <strong>Group:</strong> org.jetbrains.kotlinx <strong>Name:</strong> kotlinx-coroutines-android <strong>Version:</strong> 1.9.0 </p><label>POM Project URL</label>
+<div class='dependency-value'><a href='https://github.com/Kotlin/kotlinx.coroutines'>https://github.com/Kotlin/kotlinx.coroutines</a></div>
+<label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+</div>
+<div class='dependency'>
+<p><strong> 84.</strong> <strong>Group:</strong> org.jetbrains.kotlinx <strong>Name:</strong> kotlinx-coroutines-bom <strong>Version:</strong> 1.9.0 </p><label>POM Project URL</label>
+<div class='dependency-value'><a href='https://github.com/Kotlin/kotlinx.coroutines'>https://github.com/Kotlin/kotlinx.coroutines</a></div>
+<label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+</div>
+<div class='dependency'>
+<p><strong> 85.</strong> <strong>Group:</strong> org.jetbrains.kotlinx <strong>Name:</strong> kotlinx-coroutines-core <strong>Version:</strong> 1.9.0 </p><label>POM Project URL</label>
+<div class='dependency-value'><a href='https://github.com/Kotlin/kotlinx.coroutines'>https://github.com/Kotlin/kotlinx.coroutines</a></div>
+<label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+</div>
+<div class='dependency'>
+<p><strong> 86.</strong> <strong>Group:</strong> org.jetbrains.kotlinx <strong>Name:</strong> kotlinx-coroutines-core-jvm <strong>Version:</strong> 1.9.0 </p><label>POM Project URL</label>
+<div class='dependency-value'><a href='https://github.com/Kotlin/kotlinx.coroutines'>https://github.com/Kotlin/kotlinx.coroutines</a></div>
+<label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+</div>
+<div class='dependency'>
+<p><strong> 87.</strong> <strong>Group:</strong> org.jetbrains.kotlinx <strong>Name:</strong> kotlinx-serialization-bom <strong>Version:</strong> 1.7.3 </p><label>POM Project URL</label>
+<div class='dependency-value'><a href='https://github.com/Kotlin/kotlinx.serialization'>https://github.com/Kotlin/kotlinx.serialization</a></div>
+<label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+</div>
+<div class='dependency'>
+<p><strong> 88.</strong> <strong>Group:</strong> org.jetbrains.kotlinx <strong>Name:</strong> kotlinx-serialization-core <strong>Version:</strong> 1.7.3 </p><label>POM Project URL</label>
+<div class='dependency-value'><a href='https://github.com/Kotlin/kotlinx.serialization'>https://github.com/Kotlin/kotlinx.serialization</a></div>
+<label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+</div>
+<div class='dependency'>
+<p><strong> 89.</strong> <strong>Group:</strong> org.jetbrains.kotlinx <strong>Name:</strong> kotlinx-serialization-core-jvm <strong>Version:</strong> 1.7.3 </p><label>POM Project URL</label>
+<div class='dependency-value'><a href='https://github.com/Kotlin/kotlinx.serialization'>https://github.com/Kotlin/kotlinx.serialization</a></div>
+<label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+</div>
+<div class='dependency'>
+<p><strong> 90.</strong> <strong>Group:</strong> org.jspecify <strong>Name:</strong> jspecify <strong>Version:</strong> 1.0.0 </p><label>Manifest Project URL</label>
+<div class='dependency-value'><a href='https://jspecify.dev/docs/start-here'>https://jspecify.dev/docs/start-here</a></div>
+<label>Manifest License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+<label>POM Project URL</label>
+<div class='dependency-value'><a href='http://jspecify.org/'>http://jspecify.org/</a></div>
+<label>POM License</label>
+<div class='dependency-value'>Apache License, Version 2.0 - <a href='https://www.apache.org/licenses/LICENSE-2.0'>https://www.apache.org/licenses/LICENSE-2.0</a></div>
+</div>
+</div>
+
+</div>
+<section id='bundled-license-files' class='content embedded-licenses'>
+<h2>Bundled license files</h2>
+<details id='embedded-license-1'>
+<summary><code>annotation-jvm-1.11.0.jar/META-INF/androidx/annotation/annotation/LICENSE.txt, collection-jvm-1.6.0.jar/META-INF/androidx/collection/collection/LICENSE.txt, constraintlayout-core-1.1.2.jar/META-INF/androidx/constraintlayout/constraintlayout-core/LICENSE.txt, graphics-shapes-desktop-1.0.1.jar/META-INF/androidx/graphics/graphics-shapes/LICENSE.txt, lifecycle-common-jvm-2.11.1.jar/META-INF/androidx/lifecycle/lifecycle-common/LICENSE.txt</code></summary>
+<pre>
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      &quot;License&quot; shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      &quot;Licensor&quot; shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      &quot;Legal Entity&quot; shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      &quot;control&quot; means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      &quot;You&quot; (or &quot;Your&quot;) shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      &quot;Source&quot; form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      &quot;Object&quot; form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      &quot;Work&quot; shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      &quot;Derivative Works&quot; shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      &quot;Contribution&quot; shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, &quot;submitted&quot;
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as &quot;Not a Contribution.&quot;
+
+      &quot;Contributor&quot; shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a &quot;NOTICE&quot; text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an &quot;AS IS&quot; BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+</pre>
+</details>
+</section>
+</body>
+</html>

@@ -119,7 +119,7 @@
     <string name="preferences_source_title">Source code</string>
     <string name="preferences_source_summary">View the Defendroid repository on GitLab</string>
     <string name="preferences_privacy_title">Privacy policy</string>
-    <string name="preferences_privacy_summary">Open the privacy policy in a browser</string>
+    <string name="preferences_privacy_summary">Read how Defendroid handles your information</string>
     <string name="preferences_about_title">About Pikcn</string>
     <string name="preferences_about_summary">Visit the Pikcn Technologies website</string>
     <string name="preferences_licenses_summary">Review the licenses of the components included in Defendroid</string>

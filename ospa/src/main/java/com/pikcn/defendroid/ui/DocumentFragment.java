@@ -28,38 +28,51 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
-import com.pikcn.defendroid.databinding.FragmentOpenLicensesBinding;
+import com.pikcn.defendroid.databinding.FragmentDocumentBinding;
 
-public class OpenLicensesFragment extends Fragment {
-    private FragmentOpenLicensesBinding binding;
+/**
+ * Shows an HTML document bundled in the assets folder: the open-source licenses by default, or
+ * the asset named by the {@code asset} navigation argument.
+ */
+public class DocumentFragment extends Fragment {
+    private static final String ARG_ASSET = "asset";
+    private static final String LICENSES_ASSET = "open-source-licenses.html";
+
+    private FragmentDocumentBinding binding;
 
     @NonNull
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
                              @Nullable Bundle savedInstanceState) {
-        binding = FragmentOpenLicensesBinding.inflate(inflater, container, false);
+        binding = FragmentDocumentBinding.inflate(inflater, container, false);
         return binding.getRoot();
     }
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-        binding.licenceView.setBackgroundColor(Color.TRANSPARENT);
-        binding.licenceView.clearHistory();
-        binding.licenceView.loadUrl("file:///android_asset/dependency-license.html");
+        final Bundle arguments = getArguments();
+        final String asset = arguments == null
+                ? LICENSES_ASSET
+                : arguments.getString(ARG_ASSET, LICENSES_ASSET);
+        binding.licensesIntroCard.setVisibility(
+                LICENSES_ASSET.equals(asset) ? View.VISIBLE : View.GONE);
+        binding.documentView.setBackgroundColor(Color.TRANSPARENT);
+        binding.documentView.clearHistory();
+        binding.documentView.loadUrl("file:///android_asset/" + asset);
     }
 
     @Override
     public void onDestroyView() {
         if (binding != null) {
-            final WebView licenceView = binding.licenceView;
-            licenceView.stopLoading();
-            licenceView.clearHistory();
-            final ViewParent parent = licenceView.getParent();
+            final WebView documentView = binding.documentView;
+            documentView.stopLoading();
+            documentView.clearHistory();
+            final ViewParent parent = documentView.getParent();
             if (parent instanceof ViewGroup parentView) {
-                parentView.removeView(licenceView);
+                parentView.removeView(documentView);
             }
-            licenceView.destroy();
+            documentView.destroy();
             binding = null;
         }
         super.onDestroyView();

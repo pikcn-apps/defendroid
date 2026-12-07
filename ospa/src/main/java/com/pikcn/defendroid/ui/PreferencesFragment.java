@@ -131,22 +131,25 @@ public class PreferencesFragment extends PreferenceFragmentCompat implements Pre
     @Override
     public boolean onPreferenceClick(@NonNull Preference preference) {
         final String preferenceKey = preference.getKey();
-        if ("open_source_licenses".equals(preferenceKey)) {
+        final int documentDestination = switch (preferenceKey) {
+            case "open_source_licenses" -> R.id.nav_licences;
+            case "privacy_policy" -> R.id.nav_privacy_policy;
+            case null, default -> 0;
+        };
+        if (documentDestination != 0) {
             final Activity activity = getActivity();
             if (activity == null) {
                 return false;
             }
             final NavController navController = Navigation.findNavController(
                     activity, R.id.nav_host_fragment_content_main);
-            navController.navigate(R.id.nav_licences);
+            navController.navigate(documentDestination);
             return true;
         }
 
         final String url = switch (preferenceKey) {
             case "application_version" ->
                     "https://play.google.com/store/apps/details?id=com.pikcn.defendroid";
-            case "privacy_policy" ->
-                    "https://www.pikcn.com/documents/defendroid-privacy-policy.html";
             case "application_source_code" -> "https://gitlab.com/pikcn-apps/defendroid";
             case "about_pikcn" -> "https://www.pikcn.com/about/";
             case null, default -> null;

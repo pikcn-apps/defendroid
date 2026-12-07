@@ -1,0 +1,25 @@
+Defendroid
+Copyright (c) 2026 Pikcn Technologies (OPC) Private Limited
+
+Licensed under the Apache License, Version 2.0. The full text is in the LICENSE
+file. Releases up to version 1.0.0 were distributed under the GNU Affero General
+Public License, Version 3.0.
+
+This product bundles the following third-party components, all licensed under
+the Apache License, Version 2.0:
+
+- AndroidX libraries, Copyright The Android Open Source Project
+- Material Components for Android, Copyright Google LLC
+- Guava ListenableFuture, Copyright The Guava Authors
+- Kotlin standard library and kotlinx libraries, Copyright JetBrains s.r.o. and
+  Kotlin Programming Language contributors
+- JSpecify annotations, Copyright The JSpecify Authors
+- JetBrains Java Annotations, Copyright JetBrains s.r.o.
+
+The complete list of bundled components, their licenses, and the license texts
+shipped inside them is in ospa/src/main/assets/open-source-licenses.html, shown
+in the app under Preferences > Open-source licenses.
+
+CIS Benchmarks is a trademark of the Center for Internet Security, Inc.
+Defendroid is not affiliated with or endorsed by the Center for Internet
+Security.
