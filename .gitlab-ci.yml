@@ -10,7 +10,7 @@ variables:
   SONAR_USER_HOME: "${CI_PROJECT_DIR}/.sonar"  # Defines the location of the analysis task cache
 
 # Packages installation before running script
-before_script:
+before_script: &android_setup
   - apt-get --quiet update --yes
   - apt-get --quiet install --yes wget unzip
   - export ANDROID_HOME="${PWD}/android-sdk-root"
@@ -32,13 +32,14 @@ debugBuild:
   stage: build
   script:
     - ./gradlew --console=plain clean
-    - ./gradlew --console=plain --no-parallel dependencyCheckUpdate lintDebug assembleDebug dependencyCheckAggregate generateLicenseReport
+    - ./gradlew --console=plain --no-configuration-cache :ospa:generateLicenseReport
+    - ./gradlew --console=plain --no-parallel dependencyCheckUpdate lintDebug assembleDebug dependencyCheckAggregate
   artifacts:
     paths:
       - ospa/build/outputs/apk/debug/ospa-debug.apk
       - ospa/build/reports/lint-results-debug.html
       - build/reports/dependency-check-report.html
-      - build/reports/dependency-license/index.html
+      - ospa/src/main/assets/open-source-licenses.html
   when: always
 
 releaseBuild:
@@ -46,7 +47,8 @@ releaseBuild:
   stage: build
   script:
     - ./gradlew --console=plain clean
-    - ./gradlew --console=plain --no-parallel dependencyCheckUpdate lintRelease assembleRelease bundleRelease dependencyCheckAggregate generateLicenseReport
+    - ./gradlew --console=plain --no-configuration-cache :ospa:generateLicenseReport
+    - ./gradlew --console=plain --no-parallel dependencyCheckUpdate lintRelease assembleRelease bundleRelease dependencyCheckAggregate
   artifacts:
     paths:
       - ospa/build/outputs/apk/release/ospa-release-unsigned.apk
@@ -54,17 +56,21 @@ releaseBuild:
       - ospa/build/outputs/mapping/release/mapping.txt
       - ospa/build/reports/lint-results-release.html
       - build/reports/dependency-check-report.html
-      - build/reports/dependency-license/index.html
+      - ospa/src/main/assets/open-source-licenses.html
   when: manual
 
 sonarcloud-check:
   extends: .sonarqube-auth
-  image: gradle:jdk21
   cache:
     key: "${CI_JOB_NAME}"
     paths:
       - .sonar/cache
-  script: gradle sonar -Dsonar.organization="$SONAR_ORGANIZATION" -Dsonar.projectKey="$SONAR_PROJECT_KEY" --info
+  before_script:
+    - *android_setup
+    - ./gradlew --console=plain :ospa:assembleDebug
+    - !reference [.sonarqube-auth, before_script]
+  script:
+    - ./gradlew --console=plain sonar -Dsonar.organization="$SONAR_ORGANIZATION" -Dsonar.projectKey="$SONAR_PROJECT_KEY"
   rules:
     - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
