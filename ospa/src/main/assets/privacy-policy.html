@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -34,9 +34,16 @@
       --container: 1140px;
     }
 
-    *, *::before, *::after { box-sizing: border-box; }
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
 
-    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 92px;
+    }
 
     body {
       margin: 0;
@@ -49,163 +56,587 @@
       text-rendering: optimizeLegibility;
     }
 
-    a { color: var(--accent-dark); text-decoration: none; transition: color 0.2s ease, background 0.2s ease; }
-    a:hover, a:focus-visible { color: var(--accent); }
-    a:focus-visible, button:focus-visible { outline: 3px solid rgba(71, 178, 228, 0.46); outline-offset: 3px; }
+    a {
+      color: var(--accent-dark);
+      text-decoration: none;
+      transition: color 0.2s ease, background 0.2s ease;
+    }
 
-    svg { display: block; max-width: 100%; }
+    a:hover,
+    a:focus-visible {
+      color: var(--accent);
+    }
 
-    .container { width: min(100% - 40px, var(--container)); margin-inline: auto; }
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid rgba(71, 178, 228, 0.46);
+      outline-offset: 3px;
+    }
+
+    svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      width: min(100% - 40px, var(--container));
+      margin-inline: auto;
+    }
 
     .skip-link {
-      position: fixed; top: 10px; left: 10px; z-index: 2000;
-      padding: 10px 14px; color: #ffffff; background: #111827;
-      border-radius: 6px; transform: translateY(-160%); transition: transform 0.2s ease;
+      position: fixed;
+      top: 10px;
+      left: 10px;
+      z-index: 2000;
+      padding: 10px 14px;
+      color: #ffffff;
+      background: #111827;
+      border-radius: 6px;
+      transform: translateY(-160%);
+      transition: transform 0.2s ease;
     }
-    .skip-link:focus { color: #ffffff; transform: translateY(0); }
 
+    .skip-link:focus {
+      color: #ffffff;
+      transform: translateY(0);
+    }
+
+    /* Header, matching the reference document layout. */
     #header {
-      position: fixed; inset: 0 0 auto 0; z-index: 1000; min-height: 72px;
-      display: flex; align-items: center; background: var(--brand-overlay);
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 1000;
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      background: var(--brand-overlay);
       box-shadow: 0 2px 12px rgba(16, 30, 54, 0.16);
     }
-    .header-inner {
-      min-height: 72px; display: flex; align-items: center;
-      justify-content: space-between; gap: 24px;
-    }
-    .brand { min-width: 0; display: inline-flex; align-items: center; gap: 12px; color: #ffffff; }
-    .brand:hover, .brand:focus-visible { color: #ffffff; }
-    .app-mark {
-      width: 50px; height: 50px; flex: 0 0 50px; overflow: hidden;
-      border-radius: 13px; box-shadow: 0 5px 18px rgba(9, 24, 48, 0.35);
-    }
-    .brand-copy { display: flex; flex-direction: column; min-width: 0; line-height: 1.15; }
-    .brand-title { font-size: 20px; font-weight: 700; white-space: nowrap; }
-    .brand-subtitle { margin-top: 4px; color: rgba(255, 255, 255, 0.76); font-size: 12px; font-weight: 500; white-space: nowrap; }
 
-    .navbar ul { display: flex; align-items: center; margin: 0; padding: 0; list-style: none; }
-    .navbar a {
-      display: inline-flex; align-items: center; min-height: 40px; padding: 8px 18px;
-      color: #ffffff; border: 2px solid var(--accent); border-radius: 999px;
-      font-size: 15px; font-weight: 600;
+    .header-inner {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
     }
-    .navbar a:hover, .navbar a:focus-visible { color: #ffffff; background: var(--accent); }
+
+    .brand {
+      min-width: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: #ffffff;
+    }
+
+    .brand:hover,
+    .brand:focus-visible {
+      color: #ffffff;
+    }
+
+    .app-mark {
+      width: 50px;
+      height: 50px;
+      flex: 0 0 50px;
+      overflow: hidden;
+      border-radius: 13px;
+      box-shadow: 0 5px 18px rgba(9, 24, 48, 0.35);
+    }
+
+    .brand-copy {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      line-height: 1.15;
+    }
+
+    .brand-title {
+      font-size: 20px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .brand-subtitle {
+      margin-top: 4px;
+      color: rgba(255, 255, 255, 0.76);
+      font-size: 12px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .navbar ul {
+      display: flex;
+      align-items: center;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .navbar a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 40px;
+      padding: 8px 18px;
+      color: #ffffff;
+      border: 2px solid var(--accent);
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .navbar a:hover,
+    .navbar a:focus-visible {
+      color: #ffffff;
+      background: var(--accent);
+    }
 
     .mobile-toggle {
-      display: none; width: 44px; height: 44px; align-items: center; justify-content: center;
-      color: #ffffff; background: transparent; border: 0; border-radius: 8px; cursor: pointer;
+      display: none;
+      width: 44px;
+      height: 44px;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      background: transparent;
+      border: 0;
+      border-radius: 8px;
+      cursor: pointer;
     }
 
-    .breadcrumbs { margin-top: 72px; padding: 28px 0 22px; background: var(--surface-soft); }
-    .breadcrumbs-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
-    .breadcrumbs h1 { margin: 0; color: var(--heading); font-size: clamp(28px, 4vw, 36px); line-height: 1.25; font-weight: 700; }
-    .breadcrumbs ol { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; padding: 0; color: var(--muted); list-style: none; font-size: 14px; }
-    .breadcrumbs li + li::before { content: "/"; margin-right: 8px; color: #97a0ad; }
+    /* Page title and breadcrumb band. */
+    .breadcrumbs {
+      margin-top: 72px;
+      padding: 28px 0 22px;
+      background: var(--surface-soft);
+    }
 
-    main { min-height: 60vh; }
-    .policy-section { padding: 54px 0 72px; }
-    .policy-document { max-width: 1000px; margin: 0 auto; }
-    .effective-date { margin: 0 0 14px; color: var(--heading); font-size: 24px; line-height: 1.35; font-weight: 700; }
-    .scope { margin: 0 0 34px; font-size: 17px; }
+    .breadcrumbs-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .breadcrumbs h1 {
+      margin: 0;
+      color: var(--heading);
+      font-size: clamp(28px, 4vw, 36px);
+      line-height: 1.25;
+      font-weight: 700;
+    }
+
+    .breadcrumbs ol {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      color: var(--muted);
+      list-style: none;
+      font-size: 14px;
+    }
+
+    .breadcrumbs li + li::before {
+      content: "/";
+      margin-right: 8px;
+      color: #97a0ad;
+    }
+
+    /* Policy document. */
+    main {
+      min-height: 60vh;
+    }
+
+    .policy-section {
+      padding: 54px 0 72px;
+    }
+
+    .policy-document {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .effective-date {
+      margin: 0 0 14px;
+      color: var(--heading);
+      font-size: 24px;
+      line-height: 1.35;
+      font-weight: 700;
+    }
+
+    .scope {
+      margin: 0 0 34px;
+      font-size: 17px;
+    }
 
     .package-name {
-      display: inline-block; padding: 1px 7px; color: #2f415f; background: #eef2f7;
-      border: 1px solid #dce3ec; border-radius: 5px;
+      display: inline-block;
+      padding: 1px 7px;
+      color: #2f415f;
+      background: #eef2f7;
+      border: 1px solid #dce3ec;
+      border-radius: 5px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
-      font-size: 0.9em; overflow-wrap: anywhere;
+      font-size: 0.9em;
+      overflow-wrap: anywhere;
     }
 
-    .policy-list { margin: 0; padding-left: 28px; }
-    .policy-list > li { margin: 0 0 27px; padding: 0 0 29px 8px; border-bottom: 1px solid var(--line); scroll-margin-top: 94px; }
-    .policy-list > li:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: 0; }
-    .policy-list > li::marker { color: var(--heading); font-size: 1.12em; font-weight: 700; }
-    .policy-list h2 { margin: 0 0 13px; color: var(--heading); font-size: clamp(21px, 2.6vw, 25px); line-height: 1.35; font-weight: 700; }
-    .policy-list p { margin: 0 0 14px; }
-    .policy-list p:last-child { margin-bottom: 0; }
-    .policy-list ul { margin: 12px 0 17px; padding-left: 0; list-style: none; }
-    .policy-list ul li { position: relative; margin-bottom: 9px; padding-left: 25px; }
+    .policy-list {
+      margin: 0;
+      padding-left: 28px;
+    }
+
+    .policy-list > li {
+      margin: 0 0 27px;
+      padding: 0 0 29px 8px;
+      border-bottom: 1px solid var(--line);
+      scroll-margin-top: 94px;
+    }
+
+    .policy-list > li:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .policy-list > li::marker {
+      color: var(--heading);
+      font-size: 1.12em;
+      font-weight: 700;
+    }
+
+    .policy-list h2 {
+      margin: 0 0 13px;
+      color: var(--heading);
+      font-size: clamp(21px, 2.6vw, 25px);
+      line-height: 1.35;
+      font-weight: 700;
+    }
+
+    .policy-list p {
+      margin: 0 0 14px;
+    }
+
+    .policy-list p:last-child {
+      margin-bottom: 0;
+    }
+
+    .policy-list ul {
+      margin: 12px 0 17px;
+      padding-left: 0;
+      list-style: none;
+    }
+
+    .policy-list ul li {
+      position: relative;
+      margin-bottom: 9px;
+      padding-left: 25px;
+    }
+
     .policy-list ul li::before {
-      content: ""; position: absolute; top: 0.68em; left: 3px; width: 8px; height: 8px;
-      background: var(--accent); border-radius: 50%; transform: translateY(-50%);
+      content: "";
+      position: absolute;
+      top: 0.68em;
+      left: 3px;
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+      transform: translateY(-50%);
     }
 
     .policy-callout {
-      margin: 18px 0 4px; padding: 17px 20px; color: #34465f; background: var(--surface-soft);
-      border-left: 4px solid var(--accent); border-radius: 6px;
+      margin: 18px 0 4px;
+      padding: 17px 20px;
+      color: #34465f;
+      background: var(--surface-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 6px;
     }
+
     .contact-card {
-      margin-top: 17px; padding: 21px 23px; background: var(--surface-soft);
-      border: 1px solid #e0e5ed; border-radius: 8px;
+      margin-top: 17px;
+      padding: 21px 23px;
+      background: var(--surface-soft);
+      border: 1px solid #e0e5ed;
+      border-radius: 8px;
     }
-    .contact-card p { margin: 0 0 4px; }
-    .contact-card p:last-child { margin-bottom: 0; }
 
-    #footer { color: #444444; background: #ffffff; font-size: 14px; }
-    .footer-social { padding: 38px 0 34px; text-align: center; background: #ffffff; box-shadow: 0 -5px 18px rgba(55, 81, 126, 0.06); }
-    .footer-social h2 { margin: 0 0 8px; color: var(--heading); font-size: 20px; line-height: 1.35; font-weight: 700; }
-    .footer-social p { margin: 0; color: var(--muted); }
-    .social-links { display: flex; align-items: center; justify-content: center; gap: 9px; margin-top: 17px; }
+    .contact-card p {
+      margin: 0 0 4px;
+    }
+
+    .contact-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Social strip and copyright footer, matching the reference page. */
+    #footer {
+      color: #444444;
+      background: #ffffff;
+      font-size: 14px;
+    }
+
+    .footer-social {
+      padding: 38px 0 34px;
+      text-align: center;
+      background: #ffffff;
+      box-shadow: 0 -5px 18px rgba(55, 81, 126, 0.06);
+    }
+
+    .footer-social h2 {
+      margin: 0 0 8px;
+      color: var(--heading);
+      font-size: 20px;
+      line-height: 1.35;
+      font-weight: 700;
+    }
+
+    .footer-social p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .social-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      margin-top: 17px;
+    }
+
     .social-links a {
-      width: 38px; height: 38px; display: grid; place-items: center; color: #ffffff;
-      background: var(--accent); border-radius: 50%; transition: transform 0.2s ease, background 0.2s ease;
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      color: #ffffff;
+      background: var(--accent);
+      border-radius: 50%;
+      transition: transform 0.2s ease, background 0.2s ease;
     }
-    .social-links a:hover, .social-links a:focus-visible { color: #ffffff; background: var(--accent-dark); transform: translateY(-2px); }
-    .social-links svg { width: 18px; height: 18px; fill: currentColor; }
 
-    .footer-bottom { color: #ffffff; background: var(--brand); }
-    .footer-bottom-row { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: 17px; }
-    .copyright, .policy-meta { margin: 0; color: rgba(255, 255, 255, 0.9); line-height: 1.5; }
-    .policy-meta { color: rgba(255, 255, 255, 0.68); text-align: right; }
+    .social-links a:hover,
+    .social-links a:focus-visible {
+      color: #ffffff;
+      background: var(--accent-dark);
+      transform: translateY(-2px);
+    }
+
+    .social-links svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
+
+    .footer-bottom {
+      color: #ffffff;
+      background: var(--brand);
+    }
+
+    .footer-bottom-row {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding-block: 17px;
+    }
+
+    .copyright,
+    .policy-meta {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.9);
+      line-height: 1.5;
+    }
+
+    .policy-meta {
+      color: rgba(255, 255, 255, 0.68);
+      text-align: right;
+    }
 
     .back-to-top {
-      position: fixed; right: 18px; bottom: 18px; z-index: 900; width: 42px; height: 42px;
-      display: grid; place-items: center; color: #ffffff; background: var(--accent); border-radius: 50%;
-      box-shadow: 0 7px 18px rgba(28, 93, 127, 0.28); opacity: 0; visibility: hidden;
-      transform: translateY(12px); transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 900;
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      color: #ffffff;
+      background: var(--accent);
+      border-radius: 50%;
+      box-shadow: 0 7px 18px rgba(28, 93, 127, 0.28);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(12px);
+      transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
     }
-    .back-to-top.visible { opacity: 1; visibility: visible; transform: translateY(0); }
-    .back-to-top:hover, .back-to-top:focus-visible { color: #ffffff; background: var(--accent-dark); }
+
+    .back-to-top.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .back-to-top:hover,
+    .back-to-top:focus-visible {
+      color: #ffffff;
+      background: var(--accent-dark);
+    }
 
     @media (max-width: 760px) {
-      .container { width: min(100% - 30px, var(--container)); }
-      .brand-subtitle { display: none; }
-      .mobile-toggle { display: inline-flex; }
-      .navbar {
-        position: absolute; top: calc(100% + 8px); right: 15px; left: 15px; display: none;
-        padding: 12px; background: #ffffff; border-radius: 10px; box-shadow: 0 12px 32px rgba(18, 38, 70, 0.22);
+      .container {
+        width: min(100% - 30px, var(--container));
       }
-      .navbar.open { display: block; }
-      .navbar ul { display: block; }
-      .navbar a { width: 100%; justify-content: center; color: var(--heading); background: var(--surface-soft); border: 0; border-radius: 7px; }
-      .navbar a:hover, .navbar a:focus-visible { color: var(--heading); background: #e8edf5; }
-      .breadcrumbs-row { align-items: flex-start; flex-direction: column; gap: 10px; }
-      .policy-section { padding: 43px 0 56px; }
-      .footer-bottom-row { align-items: flex-start; flex-direction: column; gap: 6px; }
-      .policy-meta { text-align: left; }
+
+      .brand-subtitle {
+        display: none;
+      }
+
+      .mobile-toggle {
+        display: inline-flex;
+      }
+
+      .navbar {
+        position: absolute;
+        top: calc(100% + 8px);
+        right: 15px;
+        left: 15px;
+        display: none;
+        padding: 12px;
+        background: #ffffff;
+        border-radius: 10px;
+        box-shadow: 0 12px 32px rgba(18, 38, 70, 0.22);
+      }
+
+      .navbar.open {
+        display: block;
+      }
+
+      .navbar ul {
+        display: block;
+      }
+
+      .navbar a {
+        width: 100%;
+        justify-content: center;
+        color: var(--heading);
+        background: var(--surface-soft);
+        border: 0;
+        border-radius: 7px;
+      }
+
+      .navbar a:hover,
+      .navbar a:focus-visible {
+        color: var(--heading);
+        background: #e8edf5;
+      }
+
+      .breadcrumbs-row {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .policy-section {
+        padding: 43px 0 56px;
+      }
+
+      .footer-bottom-row {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .policy-meta {
+        text-align: left;
+      }
     }
 
     @media (max-width: 480px) {
-      .brand-title { max-width: 175px; overflow: hidden; text-overflow: ellipsis; }
-      .policy-list { padding-left: 24px; }
-      .policy-list > li { padding-left: 4px; }
+      .brand-title {
+        max-width: 175px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .policy-list {
+        padding-left: 24px;
+      }
+
+      .policy-list > li {
+        padding-left: 4px;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        scroll-behavior: auto !important; transition-duration: 0.01ms !important;
-        animation-duration: 0.01ms !important; animation-iteration-count: 1 !important;
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
       }
     }
 
     @media print {
-      #header, .breadcrumbs ol, .back-to-top, #footer { display: none !important; }
-      .breadcrumbs { margin-top: 0; padding: 0 0 18px; background: #ffffff; border-bottom: 1px solid #cccccc; }
-      .policy-section { padding: 24px 0; }
-      .container, .policy-document { width: 100%; max-width: none; }
-      .policy-list > li { break-inside: avoid-page; }
-      a { color: inherit; text-decoration: underline; }
+      #header,
+      .breadcrumbs ol,
+      .back-to-top,
+      #footer {
+        display: none !important;
+      }
+
+      .breadcrumbs {
+        margin-top: 0;
+        padding: 0 0 18px;
+        background: #ffffff;
+        border-bottom: 1px solid #cccccc;
+      }
+
+      .policy-section {
+        padding: 24px 0;
+      }
+
+      .container,
+      .policy-document {
+        width: 100%;
+        max-width: none;
+      }
+
+      .policy-list > li {
+        break-inside: avoid-page;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: underline;
+      }
     }
   </style>
+  <noscript>
+    <style>
+      .mobile-toggle {
+        display: none !important;
+      }
+
+      .back-to-top {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+      }
+
+      @media (max-width: 760px) {
+        .navbar {
+          display: none;
+        }
+      }
+    </style>
+  </noscript>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to privacy policy</a>
@@ -258,7 +689,7 @@
   <main id="main-content">
     <section class="policy-section" aria-label="Privacy policy content">
       <article class="container policy-document">
-        <h2 class="effective-date">Effective date: December 7, 2026</h2>
+        <h2 class="effective-date">Effective Date: December 13, 2026</h2>
         <p class="scope"><strong>This policy applies to the Defendroid application for Android</strong>,
            published by <strong>Pikcn Technologies (OPC) Private Limited</strong> and distributed on
            Google Play as <span class="package-name">com.pikcn.defendroid</span>. Defendroid is a
@@ -267,13 +698,13 @@
 
         <div class="policy-callout">
           <p>Defendroid does not request the Internet permission and cannot reach a network. Every
-             scan runs on the device, every result is held in memory, and nothing is written to a file,
-             transmitted, or shared with Pikcn Technologies or anyone else.</p>
+             scan runs on the device, and every result is held in memory only and is never written to
+             a file, transmitted, or shared with Pikcn Technologies or anyone else.</p>
         </div>
 
         <ol class="policy-list">
         <li id="scope-of-policy">
-          <h2>Scope of this policy</h2>
+          <h2>Scope of This Policy</h2>
           <p>This policy describes how the Android application published on Google Play as
              Defendroid, package identifier <span class="package-name">com.pikcn.defendroid</span>,
              handles information. It applies to that application only.</p>
@@ -287,7 +718,7 @@
              with no connection needed.</p>
         </li>
         <li id="information-accessed">
-          <h2>Information the application accesses</h2>
+          <h2>Information the Application Accesses</h2>
           <p>Everything listed below is read on the device, by the application, for the sole purpose
              of producing the advisories a scan displays.</p>
           <ul>
@@ -298,11 +729,12 @@
                 services, device-administrator receivers, and keyboards), declared permissions, and
                 which of those permissions are granted.</li>
             <li><strong>Device settings state.</strong> A fixed set of read-only settings and system
-                properties: the security patch level, whether a secure screen lock is set and whether
-                the lock screen can show notification content, indicators commonly associated with
-                root access, whether date, time and time zone are set automatically, the screen
-                timeout, Bluetooth status, the number of user profiles on the device, and whether
-                Wi-Fi scanning stays available while Wi-Fi is switched off.</li>
+                properties: the security patch level, whether a secure screen lock is set, whether
+                password characters are shown while typing, whether developer options and USB
+                debugging are turned on, indicators commonly associated with root access, whether
+                date, time and time zone are set automatically, the screen timeout, Bluetooth status,
+                the number of user profiles linked to the current user, and whether Wi-Fi scanning
+                stays available while Wi-Fi is switched off.</li>
             <li><strong>Preferences.</strong> Your selected theme, your choices for including system
             apps and skipping disabled apps in scans, and whether you have accepted the in-app
             agreement. Defendroid saves these preferences in its private storage.</li>
@@ -312,7 +744,7 @@
              identifiers.</p>
         </li>
         <li id="never-collected">
-          <h2>What the application never collects</h2>
+          <h2>What the Application Never Collects</h2>
           <ul>
             <li>No personal or sensitive data is sent to Pikcn Technologies. There is no account with
                 Pikcn Technologies, no server operated by Pikcn Technologies, and no reporting
@@ -326,7 +758,7 @@
           </ul>
         </li>
         <li id="advisory-scope">
-          <h2>How advisories are produced, and their limits</h2>
+          <h2>How Advisories Are Produced, and Their Limits</h2>
           <p>Every advisory Defendroid shows is produced by reading public, read-only Android APIs
              and comparing the result against a fixed set of checks, including selected
              recommendations from the CIS Google Android Benchmark, applied wherever Android exposes
@@ -339,26 +771,27 @@
              reviewed rather than acted on automatically. Defendroid is not an antivirus application.</p>
         </li>
         <li id="data-generated">
-          <h2>Where data is held</h2>
-          <p>A scan's results exist only in the application process's memory, for as long as the scan
-             screen is showing them. They are not written to a file or a database, are replaced the
-             next time a scan runs, and disappear when the application process ends.</p>
+          <h2>Where Data Is Held</h2>
+          <p>A scan's results exist only in the application process's memory. They are not written
+             to a file or a database, are cleared when the next scan starts, and disappear when the
+             application process ends.</p>
           <p>The only information written to persistent storage is the preferences listed under
-             Information the application accesses above: the selected theme, the scan options for
+             Information the Application Accesses above: the selected theme, the scan options for
              system apps and disabled apps, and whether the in-app agreement has been accepted. All of
              it stays in the application's private storage, protected by the Android application
              sandbox.</p>
         </li>
         <li id="data-sharing">
-          <h2>Data sharing</h2>
+          <h2>Data Sharing and Disclosure</h2>
           <p>Defendroid does not transmit, sell, or share scan data or preferences with Pikcn
-             Technologies or any third party. The application has no network permission, so nothing it
-             reads can leave the device through the application itself. If a user follows an external
-             link from inside the application, Android opens it in a separate browser or app, which is
-             then governed by that destination's own privacy practices.</p>
+             Technologies or any third party. The application has no Internet permission and opens no
+             network connection, so nothing it reads can leave the device through the application
+             itself. If a user follows an external link from inside the application, Android opens it
+             in a separate browser or app, which is then governed by that destination's own privacy
+             practices.</p>
         </li>
         <li id="permissions">
-          <h2>Permissions in plain English</h2>
+          <h2>Permissions</h2>
           <p>Defendroid declares exactly two permissions and no others.</p>
           <ul>
             <li><span class="package-name">Query all packages</span> &mdash; lists every installed
@@ -370,12 +803,12 @@
                 never starts a Wi-Fi scan and never reads network names, scan results, credentials, or
                 location from this permission.</li>
           </ul>
-          <p>The application does not request Internet, network state, location, storage, contacts,
-             phone, camera, microphone, or notification access, and it cannot request runtime
-             permissions it has not declared.</p>
+          <p>The application does not request Internet, general network connection state, location,
+             storage, contacts, phone, camera, microphone, or notification access, and it cannot
+             request runtime permissions it has not declared.</p>
         </li>
         <li id="security">
-          <h2>Security</h2>
+          <h2>Data Security</h2>
           <p>Scan inputs and results are processed and held entirely within the application's
              sandboxed process. Preferences are held in the application's private storage, excluded
              from Android's cloud backup and device-to-device transfer, and the application declares
@@ -385,7 +818,7 @@
              policy.</p>
         </li>
         <li id="retention-deletion">
-          <h2>Retention and deletion</h2>
+          <h2>Data Retention and Deletion</h2>
           <p>Scan results are held in memory only, until a new scan replaces them or the application
              process ends; nothing further is needed to remove them. Stored preferences remain in the
              application's private storage until changed, cleared through Android's Settings, or
@@ -394,13 +827,13 @@
              to delete.</p>
         </li>
         <li id="children">
-          <h2>Children's privacy</h2>
+          <h2>Children's Privacy</h2>
           <p>Defendroid is a general-purpose utility and is not directed to children. It collects no
              information from any user, including users under the age of 13, and no age-related
              information is requested or inferred.</p>
         </li>
         <li id="open-source">
-          <h2>Open source</h2>
+          <h2>Open Source</h2>
           <p>Defendroid is free of charge and free of advertising. Its source code is published at
              <a href="https://gitlab.com/pikcn-apps/defendroid" target="_blank" rel="noopener noreferrer">gitlab.com/pikcn-apps/defendroid</a>
              under the Apache License, Version 2.0, which governs copying, modification, and
@@ -415,23 +848,17 @@
              advisory: reviewing and acting on them remains the user's responsibility.</p>
         </li>
         <li id="changes">
-          <h2>Changes to this policy</h2>
-          <p>This policy may be updated to reflect changes to the application's features, permissions,
-             licensing, or data practices, or to legal or platform requirements. The effective date at
-             the top of this page is revised whenever it changes. The current version is always
-             published at this page, and the copy under <strong>Preferences &rsaquo; Privacy
-             policy</strong> inside the application is updated with each release. By using Defendroid,
-             a user acknowledges having read this policy.</p>
+          <h2>Changes to This Privacy Policy</h2>
+          <p>We may update this Privacy Policy when the application's features, permissions, dependencies, or data practices change, or when legal or platform requirements change. The revised policy will be posted on this page with a new effective date. Material changes to the application's data practices will be disclosed before the changed version is distributed.</p>
         </li>
         <li id="contact">
-          <h2>Contact</h2>
-          <p>Questions about this policy, or about how Defendroid handles information, may be sent to
-             the publisher.</p>
+          <h2>Contact Us</h2>
+          <p>For privacy questions or concerns about Defendroid, contact:</p>
           <div class="contact-card">
             <p><strong>Pikcn Technologies (OPC) Private Limited</strong></p>
-            <p>Bengaluru, India</p>
-            <p><a href="mailto:info@pikcn.com">info@pikcn.com</a></p>
-            <p><a href="https://www.pikcn.com/" target="_blank" rel="noopener noreferrer">www.pikcn.com</a></p>
+            <p>Bengaluru, Karnataka, India</p>
+            <p>Email: <a href="mailto:info@pikcn.com">info@pikcn.com</a></p>
+            <p>Website: <a href="https://www.pikcn.com/">www.pikcn.com</a></p>
           </div>
         </li>
         </ol>
@@ -460,8 +887,8 @@
 
     <div class="footer-bottom">
       <div class="container footer-bottom-row">
-        <p class="copyright">&copy; 2026 <strong>Pikcn Technologies (OPC) Private Limited</strong>. All Rights Reserved.</p>
-        <p class="policy-meta">Defendroid Privacy Policy &middot; Effective December 7, 2026</p>
+        <p class="copyright">© 2026 <strong>Pikcn Technologies (OPC) Private Limited</strong>. All Rights Reserved.</p>
+        <p class="policy-meta">Defendroid Privacy Policy · Effective December 13, 2026</p>
       </div>
     </div>
   </footer>
