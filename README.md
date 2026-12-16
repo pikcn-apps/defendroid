@@ -121,17 +121,18 @@ debug build while watching logcat for `StrictMode` reports any violation directl
 The dependency graph is scanned for published vulnerabilities with the OWASP Dependency-Check
 plugin. Setting the `NVD_API_KEY` environment variable to a National Vulnerability Database API key
 speeds up the feed update but is not required. The report is written to
-`build/reports/dependency-check-report.html`.
+`build/reports/dependency-check/dependency-check-report.html`.
 
 ```bash
 ./gradlew dependencyCheckUpdate dependencyCheckAggregate
 ```
 
-Gradle checks every dependency and plugin it downloads, including their POM and module files,
-against the SHA-256 checksums in `gradle/verification-metadata.xml`, and stops the build when a
-checksum is missing or does not match. Sources and javadoc jars, which only the IDE downloads, are
-not checked. The file holds the AAPT2 jar for Linux x86-64, the platform CI builds on; on macOS,
-Windows, or Linux on ARM, add the local one first with
+Gradle checks the files of every dependency and plugin it resolves, and the POM or module file it
+resolves each one from, against the SHA-256 checksums in `gradle/verification-metadata.xml`, and
+stops the build when a checksum is missing or does not match. Sources jars, javadoc jars, and the
+Gradle source zip, which only the IDE downloads, are not checked. The file holds the AAPT2 jar for
+Linux x86-64, the platform CI builds on; on macOS, Windows, or Linux on ARM, add the local one
+first with
 `./gradlew --write-verification-metadata sha256 :ospa:assembleDebug`.
 
 Dependencies are upgraded by hand: lint reports a newer published version of a declared library or
@@ -164,8 +165,9 @@ open-source licenses check, the dependency-check update, `lintDebug`, `assembleD
 dependency-check aggregate, publishing the debug APK and the reports as artifacts. `releaseBuild`
 is a manual job that runs the same sequence for the release variant and additionally produces the
 unsigned release APK, the release bundle, and the R8 mapping file. Both build jobs read the
-`NVD_API_KEY` CI/CD variable described under Verify. `sonarcloud-check` builds the debug APK and
-runs a SonarQube analysis for merge requests and for pushes to the default branch.
+`NVD_API_KEY` CI/CD variable described under Verify. `sonarcloud-check` writes the debug lint
+report, builds the debug APK, and runs a SonarQube analysis that imports the lint report, for merge
+requests and for pushes to the default branch.
 
 ### Release build and signing
 

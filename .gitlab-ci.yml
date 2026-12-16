@@ -19,11 +19,11 @@ before_script: &android_setup
   - unzip -q -d "$ANDROID_HOME/cmdline-tools" "$ANDROID_HOME/cmdline-tools.zip"
   - mv -T "$ANDROID_HOME/cmdline-tools/cmdline-tools" "$ANDROID_HOME/cmdline-tools/latest"
   - export PATH="$PATH:$ANDROID_HOME/cmdline-tools/latest/bin"
-  - sdkmanager --version
-  - yes | sdkmanager --licenses > /dev/null || true
-  - sdkmanager "platforms;android-${ANDROID_COMPILE_SDK}"
-  - sdkmanager "platform-tools"
-  - sdkmanager "build-tools;${ANDROID_BUILD_TOOLS}"
+  # The Android CLI replaces sdkmanager. --no-metrics turns off its usage data and crash reports
+  # for every call, and installing a package accepts its SDK license.
+  - echo "--no-metrics" > ~/.androidrc
+  - android --version
+  - android sdk install "platforms/android-${ANDROID_COMPILE_SDK}" platform-tools "build-tools/${ANDROID_BUILD_TOOLS}"
   - chmod +x ./gradlew
 
 # Make Project
@@ -38,7 +38,7 @@ debugBuild:
     paths:
       - ospa/build/outputs/apk/debug/ospa-debug.apk
       - ospa/build/reports/lint-results-debug.html
-      - build/reports/dependency-check-report.html
+      - build/reports/dependency-check/dependency-check-report.html
       - ospa/src/main/assets/open-source-licenses.html
   when: always
 
@@ -55,7 +55,7 @@ releaseBuild:
       - ospa/build/outputs/bundle/release/ospa-release.aab
       - ospa/build/outputs/mapping/release/mapping.txt
       - ospa/build/reports/lint-results-release.html
-      - build/reports/dependency-check-report.html
+      - build/reports/dependency-check/dependency-check-report.html
       - ospa/src/main/assets/open-source-licenses.html
   when: manual
 
@@ -67,7 +67,8 @@ sonarcloud-check:
       - .sonar/cache
   before_script:
     - *android_setup
-    - ./gradlew --console=plain :ospa:assembleDebug
+    # The analysis imports lint's report; debugBuild's lintDebug is the step that fails on findings.
+    - ./gradlew --console=plain :ospa:lintReportDebug :ospa:assembleDebug
     - !reference [.sonarqube-auth, before_script]
   script:
     - ./gradlew --console=plain sonar -Dsonar.organization="$SONAR_ORGANIZATION" -Dsonar.projectKey="$SONAR_PROJECT_KEY"

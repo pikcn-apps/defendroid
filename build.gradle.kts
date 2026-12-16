@@ -1,4 +1,11 @@
 // Top-level build file where you can add configuration options common to all subprojects/modules.
+buildscript {
+    dependencies {
+        // AGP applies its bundled KGP 2.2.10, which calls the deprecated Configuration.setVisible.
+        classpath(libs.kotlin.gradle.plugin)
+    }
+}
+
 plugins {
     alias(libs.plugins.android.application) apply false
     alias(libs.plugins.pikcn.licenses) apply false
