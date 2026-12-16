@@ -13,7 +13,7 @@ androidxNavigation = "2.10.2"
 androidxPreference = "1.2.1"
 androidxRecyclerview = "1.4.0"
 androidxTestEspresso = "3.7.0"
-dependencyCheck = "13.0.0"
+dependencyCheck = "13.1.0"
 material = "1.14.0"
 pikcnBuildTools = "0.1"
 
