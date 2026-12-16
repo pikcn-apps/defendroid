@@ -127,6 +127,24 @@ speeds up the feed update but is not required. The report is written to
 ./gradlew dependencyCheckUpdate dependencyCheckAggregate
 ```
 
+Gradle checks every dependency and plugin it downloads, including their POM and module files,
+against the SHA-256 checksums in `gradle/verification-metadata.xml`, and stops the build when a
+checksum is missing or does not match. Sources and javadoc jars, which only the IDE downloads, are
+not checked. The file holds the AAPT2 jar for Linux x86-64, the platform CI builds on; on macOS,
+Windows, or Linux on ARM, add the local one first with
+`./gradlew --write-verification-metadata sha256 :ospa:assembleDebug`.
+
+Dependencies are upgraded by hand: lint reports a newer published version of a declared library or
+plugin as an error. After an upgrade, record the new checksums with the command below, which also
+regenerates the open-source notices, and review the added entries. `--refresh-dependencies` makes
+Gradle download the metadata again, so that parent POMs and BOMs already in the local cache are
+recorded too, and Dependency-Check records the POM files it reads, using its database as described
+above:
+
+```bash
+./gradlew --refresh-dependencies --write-verification-metadata sha256 help :ospa:assembleRelease :ospa:updateOpenSourceLicenses dependencyCheckAggregate
+```
+
 ### Regenerating the open-source notices
 
 `ospa/src/main/assets/open-source-licenses.html`, the page shown on the Open-source licenses
