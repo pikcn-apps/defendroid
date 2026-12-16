@@ -14,8 +14,8 @@ androidxPreference = "1.2.1"
 androidxRecyclerview = "1.4.0"
 androidxTestEspresso = "3.7.0"
 dependencyCheck = "13.0.0"
-licenseReport = "3.1.6"
 material = "1.14.0"
+pikcnBuildTools = "0.1"
 
 [libraries]
 androidx-activity = { group = "androidx.activity", name = "activity", version.ref = "androidxActivity" }
@@ -39,4 +39,4 @@ material = { group = "com.google.android.material", name = "material", version.r
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
 dependency-check = { id = "org.owasp.dependencycheck", version.ref = "dependencyCheck" }
-license-report = { id = "com.github.jk1.dependency-license-report", version.ref = "licenseReport" }
+pikcn-licenses = { id = "com.pikcn.open-source-licenses", version.ref = "pikcnBuildTools" }

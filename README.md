@@ -129,24 +129,25 @@ speeds up the feed update but is not required. The report is written to
 
 ### Regenerating the open-source notices
 
-The license report for every component in the release build is generated in
-`ospa/build/reports/dependency-licenses/` and copied, with each library's own license and NOTICE
-texts embedded, to `ospa/src/main/assets/open-source-licenses.html`, the page shown on the
-Open-source licenses screen. Regenerate it whenever a dependency changes.
+`ospa/src/main/assets/open-source-licenses.html`, the page shown on the Open-source licenses
+screen, lists every component in the release build with its license, the license texts that
+libraries ship inside their jar files, and the project's `NOTICE`. The shared
+[Pikcn build tools](https://gitlab.com/pikcn-apps/build-tools) plugin generates it. Regenerate it
+whenever a dependency changes; `checkOpenSourceLicenses` fails while the page is out of date.
 
 ```bash
-./gradlew :ospa:generateLicenseReport
+./gradlew :ospa:updateOpenSourceLicenses
 ```
 
 ### Continuous integration
 
 `.gitlab-ci.yml` defines three GitLab CI jobs. `debugBuild` runs on every push and executes the
-dependency-check update, `lintDebug`, `assembleDebug`, the dependency-check aggregate, and the
-license report, publishing the debug APK and the reports as artifacts. `releaseBuild` is a manual
-job that runs the same sequence for the release variant and additionally produces the unsigned
-release APK, the release bundle, and the R8 mapping file. Both build jobs read the `NVD_API_KEY`
-CI/CD variable described under Verify. `sonarcloud-check` builds the debug APK and runs a SonarQube
-analysis for merge requests and for pushes to the default branch.
+open-source licenses check, the dependency-check update, `lintDebug`, `assembleDebug`, and the
+dependency-check aggregate, publishing the debug APK and the reports as artifacts. `releaseBuild`
+is a manual job that runs the same sequence for the release variant and additionally produces the
+unsigned release APK, the release bundle, and the R8 mapping file. Both build jobs read the
+`NVD_API_KEY` CI/CD variable described under Verify. `sonarcloud-check` builds the debug APK and
+runs a SonarQube analysis for merge requests and for pushes to the default branch.
 
 ### Release build and signing
 

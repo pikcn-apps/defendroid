@@ -32,7 +32,7 @@ debugBuild:
   stage: build
   script:
     - ./gradlew --console=plain clean
-    - ./gradlew --console=plain --no-configuration-cache :ospa:generateLicenseReport
+    - ./gradlew --console=plain --no-configuration-cache :ospa:checkOpenSourceLicenses
     - ./gradlew --console=plain --no-parallel dependencyCheckUpdate lintDebug assembleDebug dependencyCheckAggregate
   artifacts:
     paths:
@@ -47,7 +47,7 @@ releaseBuild:
   stage: build
   script:
     - ./gradlew --console=plain clean
-    - ./gradlew --console=plain --no-configuration-cache :ospa:generateLicenseReport
+    - ./gradlew --console=plain --no-configuration-cache :ospa:checkOpenSourceLicenses
     - ./gradlew --console=plain --no-parallel dependencyCheckUpdate lintRelease assembleRelease bundleRelease dependencyCheckAggregate
   artifacts:
     paths:
